@@ -1,0 +1,13 @@
+{
+  "sections": [
+    {
+      "heading": "Concept",
+      "lines": [
+        "Based on the research study: Development and Evaluation of a Web-Based Game for Senior High School Learners: An Application of Creative Composition Concepts.",
+        "Target competency (Creative Composition 2): analyze how composers use character, setting, plot, conflict, and dialogue to develop theme and enhance impact."
+      ]
+    },
+    { "heading": "Built With", "lines": ["Phaser 3 and Vite."] },
+    { "heading": "Art", "lines": ["All visuals in this build are temporary placeholders generated in code."] }
+  ]
+}

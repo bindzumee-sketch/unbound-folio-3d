@@ -1,0 +1,11 @@
+{
+  "skin": ["#f1c9a5", "#e0ac82", "#c68863", "#9a6644", "#6b4430"],
+  "hair": ["#3a2415", "#1b1620", "#8a5a2b", "#c9a14a", "#a8452d", "#d9d4cc"],
+  "outfit": ["#5a3a22", "#3d2466", "#2f5d50", "#6b2f3a", "#35507a"],
+  "accent": ["#d4a73a", "#f1e4c3", "#7b4bc4", "#b8553a"],
+  "hairStyles": [
+    { "id": "cropped", "label": "Cropped" },
+    { "id": "long", "label": "Long" },
+    { "id": "scribe-cap", "label": "Scribe Cap" }
+  ]
+}
