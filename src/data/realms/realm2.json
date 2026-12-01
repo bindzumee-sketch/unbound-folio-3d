@@ -1,0 +1,522 @@
+{
+ "id": 2,
+ "title": "Realm 2: Capulet's Orchard, Verona",
+ "shardName": "Theme Shard II: Dialogue and Subtext",
+ "introNpc": "nurse",
+ "arrival": [
+  {
+   "speaker": "Bard's Quill",
+   "text": "Verona. Moonlight has turned into harsh midday glare, and the famous lovers speak in blunt, flat prose."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "Find the Nurse. She keeps watch over the orchard and may tell you what has gone wrong."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "nurse",
+   "name": "Nurse",
+   "tile": {
+    "x": 13,
+    "y": 17
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#d9d4cc",
+    "outfit": "#35507a",
+    "accent": "#f1e4c3",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "intro": [
+     {
+      "speaker": "Nurse",
+      "text": "Hush, child! Lower your voice. My lady and young Romeo are talking, if you can call it talking."
+     },
+     {
+      "speaker": "Nurse",
+      "text": "'I like you. You are nice.' That is all they say! A love like theirs deserves poetry."
+     },
+     {
+      "speaker": "Nurse",
+      "text": "Look around the orchard for clues. Learn how their words should sound, and then help my lady."
+     }
+    ],
+    "gather": [
+     {
+      "speaker": "Nurse",
+      "text": "Keep looking. Every glowing mark tells you how a line can say more than it says."
+     }
+    ],
+    "scroll": [
+     {
+      "speaker": "Nurse",
+      "text": "There is a scroll by the north wall. Read it before you speak to my lady."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Nurse",
+      "text": "Go to Juliet. Mind the guards, and mind your tongue."
+     }
+    ],
+    "reflect": [
+     {
+      "speaker": "Nurse",
+      "text": "Write down what you learned while it is fresh."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Nurse",
+      "text": "Moonlight at last! You have made them speak like lovers again. Bless you."
+     }
+    ]
+   }
+  },
+  {
+   "id": "juliet",
+   "name": "Juliet",
+   "tile": {
+    "x": 15,
+    "y": 8
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#f1c9a5",
+    "hair": "#3a2415",
+    "outfit": "#7b4bc4",
+    "accent": "#f1e4c3",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Juliet",
+      "text": "Everything is so bright and plain. I cannot hide anything in this light."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Juliet",
+      "text": "Romeo is at the wall, and the guards are close. Please help us find the right words, and quickly."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Juliet",
+      "text": "Do you hear that? The night has returned, and my heart can speak again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "romeo",
+   "name": "Romeo",
+   "tile": {
+    "x": 20,
+    "y": 9
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#1b1620",
+    "outfit": "#35507a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Romeo",
+      "text": "I stand under her window and my mouth says only 'hello'. Where did my poetry go?"
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Romeo",
+      "text": "The words come easily again. Verona has its night back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "guard1",
+   "name": "Capulet Guard",
+   "tile": {
+    "x": 7,
+    "y": 17
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#c68863",
+    "hair": "#3a2415",
+    "outfit": "#6b2f3a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Capulet Guard",
+      "text": "Halt! No wait, there is nothing to see here. It is so bright I can see everything."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Capulet Guard",
+      "text": "Hmm, it is dark. Where did that voice go?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "guard2",
+   "name": "Capulet Guard",
+   "tile": {
+    "x": 28,
+    "y": 13
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#9a6644",
+    "hair": "#1b1620",
+    "outfit": "#6b2f3a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Capulet Guard",
+      "text": "Patrol duty is dull. The Montagues might sneak in, and I would see them from a mile off in this glare."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Capulet Guard",
+      "text": "The shadows are back. I cannot see my own boots."
+     }
+    ]
+   }
+  }
+ ],
+ "clues": [
+  {
+   "id": "balcony",
+   "category": "Imagery",
+   "label": "Juliet's balcony",
+   "tile": {
+    "x": 12,
+    "y": 8
+   },
+   "observe": [
+    "Where moonlight should shine, only a blank white glare beats on the stone."
+   ],
+   "phrase": "But soft! What light through yonder window breaks? It is the east, and Juliet is the sun: light imagery shows how Romeo sees her."
+  },
+  {
+   "id": "rose_bed",
+   "category": "Imagery",
+   "label": "The rose bed",
+   "tile": {
+    "x": 23,
+    "y": 8
+   },
+   "observe": [
+    "The roses are plain flowers. Nobody remembers they once carried an argument about names."
+   ],
+   "phrase": "A rose by any other name would smell as sweet: Juliet argues a name is only a label, which is why the feud feels so unfair."
+  },
+  {
+   "id": "torn_letter",
+   "category": "Subtext",
+   "label": "A torn letter",
+   "tile": {
+    "x": 8,
+    "y": 14
+   },
+   "observe": [
+    "A crumpled note: 'I like you. Meet me. Do not tell.' Every line says exactly what it means."
+   ],
+   "phrase": "Subtext is what lies beneath the words: fear, desire, and secrecy shape what the lovers dare to say."
+  },
+  {
+   "id": "nurse_post",
+   "category": "Subtext",
+   "label": "The Nurse's stool",
+   "tile": {
+    "x": 28,
+    "y": 14
+   },
+   "observe": [
+    "A stool by the hedge, with a clear view of the guards and a clear view of the balcony."
+   ],
+   "phrase": "The Nurse's chatter adds comic relief and dramatic irony, because she knows more than the guards do."
+  },
+  {
+   "id": "lantern",
+   "category": "Danger",
+   "label": "The guards' lantern",
+   "tile": {
+    "x": 13,
+    "y": 21
+   },
+   "observe": [
+    "A lantern sweeps the path, and every shadow it leaves is a place for a secret."
+   ],
+   "phrase": "Guards below the balcony raise the stakes: every confession must be quiet, coded, and quick."
+  },
+  {
+   "id": "crest",
+   "category": "Danger",
+   "label": "The Capulet crest",
+   "tile": {
+    "x": 22,
+    "y": 21
+   },
+   "observe": [
+    "The crest hangs over the gate: a family name that turns love into a crime."
+   ],
+   "phrase": "The feud makes a name a danger, so the conflict is Person vs. Society."
+  }
+ ],
+ "scroll": {
+  "tile": {
+   "x": 5,
+   "y": 5
+  },
+  "foundLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Six clues gathered, and the glare softens a little. A scroll has appeared by the north wall. Read it."
+   }
+  ],
+  "afterLessonLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Now go to Juliet. Romeo waits below her balcony, and the guards are near."
+   }
+  ]
+ },
+ "lesson": {
+  "title": "More Than Words: Using Diction, Imagery, and Dialogue to Build Tension and Theme",
+  "videoUrl": "",
+  "slides": [
+   {
+    "heading": "Diction is word choice",
+    "body": "Choosing 'sun' over 'light' or 'sorrow' over 'sadness' changes tone. Precise words make a speaker sound like a particular person in a particular moment."
+   },
+   {
+    "heading": "Imagery and metaphor",
+    "body": "Figurative language lets a speaker say more than the plain words allow. Light and dark imagery lets lovers speak of desire without naming it outright."
+   },
+   {
+    "heading": "Subtext and dramatic irony",
+    "body": "Subtext is the meaning under the words. Dramatic irony happens when the audience knows something the characters do not, such as how close the guards are."
+   },
+   {
+    "heading": "Dialogue under pressure",
+    "body": "Danger changes how people speak: quieter, shorter, more coded. Balancing vulnerability with risk builds tension."
+   }
+  ]
+ },
+ "challenge": {
+  "type": "duel",
+  "npc": "juliet",
+  "devotionGoal": 80,
+  "dangerLimit": 100,
+  "meterNames": [
+   "Devotion",
+   "Danger"
+  ],
+  "turns": [
+   {
+    "line": "Romeo? You should not be here. If my kinsmen find you, they will kill you.",
+    "prompt": "Romeo wants to tell Juliet she lights up his night. What does he say?",
+    "options": [
+     {
+      "text": "Juliet is the sun, and your window is the east that chases the envious moon away.",
+      "devotion": 20,
+      "danger": 5,
+      "best": true,
+      "feedback": "A light and dark metaphor that flatters without shouting."
+     },
+     {
+      "text": "You look really nice tonight.",
+      "devotion": 5,
+      "danger": 10,
+      "best": false,
+      "feedback": "Blunt and flat. It says nothing a guard could not say."
+     },
+     {
+      "text": "JULIET! I LOVE YOU! COME DOWN HERE!",
+      "devotion": 10,
+      "danger": 40,
+      "best": false,
+      "feedback": "Too loud. The guards are listening."
+     },
+     {
+      "text": "Your beauty is like a nice sunny day at the beach.",
+      "devotion": 0,
+      "danger": 5,
+      "best": false,
+      "feedback": "Mismatched imagery. It belongs to the wrong setting and mood."
+     }
+    ]
+   },
+   {
+    "line": "Do you love me? Swear it, but not by the moon, that changeful thing.",
+    "prompt": "How should Romeo swear?",
+    "options": [
+     {
+      "text": "I swear by nothing steadier than your own bright self.",
+      "devotion": 20,
+      "danger": 5,
+      "best": true,
+      "feedback": "He answers her objection and keeps his voice low."
+     },
+     {
+      "text": "I swear. Really. Totally. I promise.",
+      "devotion": 5,
+      "danger": 10,
+      "best": false,
+      "feedback": "Repetition without imagery sounds hollow."
+     },
+     {
+      "text": "I swear by my sword and by the Montague name!",
+      "devotion": 10,
+      "danger": 35,
+      "best": false,
+      "feedback": "Shouting the family name is dangerous in a Capulet orchard."
+     },
+     {
+      "text": "I swear by that tree. It is a good tree.",
+      "devotion": 0,
+      "danger": 5,
+      "best": false,
+      "feedback": "A strange choice. The line has no feeling behind it."
+     }
+    ]
+   },
+   {
+    "line": "Hist! Romeo, hist! A lantern is coming up the path.",
+    "prompt": "A guard's lantern sweeps close. What does Romeo whisper?",
+    "options": [
+     {
+      "text": "Night, be my cloak. Let darkness hide me and let love be my only witness.",
+      "devotion": 20,
+      "danger": -10,
+      "best": true,
+      "feedback": "Light and dark imagery, and a whisper that calls on the darkness for cover."
+     },
+     {
+      "text": "Run! Hide behind the bush, quickly!",
+      "devotion": 0,
+      "danger": 15,
+      "best": false,
+      "feedback": "Clear, but loud and without feeling."
+     },
+     {
+      "text": "I do not fear them. Let them come!",
+      "devotion": 10,
+      "danger": 35,
+      "best": false,
+      "feedback": "Brave, and a perfect way to get caught."
+     },
+     {
+      "text": "Is it a bad time?",
+      "devotion": 0,
+      "danger": 5,
+      "best": false,
+      "feedback": "Too modern, and it breaks the mood."
+     }
+    ]
+   },
+   {
+    "line": "Parting is such sweet sorrow. When shall we meet again?",
+    "prompt": "Romeo says goodnight tenderly and secretly. What does he say?",
+    "options": [
+     {
+      "text": "Good night, good night. Sleep sit as sweetly in your breast as peace and rest in mine.",
+      "devotion": 20,
+      "danger": 0,
+      "best": true,
+      "feedback": "A tender wish in gentle, quiet language."
+     },
+     {
+      "text": "Okay, bye. See you soon.",
+      "devotion": 0,
+      "danger": 5,
+      "best": false,
+      "feedback": "Flat. It could be anyone saying goodbye to anyone."
+     },
+     {
+      "text": "GOODNIGHT, MY LOVE! I WILL WRITE TO YOU TOMORROW!",
+      "devotion": 10,
+      "danger": 40,
+      "best": false,
+      "feedback": "The whole orchard heard that."
+     },
+     {
+      "text": "Never mind that, tell me about the weather.",
+      "devotion": 0,
+      "danger": 5,
+      "best": false,
+      "feedback": "Subtext is not an excuse to say nothing."
+     }
+    ]
+   },
+   {
+    "line": "One more thing. What shall I call you, since Romeo is a name of danger?",
+    "prompt": "Romeo answers about his name.",
+    "options": [
+     {
+      "text": "Call me but love, and I'll be new baptized. Henceforth I never will be Romeo.",
+      "devotion": 20,
+      "danger": 5,
+      "best": true,
+      "feedback": "He gives up the name that divides them, in the language of devotion."
+     },
+     {
+      "text": "Call me Rom.",
+      "devotion": 0,
+      "danger": 5,
+      "best": false,
+      "feedback": "A nickname. It ignores the feud entirely."
+     },
+     {
+      "text": "My name is Romeo Montague, and I am proud of it!",
+      "devotion": 0,
+      "danger": 40,
+      "best": false,
+      "feedback": "That is the worst thing to shout in the Capulet orchard."
+     },
+     {
+      "text": "Names do not matter. Whatever.",
+      "devotion": 0,
+      "danger": 5,
+      "best": false,
+      "feedback": "Dismissive. The name is exactly what matters here."
+     }
+    ]
+   }
+  ]
+ },
+ "thawLines": [
+  {
+   "speaker": "Juliet",
+   "text": "The moon! The shadows! Romeo, you speak like yourself again!"
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "Your word choices brought the night back to Verona."
+  }
+ ],
+ "reflection": {
+  "prompt": "Romeo and Juliet speak in the shadow of a feud. Choose one line from the Dialogue Duel and explain how its imagery or subtext reveals what the speaker cannot say plainly.",
+  "minWords": 15
+ }
+}

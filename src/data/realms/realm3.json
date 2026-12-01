@@ -1,0 +1,421 @@
+{
+ "id": 3,
+ "title": "Realm 3: The Blasted Heath, Scotland",
+ "shardName": "Theme Shard III: Character and Internal Conflict",
+ "introNpc": "banquo",
+ "arrival": [
+  {
+   "speaker": "Bard's Quill",
+   "text": "The Blasted Heath. A thick, suffocating fog covers the moor, and Macbeth is frozen in a loop, unable to march on or turn back."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "Banquo walks the heath. Speak to him."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "banquo",
+   "name": "Banquo",
+   "tile": {
+    "x": 19,
+    "y": 12
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#3a2415",
+    "outfit": "#2f5d50",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "intro": [
+     {
+      "speaker": "Banquo",
+      "text": "Strange fog, and stranger company. Three women said we would be great, and my friend has stood here ever since, muttering to himself."
+     },
+     {
+      "speaker": "Banquo",
+      "text": "I mistrust sweet words from dark places. Macbeth hears them differently."
+     },
+     {
+      "speaker": "Banquo",
+      "text": "Search the heath for what drives him. I would know what a man like that is thinking."
+     }
+    ],
+    "gather": [
+     {
+      "speaker": "Banquo",
+      "text": "Keep searching. Everything that tempts Macbeth is out here."
+     }
+    ],
+    "scroll": [
+     {
+      "speaker": "Banquo",
+      "text": "A scroll has appeared by the old road. Read it."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Banquo",
+      "text": "Talk to Macbeth. Watch how he answers and compare it with what I said."
+     }
+    ],
+    "reflect": [
+     {
+      "speaker": "Banquo",
+      "text": "Write your reflection while his voice is still in your ears."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Banquo",
+      "text": "The fog lifts, and Macbeth walks on. May he walk away from what tempts him."
+     }
+    ]
+   }
+  },
+  {
+   "id": "macbeth",
+   "name": "Macbeth",
+   "tile": {
+    "x": 17,
+    "y": 12
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#d8a67f",
+    "hair": "#1b1620",
+    "outfit": "#5a3a22",
+    "accent": "#b8553a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Macbeth",
+      "text": "Two truths are told... and yet... if chance will have me king... no. Forward? Back? I cannot move."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Macbeth",
+      "text": "Look at what whispers in my head. Help me hear them for what they are."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Macbeth",
+      "text": "The fog is gone, but a seed has been planted. Watch me, scribe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "witch1",
+   "name": "Weird Sister",
+   "tile": {
+    "x": 15,
+    "y": 6
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#c8c0b0",
+    "hair": "#6a6a6a",
+    "outfit": "#3d2466",
+    "accent": "#7b4bc4",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Weird Sister",
+      "text": "All hail, Macbeth, thane of Cawdor, and king hereafter. Say no more, and let the fog work."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Weird Sister",
+      "text": "The fog thins. We are not so pleased."
+     }
+    ]
+   }
+  },
+  {
+   "id": "witch2",
+   "name": "Weird Sister",
+   "tile": {
+    "x": 19,
+    "y": 6
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#c8c0b0",
+    "hair": "#6a6a6a",
+    "outfit": "#3d2466",
+    "accent": "#7b4bc4",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Weird Sister",
+      "text": "Lesser than Macbeth, and greater. Not so happy, yet much happier."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Weird Sister",
+      "text": "Hmph. You are tiresome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "witch3",
+   "name": "Weird Sister",
+   "tile": {
+    "x": 17,
+    "y": 5
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#c8c0b0",
+    "hair": "#6a6a6a",
+    "outfit": "#3d2466",
+    "accent": "#7b4bc4",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Weird Sister",
+      "text": "Fair is foul, and foul is fair. Hover through the fog and filthy air."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Weird Sister",
+      "text": "We will watch from the edge of the mist."
+     }
+    ]
+   }
+  }
+ ],
+ "clues": [
+  {
+   "id": "prophecy",
+   "category": "Ambition",
+   "label": "The Witches' circle",
+   "tile": {
+    "x": 15,
+    "y": 14
+   },
+   "observe": [
+    "The stones are scratched with half-finished phrases: 'Cawdor', 'king hereafter'."
+   ],
+   "phrase": "The prophecies are fragments: 'Thane of Cawdor' and 'king hereafter' plant an idea in Macbeth's mind."
+  },
+  {
+   "id": "crown",
+   "category": "Ambition",
+   "label": "A rusted crown",
+   "tile": {
+    "x": 20,
+    "y": 14
+   },
+   "observe": [
+    "A crown half-sunk in the heather, glimpsed through the fog and gone again."
+   ],
+   "phrase": "A crown glimpsed through fog tempts the mind: ambition begins as a quiet 'what if'."
+  },
+  {
+   "id": "footprints",
+   "category": "Conflict",
+   "label": "Circling footprints",
+   "tile": {
+    "x": 11,
+    "y": 9
+   },
+   "observe": [
+    "Footprints loop round and round the same patch of moor, never leaving it."
+   ],
+   "phrase": "Macbeth walks in circles: indecision shows internal conflict, a clash of Person vs. Self."
+  },
+  {
+   "id": "smoke",
+   "category": "Conflict",
+   "label": "The cauldron's smoke",
+   "tile": {
+    "x": 23,
+    "y": 10
+   },
+   "observe": [
+    "Smoke curls into shapes: a knife, a throne, a ghost. Macbeth flinches at each one."
+   ],
+   "phrase": "Horrid images frighten Macbeth: he fears the very thing he desires, which is the heart of his moral conflict."
+  },
+  {
+   "id": "lantern",
+   "category": "Caution",
+   "label": "Banquo's lantern",
+   "tile": {
+    "x": 14,
+    "y": 20
+   },
+   "observe": [
+    "A lantern burns steadily at the edge of the fog. Whoever left it kept it lit, as a kind of warning."
+   ],
+   "phrase": "Banquo meets the same prophecy with suspicion: a foil character who highlights Macbeth's choices."
+  },
+  {
+   "id": "stone",
+   "category": "Caution",
+   "label": "A watching stone",
+   "tile": {
+    "x": 21,
+    "y": 21
+   },
+   "observe": [
+    "A standing stone, scratched with a warning in a steady hand: 'Trust no sweet word from dark places.'"
+   ],
+   "phrase": "A foil character shows how two minds can react differently to one inciting incident."
+  }
+ ],
+ "scroll": {
+  "tile": {
+   "x": 17,
+   "y": 21
+  },
+  "foundLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Six clues gathered, and the fog loosens. A scroll waits by the old road. Read it."
+   }
+  ],
+  "afterLessonLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Talk to Macbeth. Hear his asides, and compare them with Banquo's warnings."
+   }
+  ]
+ },
+ "lesson": {
+  "title": "The Tragic Flaw: Crafting Complex Characters Through Internal Conflict",
+  "videoUrl": "",
+  "slides": [
+   {
+    "heading": "A character wants and fears",
+    "body": "Strong characters want something and fear something. When the two clash, the story gains internal conflict."
+   },
+   {
+    "heading": "Asides reveal the inner voice",
+    "body": "In an aside, a character speaks to the audience. It shows what he refuses to say aloud, so we see the gap between public and private selves."
+   },
+   {
+    "heading": "Foils sharpen character",
+    "body": "A foil, like Banquo, faces the same event and reacts differently. The contrast shows what makes each character who they are."
+   },
+   {
+    "heading": "The tragic flaw",
+    "body": "A tragic flaw is a trait that leads a character to ruin. Ambition without conscience drives Macbeth's arc."
+   }
+  ]
+ },
+ "challenge": {
+  "type": "sort",
+  "npc": "macbeth",
+  "buckets": [
+   {
+    "id": "ambition",
+    "label": "Ambition"
+   },
+   {
+    "id": "conflict",
+    "label": "Fear and Moral Conflict"
+   },
+   {
+    "id": "caution",
+    "label": "Caution and Suspicion"
+   }
+  ],
+  "cards": [
+   {
+    "speaker": "Macbeth (aside)",
+    "text": "If chance will have me king, why, chance may crown me, without my stir.",
+    "bucket": "ambition",
+    "feedback": "He imagines the crown arriving without effort: ambition at work."
+   },
+   {
+    "speaker": "Macbeth (aside)",
+    "text": "Why do I yield to that suggestion whose horrid image doth unfix my hair?",
+    "bucket": "conflict",
+    "feedback": "He is both drawn to and horrified by his own thought: internal conflict."
+   },
+   {
+    "speaker": "Macbeth (aside)",
+    "text": "This supernatural soliciting cannot be ill, cannot be good.",
+    "bucket": "conflict",
+    "feedback": "He cannot decide whether the prophecy is evil or a gift: moral ambiguity."
+   },
+   {
+    "speaker": "Macbeth (aside)",
+    "text": "Two truths are told, as happy prologues to the swelling act of the imperial theme.",
+    "bucket": "ambition",
+    "feedback": "He sees the prophecy as the start of a grand play with himself as king."
+   },
+   {
+    "speaker": "Banquo",
+    "text": "Oftentimes, to win us to our harm, the instruments of darkness tell us truths.",
+    "bucket": "caution",
+    "feedback": "Banquo warns that small truths may be bait: caution and suspicion."
+   },
+   {
+    "speaker": "Banquo",
+    "text": "Good sir, why do you start, and seem to fear things that do sound so fair?",
+    "bucket": "caution",
+    "feedback": "Banquo notices Macbeth's reaction and questions it."
+   }
+  ],
+  "finalQuestion": {
+   "prompt": "Which trait best describes Macbeth's tragic flaw?",
+   "options": [
+    {
+     "text": "Unchecked ambition that overpowers his conscience.",
+     "correct": true,
+     "feedback": "Yes. His ambition, awakened by the prophecy, overrides his moral doubts."
+    },
+    {
+     "text": "Cowardice on the battlefield.",
+     "correct": false,
+     "feedback": "He is praised as brave in battle. His flaw is internal, not physical."
+    },
+    {
+     "text": "Jealousy of Banquo's friendship.",
+     "correct": false,
+     "feedback": "Banquo is a foil, not the cause. The flaw comes from Macbeth's own desire."
+    },
+    {
+     "text": "Carelessness with the truth.",
+     "correct": false,
+     "feedback": "The trouble is not that he lies, but that he cannot control his ambition."
+    }
+   ]
+  }
+ },
+ "thawLines": [
+  {
+   "speaker": "Macbeth",
+   "text": "The mist parts. I can move, but something has changed."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "By analysing his asides, you freed Macbeth from the loop."
+  }
+ ],
+ "reflection": {
+  "prompt": "Macbeth and Banquo hear the same prophecy but react differently. Choose one line from Macbeth's asides and explain what it reveals about his inner conflict.",
+  "minWords": 15
+ }
+}

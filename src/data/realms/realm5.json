@@ -1,0 +1,364 @@
+{
+ "id": 5,
+ "title": "Realm 5: The Forest of Arden",
+ "shardName": "Theme Shard V: Plot Structure and Subplots",
+ "introNpc": "touchstone",
+ "arrival": [
+  {
+   "speaker": "Bard's Quill",
+   "text": "The Forest of Arden. The paths loop back on themselves because the subplots have tangled, and the jester is reciting tragic speeches."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "touchstone",
+   "name": "Touchstone",
+   "tile": {
+    "x": 14,
+    "y": 11
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#a8452d",
+    "outfit": "#b8553a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "intro": [
+     {
+      "speaker": "Touchstone",
+      "text": "Alas, poor fool! No wait, that is the wrong play. I keep reciting tragic speeches and cannot stop!"
+     },
+     {
+      "speaker": "Touchstone",
+      "text": "The forest is looping, the lovers are lost, and nobody knows whose story is whose."
+     },
+     {
+      "speaker": "Touchstone",
+      "text": "Search the forest for the story threads, then help Ganymede sort the order of events."
+     }
+    ],
+    "gather": [
+     {
+      "speaker": "Touchstone",
+      "text": "Keep searching. Every thread helps us find the right order."
+     }
+    ],
+    "scroll": [
+     {
+      "speaker": "Touchstone",
+      "text": "A scroll waits near the cottage. Read it."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Touchstone",
+      "text": "Speak to Ganymede. A shepherd boy, you will notice, who is more than he seems."
+     }
+    ],
+    "reflect": [
+     {
+      "speaker": "Touchstone",
+      "text": "Write down what you learned about structure."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Touchstone",
+      "text": "The path leads out at last! Thank you, scribe, and I shall return to being funny."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rosalind",
+   "name": "Ganymede (Rosalind)",
+   "tile": {
+    "x": 20,
+    "y": 11
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#f1c9a5",
+    "hair": "#5a3a22",
+    "outfit": "#35507a",
+    "accent": "#f1e4c3",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Ganymede",
+      "text": "I am a young shepherd, and a very ordinary one. Please do not look too closely."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Ganymede",
+      "text": "Help me put the events in order, and I will unravel this tangle in a day."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Ganymede",
+      "text": "The tangle is undone. The forest is lively again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "orlando",
+   "name": "Orlando",
+   "tile": {
+    "x": 10,
+    "y": 20
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#3a2415",
+    "outfit": "#2f5d50",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Orlando",
+      "text": "I have walked these paths for hours, and every tree looks the same. Which way is the exit?"
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Orlando",
+      "text": "I found my way, and I found my love. What a day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "jaques",
+   "name": "Jaques",
+   "tile": {
+    "x": 26,
+    "y": 7
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#c68863",
+    "hair": "#6a6a6a",
+    "outfit": "#5a3a22",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Jaques",
+      "text": "All the world is stuffy. The forest wastes its time with lovers who cannot find each other."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Jaques",
+      "text": "Even I must smile. Almost."
+     }
+    ]
+   }
+  }
+ ],
+ "clues": [
+  {
+   "id": "court_banner",
+   "category": "Structure",
+   "label": "Duke Frederick's banner",
+   "tile": {
+    "x": 17,
+    "y": 5
+   },
+   "observe": [
+    "A banner of the usurping court, torn and forgotten among the trees."
+   ],
+   "phrase": "Exposition: Duke Frederick has seized his brother's dukedom, and the story begins with a court in exile."
+  },
+  {
+   "id": "flight_cloak",
+   "category": "Structure",
+   "label": "A traveller's cloak",
+   "tile": {
+    "x": 7,
+    "y": 12
+   },
+   "observe": [
+    "A cloak left on a branch, the lining stitched in a hurry."
+   ],
+   "phrase": "The inciting incident: Rosalind is banished and flees to Arden, disguised as the shepherd Ganymede."
+  },
+  {
+   "id": "oak_poems",
+   "category": "Subplot",
+   "label": "Love poems on an oak",
+   "tile": {
+    "x": 12,
+    "y": 8
+   },
+   "observe": [
+    "An oak with verses carved into the bark. Every one is signed 'Rosalind'."
+   ],
+   "phrase": "A subplot: Orlando hangs poems on trees, while Ganymede offers to cure him of his love."
+  },
+  {
+   "id": "shepherd_hut",
+   "category": "Subplot",
+   "label": "The shepherd's hut",
+   "tile": {
+    "x": 21,
+    "y": 22
+   },
+   "observe": [
+    "A hut with two flutes, one for Silvius and one for Phoebe, who loves the wrong shepherd."
+   ],
+   "phrase": "Parallel plots mirror each other: Silvius loves Phoebe, who loves Ganymede, who loves Orlando."
+  },
+  {
+   "id": "cloak_rack",
+   "category": "Disguise",
+   "label": "Ganymede's cloak rack",
+   "tile": {
+    "x": 29,
+    "y": 10
+   },
+   "observe": [
+    "A rack with a shepherd's cloak and a gown folded beneath it."
+   ],
+   "phrase": "Disguise creates dramatic irony: the audience knows Ganymede is Rosalind, but Orlando does not."
+  },
+  {
+   "id": "garland",
+   "category": "Disguise",
+   "label": "A wedding garland",
+   "tile": {
+    "x": 18,
+    "y": 13
+   },
+   "observe": [
+    "A garland of forest flowers, left over from a wedding that has not yet happened."
+   ],
+   "phrase": "Resolution: the tangle ends in four weddings, restoring harmony and the Duke's rule."
+  }
+ ],
+ "scroll": {
+  "tile": {
+   "x": 23,
+   "y": 9
+  },
+  "foundLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Six threads gathered, and the paths begin to open. A scroll waits near the cottage."
+   }
+  ],
+  "afterLessonLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Speak to Ganymede. The shepherd boy has a plan to untangle the story."
+   }
+  ]
+ },
+ "lesson": {
+  "title": "Pacing, Parallel Plots, and Payoffs: Structuring a Narrative for Maximum Impact",
+  "videoUrl": "",
+  "slides": [
+   {
+    "heading": "The five-part structure",
+    "body": "A plot has five parts: exposition, inciting incident, rising action, climax, and resolution. Each part gives the story a job to do."
+   },
+   {
+    "heading": "Pacing",
+    "body": "Pacing is how fast the story moves. Comedy often speeds up near the climax so many threads can meet."
+   },
+   {
+    "heading": "Parallel plots",
+    "body": "Subplots mirror the main plot. In Arden, several courtships echo each other and make comic patterns."
+   },
+   {
+    "heading": "Dramatic irony",
+    "body": "When the audience knows something characters do not, such as who Ganymede really is, every line gains a second meaning."
+   }
+  ]
+ },
+ "challenge": {
+  "type": "timeline",
+  "npc": "rosalind",
+  "slots": [
+   "Exposition",
+   "Inciting Incident",
+   "Rising Action",
+   "Climax",
+   "Resolution"
+  ],
+  "events": [
+   {
+    "text": "Duke Frederick seizes his brother's dukedom, and Duke Senior lives in exile in the Forest of Arden.",
+    "slot": 0
+   },
+   {
+    "text": "Rosalind is banished from court and flees to Arden with Celia, disguised as the shepherd Ganymede.",
+    "slot": 1
+   },
+   {
+    "text": "Orlando hangs love poems on trees, and Ganymede offers to cure him by pretending to be Rosalind.",
+    "slot": 2
+   },
+   {
+    "text": "Rosalind promises to settle every tangled courtship in a single day, and all the lovers gather.",
+    "slot": 3
+   },
+   {
+    "text": "Rosalind reveals herself, four couples marry, and Duke Senior regains his dukedom.",
+    "slot": 4
+   }
+  ],
+  "irony": {
+   "prompt": "Which moment creates dramatic irony?",
+   "options": [
+    {
+     "text": "Ganymede, who is secretly Rosalind, advises Orlando on how to woo 'Rosalind', while Orlando has no idea.",
+     "correct": true,
+     "feedback": "Yes. The audience knows the secret, so every word carries a second meaning."
+    },
+    {
+     "text": "Orlando carves a poem into an oak tree.",
+     "correct": false,
+     "feedback": "This is plot action, but nobody is being deceived."
+    },
+    {
+     "text": "Touchstone jokes about wisdom and folly.",
+     "correct": false,
+     "feedback": "A joke, but not an example of the audience knowing a secret."
+    },
+    {
+     "text": "Duke Senior praises the peaceful forest.",
+     "correct": false,
+     "feedback": "A statement of theme, not irony."
+    }
+   ]
+  }
+ },
+ "thawLines": [
+  {
+   "speaker": "Ganymede",
+   "text": "The paths run straight at last. And look, a way out!"
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "You gave the story its shape, and the forest found its pace."
+  }
+ ],
+ "reflection": {
+  "prompt": "Imagine the Forest of Arden story told in a different order, such as with the resolution first. How would the structure change the humour and impact? Give one example.",
+  "minWords": 15
+ }
+}

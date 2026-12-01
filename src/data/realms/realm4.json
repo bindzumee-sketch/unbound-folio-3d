@@ -1,0 +1,465 @@
+{
+ "id": 4,
+ "title": "Realm 4: The Rialto and Courtroom of Venice",
+ "shardName": "Theme Shard IV: External Conflict and Persuasion",
+ "introNpc": "merchant",
+ "arrival": [
+  {
+   "speaker": "Bard's Quill",
+   "text": "Venice. The canals have run dry, and the courtroom is locked in silence: neither Shylock nor Antonio can speak."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "A merchant at the Rialto may tell you what has happened."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "merchant",
+   "name": "Rialto Merchant",
+   "tile": {
+    "x": 30,
+    "y": 10
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#6b4a2a",
+    "outfit": "#35507a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "intro": [
+     {
+      "speaker": "Rialto Merchant",
+      "text": "Stranger, you have come at the worst time. The canals are mud, the trial is stuck, and nobody will speak."
+     },
+     {
+      "speaker": "Rialto Merchant",
+      "text": "Antonio signed a bond with Shylock: a pound of flesh if the debt is not paid. Now Shylock demands it."
+     },
+     {
+      "speaker": "Rialto Merchant",
+      "text": "Look around the city for what both sides stand for. Then help Portia plead the case."
+     }
+    ],
+    "gather": [
+     {
+      "speaker": "Rialto Merchant",
+      "text": "Keep looking. Every side of this quarrel leaves marks on the city."
+     }
+    ],
+    "scroll": [
+     {
+      "speaker": "Rialto Merchant",
+      "text": "A scroll waits by the market bridge. Read it before the trial."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Rialto Merchant",
+      "text": "Go to Portia at the courtroom steps."
+     }
+    ],
+    "reflect": [
+     {
+      "speaker": "Rialto Merchant",
+      "text": "Write down what you learned of mercy and justice."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Rialto Merchant",
+      "text": "Water in the canals! And voices in the court! Thank you, scribe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "portia",
+   "name": "Portia",
+   "tile": {
+    "x": 24,
+    "y": 9
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#f1c9a5",
+    "hair": "#5a3a22",
+    "outfit": "#3d2466",
+    "accent": "#f1e4c3",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Portia",
+      "text": "I come as Balthazar, a young doctor of law. But the court is silent, and I cannot argue a case for nobody."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Portia",
+      "text": "The Duke waits. Help me build a case that is fair to both men."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Portia",
+      "text": "The quality of mercy has found its voice again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "shylock",
+   "name": "Shylock",
+   "tile": {
+    "x": 22,
+    "y": 9
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#c68863",
+    "hair": "#6a6a6a",
+    "outfit": "#1b1620",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Shylock",
+      "text": "I have my bond. It is sealed, signed, and lawful. And yet no words come."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Shylock",
+      "text": "Hath not a Jew eyes? I can speak again, and I will be heard."
+     }
+    ]
+   }
+  },
+  {
+   "id": "antonio",
+   "name": "Antonio",
+   "tile": {
+    "x": 26,
+    "y": 10
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#3a2415",
+    "outfit": "#35507a",
+    "accent": "#f1e4c3",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Antonio",
+      "text": "I signed freely, and I would sign again for my friend. But I cannot defend myself in this silence."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Antonio",
+      "text": "The trial can proceed with both sides heard."
+     }
+    ]
+   }
+  },
+  {
+   "id": "duke",
+   "name": "Duke of Venice",
+   "tile": {
+    "x": 28,
+    "y": 9
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e8bb94",
+    "hair": "#d9d4cc",
+    "outfit": "#6b2f3a",
+    "accent": "#d4a73a",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Duke of Venice",
+      "text": "I cannot rule on a silent case. Bring me a fair argument, or the city stays dry."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Duke of Venice",
+      "text": "Justice and mercy, heard together. The court is in order."
+     }
+    ]
+   }
+  }
+ ],
+ "clues": [
+  {
+   "id": "bond",
+   "category": "Justice",
+   "label": "The sealed bond",
+   "tile": {
+    "x": 5,
+    "y": 9
+   },
+   "observe": [
+    "A tablet of law, with the bond inscribed on it in cold, exact words."
+   ],
+   "phrase": "The bond is legal and exact: a strict reading of the law pits justice against human mercy."
+  },
+  {
+   "id": "scales",
+   "category": "Justice",
+   "label": "The court's scales",
+   "tile": {
+    "x": 14,
+    "y": 10
+   },
+   "observe": [
+    "A set of scales stands frozen, balanced between two heavy weights."
+   ],
+   "phrase": "Scales symbolise a fair judgement: the story asks whether justice alone is enough."
+  },
+  {
+   "id": "ledger",
+   "category": "Justice",
+   "label": "The merchant's ledger",
+   "tile": {
+    "x": 12,
+    "y": 16
+   },
+   "observe": [
+    "A ledger lists loans, interest, and a debt that cannot be paid."
+   ],
+   "phrase": "The debt escalates the external conflict: a business deal becomes a matter of life and death."
+  },
+  {
+   "id": "rain_barrel",
+   "category": "Mercy",
+   "label": "A rain barrel",
+   "tile": {
+    "x": 28,
+    "y": 16
+   },
+   "observe": [
+    "A rain barrel stands by the market stall. Its lid is cracked, and nothing drips from it."
+   ],
+   "phrase": "Rain imagery in Portia's speech: mercy falls on everyone, like rain from heaven."
+  },
+  {
+   "id": "bowl",
+   "category": "Mercy",
+   "label": "A beggar's bowl",
+   "tile": {
+    "x": 33,
+    "y": 10
+   },
+   "observe": [
+    "A beggar's bowl sits empty at the foot of the steps, and nobody has dropped a coin."
+   ],
+   "phrase": "Mercy is an act of giving: it blesses the giver and the receiver."
+  },
+  {
+   "id": "bells",
+   "category": "Mercy",
+   "label": "The chapel bells",
+   "tile": {
+    "x": 24,
+    "y": 16
+   },
+   "observe": [
+    "The chapel bell hangs silent, its rope frayed."
+   ],
+   "phrase": "Silence stands for stalemate: the clash of values cannot move until someone yields."
+  }
+ ],
+ "scroll": {
+  "tile": {
+   "x": 14,
+   "y": 16
+  },
+  "foundLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Six clues gathered, and the first trickle of water returns. A scroll waits by the market bridge."
+   }
+  ],
+  "afterLessonLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Go to Portia at the courtroom steps."
+   }
+  ]
+ },
+ "lesson": {
+  "title": "The Engine of Story: Escalating External Conflict to Reveal Moral Themes",
+  "videoUrl": "",
+  "slides": [
+   {
+    "heading": "External conflict",
+    "body": "External conflict pits a character against another person, a group, or a system. Here, Shylock's bond collides with Venice's law and Antonio's life."
+   },
+   {
+    "heading": "Escalation",
+    "body": "Stakes rise step by step: a loan, a bond, a trial. Each step raises the cost of failure."
+   },
+   {
+    "heading": "Two sides, both human",
+    "body": "Strong conflicts give both sides reasons. Shylock's pain and Antonio's risk are both real, so the audience cannot simply pick a villain."
+   },
+   {
+    "heading": "Rhetoric and theme",
+    "body": "Speakers use imagery, rhetorical questions, and contrast to persuade. The clash of mercy and justice reveals the story's moral theme."
+   }
+  ]
+ },
+ "challenge": {
+  "type": "courtroom",
+  "npc": "portia",
+  "partA": [
+   {
+    "excerpt": "The quality of mercy is not strain'd; it droppeth as the gentle rain from heaven upon the place beneath.",
+    "prompt": "What technique does Portia use here?",
+    "options": [
+     {
+      "text": "A comparison to gentle rain, giving mercy an image.",
+      "correct": true,
+      "feedback": "Yes. Mercy is compared to rain, which makes an abstract idea feel natural and generous."
+     },
+     {
+      "text": "A list of legal facts.",
+      "correct": false,
+      "feedback": "The speech is not legal reasoning. It appeals to feeling through imagery."
+     },
+     {
+      "text": "A threat to the court.",
+      "correct": false,
+      "feedback": "The tone is gentle, not threatening."
+     },
+     {
+      "text": "A joke to lighten the mood.",
+      "correct": false,
+      "feedback": "The language is serious and elevated."
+     }
+    ]
+   },
+   {
+    "excerpt": "Hath not a Jew eyes? If you prick us, do we not bleed? If you tickle us, do we not laugh?",
+    "prompt": "What technique builds empathy in Shylock's speech?",
+    "options": [
+     {
+      "text": "A run of rhetorical questions that ask the audience to see shared humanity.",
+      "correct": true,
+      "feedback": "Yes. The questions invite agreement and build empathy through pathos."
+     },
+     {
+      "text": "A comparison to rain.",
+      "correct": false,
+      "feedback": "The image of rain belongs to Portia's speech."
+     },
+     {
+      "text": "A reference to a legal statute.",
+      "correct": false,
+      "feedback": "The speech argues from shared experience, not from a statute."
+     },
+     {
+      "text": "A sudden change of subject.",
+      "correct": false,
+      "feedback": "The speech follows a steady build of examples."
+     }
+    ]
+   },
+   {
+    "excerpt": "It blesseth him that gives and him that takes.",
+    "prompt": "What contrast does this line set up?",
+    "options": [
+     {
+      "text": "A balance of two sides, showing mercy benefits both giver and receiver.",
+      "correct": true,
+      "feedback": "Yes. The balanced phrasing makes mercy seem fair to both parties."
+     },
+     {
+      "text": "A contrast between night and day.",
+      "correct": false,
+      "feedback": "No light and dark imagery appears in the line."
+     },
+     {
+      "text": "A contrast between the past and the future.",
+      "correct": false,
+      "feedback": "The contrast is between two parties, not two times."
+     },
+     {
+      "text": "A contrast between law and war.",
+      "correct": false,
+      "feedback": "The line does not mention law or war."
+     }
+    ]
+   }
+  ],
+  "partB": {
+   "prompt": "Choose the four arguments that, together, give the Duke a fair picture of both sides without oversimplifying either.",
+   "picks": 4,
+   "cards": [
+    {
+     "text": "The bond is sealed and signed, and the law gives Shylock the right to claim it.",
+     "good": true,
+     "feedback": "A fair statement of the justice side."
+    },
+    {
+     "text": "Mercy is a quality that blesses both the one who gives it and the one who receives it.",
+     "good": true,
+     "feedback": "A fair statement of the mercy side."
+    },
+    {
+     "text": "Shylock has been spat upon and scorned, so his thirst for revenge comes from real pain.",
+     "good": true,
+     "feedback": "It humanises Shylock without excusing him."
+    },
+    {
+     "text": "Antonio signed freely, and his friends fear for his life: his risk is real too.",
+     "good": true,
+     "feedback": "It acknowledges Antonio's stakes."
+    },
+    {
+     "text": "Shylock is simply a greedy villain and deserves no sympathy.",
+     "good": false,
+     "feedback": "This oversimplifies and removes the conflict's depth."
+    },
+    {
+     "text": "Antonio is a saint who has done nothing wrong.",
+     "good": false,
+     "feedback": "This oversimplifies the other side."
+    },
+    {
+     "text": "The law does not matter. Feelings alone should decide the case.",
+     "good": false,
+     "feedback": "It dismisses the stakes of the legal conflict."
+    }
+   ]
+  }
+ },
+ "thawLines": [
+  {
+   "speaker": "Duke of Venice",
+   "text": "The canals fill, and the silence breaks."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "You showed both sides of the conflict without flattening either."
+  }
+ ],
+ "reflection": {
+  "prompt": "Portia and Shylock both persuade the court. Choose one technique you saw (imagery, rhetorical questions, or contrast) and explain how it builds empathy without making one side a simple villain.",
+  "minWords": 15
+ }
+}

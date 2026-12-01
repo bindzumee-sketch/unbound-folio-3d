@@ -1,0 +1,485 @@
+{
+ "id": 6,
+ "title": "Realm 6: Elsinore Castle, Denmark",
+ "shardName": "Theme Shard VI: Intertextuality and Theme Synthesis",
+ "introNpc": "horatio",
+ "arrival": [
+  {
+   "speaker": "Bard's Quill",
+   "text": "Elsinore Castle. The court is gathered in the Great Hall, but the traveling players have forgotten their script, and King Claudius is unbothered."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "Find Horatio. He stands with Hamlet."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "horatio",
+   "name": "Horatio",
+   "tile": {
+    "x": 14,
+    "y": 16
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#3a2415",
+    "outfit": "#35507a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "intro": [
+     {
+      "speaker": "Horatio",
+      "text": "The players have lost their script, and the court is bored. Hamlet's plan is failing."
+     },
+     {
+      "speaker": "Horatio",
+      "text": "He wants to stage a play that mirrors the murder of his father. If Claudius is guilty, the play will show it."
+     },
+     {
+      "speaker": "Horatio",
+      "text": "Search the castle for the symbols that tell this story, then help Hamlet direct."
+     }
+    ],
+    "gather": [
+     {
+      "speaker": "Horatio",
+      "text": "Keep searching. A play that mirrors a crime needs the right signs."
+     }
+    ],
+    "scroll": [
+     {
+      "speaker": "Horatio",
+      "text": "A scroll waits near the east wall. Read it."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Horatio",
+      "text": "Go to Hamlet. He is waiting to direct."
+     }
+    ],
+    "reflect": [
+     {
+      "speaker": "Horatio",
+      "text": "Write your reflection on the play within the play."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Horatio",
+      "text": "Claudius has rushed from the hall. The King's guilt is plain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hamlet",
+   "name": "Hamlet",
+   "tile": {
+    "x": 21,
+    "y": 16
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e8bb94",
+    "hair": "#1b1620",
+    "outfit": "#1b1620",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Hamlet",
+      "text": "The play's the thing wherein I'll catch the conscience of the king. But I have no actors and no lines."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Hamlet",
+      "text": "You are my director, Kit. Choose the actions, props, and words, and watch the King."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Hamlet",
+      "text": "I have my proof. The play was the thing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "claudius",
+   "name": "King Claudius",
+   "tile": {
+    "x": 17,
+    "y": 9
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#d8a67f",
+    "hair": "#6a6a6a",
+    "outfit": "#6b2f3a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "King Claudius",
+      "text": "The play has not started, and I am already bored. What a dull court this is."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "King Claudius",
+      "text": "Give me some light! Away!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gertrude",
+   "name": "Queen Gertrude",
+   "tile": {
+    "x": 20,
+    "y": 9
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#f1c9a5",
+    "hair": "#a8452d",
+    "outfit": "#3d2466",
+    "accent": "#d4a73a",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Queen Gertrude",
+      "text": "Come sit by me, my Hamlet. Why so grim, and why so quiet?"
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Queen Gertrude",
+      "text": "The lady doth protest too much, methinks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "playerking",
+   "name": "Player King",
+   "tile": {
+    "x": 18,
+    "y": 15
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#d9d4cc",
+    "outfit": "#7b4bc4",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Player King",
+      "text": "I have the costume, but none of my lines. Please, a script!"
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Player King",
+      "text": "What a performance, and what a reaction."
+     }
+    ]
+   }
+  }
+ ],
+ "clues": [
+  {
+   "id": "script",
+   "category": "Mirror",
+   "label": "The players' script",
+   "tile": {
+    "x": 11,
+    "y": 9
+   },
+   "observe": [
+    "Torn pages scatter the floor, with scenes crossed out and half-rewritten."
+   ],
+   "phrase": "Intertextuality: a play inside the play echoes the main plot and exposes a truth."
+  },
+  {
+   "id": "orchard_bench",
+   "category": "Mirror",
+   "label": "An orchard bench",
+   "tile": {
+    "x": 24,
+    "y": 9
+   },
+   "observe": [
+    "A bench set for an orchard scene, empty and cold."
+   ],
+   "phrase": "The murder happened in an orchard, so the play within the play stages it in a garden."
+  },
+  {
+   "id": "queen_vow",
+   "category": "Mirror",
+   "label": "The Player Queen's vow",
+   "tile": {
+    "x": 6,
+    "y": 16
+   },
+   "observe": [
+    "A scrap of text: a queen swears she will never marry again."
+   ],
+   "phrase": "The Player Queen's vow echoes Gertrude's hasty remarriage, a pointed parallel."
+  },
+  {
+   "id": "poison",
+   "category": "Symbol",
+   "label": "A small vial",
+   "tile": {
+    "x": 29,
+    "y": 16
+   },
+   "observe": [
+    "A vial on a velvet cushion. Its glass is clear, and it glints with menace."
+   ],
+   "phrase": "Poison is a symbol of secret murder, and also of the 'poison' that spreads through Denmark."
+  },
+  {
+   "id": "crown",
+   "category": "Symbol",
+   "label": "A tarnished crown",
+   "tile": {
+    "x": 15,
+    "y": 21
+   },
+   "observe": [
+    "A crown, dull and bent, set on a cushion at the foot of the stage."
+   ],
+   "phrase": "The crown symbolises power taken by crime, and a throne that rests on guilt."
+  },
+  {
+   "id": "candle",
+   "category": "Symbol",
+   "label": "A guttering candle",
+   "tile": {
+    "x": 22,
+    "y": 21
+   },
+   "observe": [
+    "A tall candle flickers. When the draught comes, the whole hall seems to hold its breath."
+   ],
+   "phrase": "Light and shadow symbolise truth and concealment, and the play brings truth into the light."
+  }
+ ],
+ "scroll": {
+  "tile": {
+   "x": 26,
+   "y": 18
+  },
+  "foundLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Six clues gathered, and the hall grows warmer. A scroll waits by the east wall."
+   }
+  ],
+  "afterLessonLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Go to Hamlet. Direct the play with care, and watch the King."
+   }
+  ]
+ },
+ "lesson": {
+  "title": "Stories Within Stories: Using Intertextuality and Symbolism to Deepen Theme",
+  "videoUrl": "",
+  "slides": [
+   {
+    "heading": "Intertextuality",
+    "body": "Intertextuality is when one text echoes, mirrors, or quotes another. A play inside a play lets the author reflect the main story from a new angle."
+   },
+   {
+    "heading": "Meta-fiction",
+    "body": "When a story shows characters staging a story, we see how storytelling reveals truth. The audience watches an audience."
+   },
+   {
+    "heading": "Symbolism",
+    "body": "A prop or image carries extra meaning. A vial, a crown, or a candle can stand for murder, power, or truth."
+   },
+   {
+    "heading": "Theme through layers",
+    "body": "Stacking stories lets writers say what direct statements cannot. The mirror exposes what words alone would not."
+   }
+  ]
+ },
+ "challenge": {
+  "type": "mousetrap",
+  "npc": "hamlet",
+  "goal": 90,
+  "steps": [
+   {
+    "category": "Action",
+    "prompt": "Set the scene: a king sleeps in an orchard. Which stage action mirrors Claudius's crime?",
+    "options": [
+     {
+      "text": "The Player King lies down to sleep in a garden.",
+      "delta": 20,
+      "best": true,
+      "feedback": "The garden and the sleeper echo the murder. Claudius shifts in his seat."
+     },
+     {
+      "text": "The players perform a cheerful dance.",
+      "delta": 0,
+      "best": false,
+      "feedback": "A dance has no link to the murder. Claudius yawns."
+     },
+     {
+      "text": "The Queen walks off the stage.",
+      "delta": 5,
+      "best": false,
+      "feedback": "A small hint, but not the crime itself."
+     }
+    ]
+   },
+   {
+    "category": "Prop",
+    "prompt": "Which prop will make Claudius uneasy?",
+    "options": [
+     {
+      "text": "A small vial of poison.",
+      "delta": 20,
+      "best": true,
+      "feedback": "The vial speaks of secret murder. Claudius grips the arm of his throne."
+     },
+     {
+      "text": "A comic mask.",
+      "delta": 0,
+      "best": false,
+      "feedback": "A mask suggests comedy and does not point at the murder."
+     },
+     {
+      "text": "A feast table.",
+      "delta": 5,
+      "best": false,
+      "feedback": "A faint echo of the court, but nothing sharp."
+     }
+    ]
+   },
+   {
+    "category": "Dialogue",
+    "prompt": "Which line should the Player Queen speak?",
+    "options": [
+     {
+      "text": "A vow that she will never remarry, should her husband die.",
+      "delta": 20,
+      "best": true,
+      "feedback": "It echoes Gertrude's hasty remarriage. Claudius looks away."
+     },
+     {
+      "text": "A line about the weather.",
+      "delta": 0,
+      "best": false,
+      "feedback": "The weather means nothing here."
+     },
+     {
+      "text": "A line naming Claudius directly.",
+      "delta": 5,
+      "best": false,
+      "feedback": "Too direct. It warns Claudius and makes Hamlet look hostile."
+     }
+    ]
+   },
+   {
+    "category": "Action",
+    "prompt": "Now the crime itself. Which stage action mirrors the murder?",
+    "options": [
+     {
+      "text": "Lucianus, nephew to the king, pours poison in the sleeper's ear.",
+      "delta": 25,
+      "best": true,
+      "feedback": "The crime is staged exactly. Claudius is pale and sweating."
+     },
+     {
+      "text": "The villain bows politely.",
+      "delta": 0,
+      "best": false,
+      "feedback": "Nothing sinister happens. Claudius relaxes."
+     },
+     {
+      "text": "The sleeper wakes and laughs.",
+      "delta": 0,
+      "best": false,
+      "feedback": "The scene collapses into a joke."
+     }
+    ]
+   },
+   {
+    "category": "Dialogue",
+    "prompt": "Which line should Lucianus speak as he pours?",
+    "options": [
+     {
+      "text": "'Thoughts black, hands apt, drugs fit, and time agreeing.'",
+      "delta": 25,
+      "best": true,
+      "feedback": "The words are chilling. Claudius rises and cries for light."
+     },
+     {
+      "text": "A quiet sigh.",
+      "delta": 5,
+      "best": false,
+      "feedback": "Too quiet to carry the horror."
+     },
+     {
+      "text": "A silly joke.",
+      "delta": 0,
+      "best": false,
+      "feedback": "The audience laughs and the tension breaks."
+     }
+    ]
+   }
+  ],
+  "reactions": [
+   {
+    "min": 0,
+    "text": "Claudius watches calmly. The trap has not caught him."
+   },
+   {
+    "min": 30,
+    "text": "Claudius shifts in his seat."
+   },
+   {
+    "min": 60,
+    "text": "Claudius is pale and gripping his chair."
+   },
+   {
+    "min": 90,
+    "text": "Claudius breaks: 'Give me some light! Away!'"
+   }
+  ]
+ },
+ "thawLines": [
+  {
+   "speaker": "Hamlet",
+   "text": "Look! The King rises, and he cannot bear the sight."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "Your staging made the play a mirror, and the mirror told the truth."
+  }
+ ],
+ "reflection": {
+  "prompt": "A play within a play can reveal what direct accusation cannot. Choose one prop, action, or line from the Mousetrap and explain what it symbolises and how it helps reveal the theme.",
+  "minWords": 15
+ }
+}

@@ -111,10 +111,10 @@ export function createIntroScreen(app) {
     if (finished) return;
     finished = true;
     SaveSystem.update((data) => {
-      data.progress.scene = SAVE_SCENES.REALM1;
+      data.progress.scene = SAVE_SCENES.NEXUS;
       data.progress.flags.introSeen = true;
     });
-    app.show('game');
+    app.show('nexus');
   }
 
   function lightning() {
@@ -179,7 +179,7 @@ export function createIntroScreen(app) {
         [
           { speaker: QUILL, text: "Kit Arden... can you hear me? I am what remains of William Shakespeare's memory, and it is fading as his plays unravel." },
           { speaker: QUILL, text: 'You are in the Scriptorium Nexus, a library hanging between the pages. Seven realms are breaking. Restore what the Unmaking has stolen and gather the seven Theme Shards.' },
-          { speaker: QUILL, text: 'The first portal, Stratford-upon-Avon, is open. Step through.' }
+          { speaker: QUILL, text: 'The first portal, Stratford-upon-Avon, is open. Go to it, and step through.' }
         ],
         finish
       );

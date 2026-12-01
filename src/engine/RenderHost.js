@@ -12,8 +12,10 @@ export class RenderHost {
 
   constructor(container, { fov = 55, far = 140 } = {}) {
     this.container = container;
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    this.renderer = new THREE.WebGLRenderer({ antialias: !coarse, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5));
+    this.baseFov = fov;
     this.canvas = this.renderer.domElement;
     this.canvas.className = 'render-canvas';
     container.prepend(this.canvas);
@@ -32,7 +34,9 @@ export class RenderHost {
     const width = Math.max(1, this.container.clientWidth);
     const height = Math.max(1, this.container.clientHeight);
     this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
+    const aspect = width / height;
+    this.camera.aspect = aspect;
+    this.camera.fov = this.baseFov * (aspect < 1 ? Math.min(1.5, 1 / Math.sqrt(aspect)) : 1);
     this.camera.updateProjectionMatrix();
   }
 

@@ -11,7 +11,10 @@ export const PALETTE = {
 
 export const SAVE_SCENES = {
   INTRO: 'IntroScene',
+  NEXUS: 'NexusScene',
   REALM1: 'Realm1Scene'
 };
+
+export const realmScene = (id) => `Realm${id}Scene`;
 
 export const hexToNumber = (hex) => parseInt(hex.slice(1), 16);

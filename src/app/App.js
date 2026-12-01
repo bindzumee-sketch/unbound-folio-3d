@@ -6,6 +6,8 @@ import { createCreditsScreen } from '../screens/CreditsScreen.js';
 import { createCreatorScreen } from '../screens/CreatorScreen.js';
 import { createIntroScreen } from '../screens/IntroScreen.js';
 import { createGameScreen } from '../screens/GameScreen.js';
+import { createNexusScreen } from '../screens/NexusScreen.js';
+import { createEndingScreen } from '../screens/EndingScreen.js';
 
 const SCREENS = {
   menu: createMenuScreen,
@@ -13,7 +15,9 @@ const SCREENS = {
   credits: createCreditsScreen,
   creator: createCreatorScreen,
   intro: createIntroScreen,
-  game: createGameScreen
+  game: createGameScreen,
+  nexus: createNexusScreen,
+  ending: createEndingScreen
 };
 
 export class App {
@@ -28,17 +32,21 @@ export class App {
     document.body.classList.toggle('reduced-motion', SettingsStore.get().reducedMotion);
   }
 
-  show(name) {
+  show(name, params = {}) {
     if (this.current) this.current.destroy();
     this.current = null;
     this.token += 1;
     const token = this.token;
-    const screen = SCREENS[name](this);
+    const screen = SCREENS[name](this, params);
     if (token === this.token) this.current = screen;
     else screen.destroy();
   }
 
   routeSave(save) {
-    this.show(save.progress.scene === SAVE_SCENES.REALM1 ? 'game' : 'intro');
+    const scene = save.progress.scene;
+    const realm = /^Realm(\d)Scene$/.exec(scene);
+    if (realm) this.show('game', { realmId: Number(realm[1]) });
+    else if (scene === SAVE_SCENES.NEXUS) this.show('nexus');
+    else this.show('intro');
   }
 }

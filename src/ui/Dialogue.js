@@ -1,7 +1,9 @@
 import { el } from './dom.js';
+import { voice } from '../audio/Voice.js';
 
 export class Dialogue {
   constructor(parent) {
+    this.parent = parent;
     this.active = false;
     this.mode = null;
     this.queue = [];
@@ -32,6 +34,7 @@ export class Dialogue {
     this.mode = 'lines';
     this.choices.replaceChildren();
     this.root.classList.remove('hidden');
+    this.parent.classList.add('in-dialogue');
     this.showLine();
   }
 
@@ -39,6 +42,7 @@ export class Dialogue {
     const line = this.queue[this.index];
     this.name.textContent = line.speaker;
     this.full = line.text;
+    voice.speak(line.text, line.speaker, line.audio);
     this.typed = 0;
     this.text.textContent = '';
     this.hint.textContent = '';
@@ -85,6 +89,8 @@ export class Dialogue {
     this.root.classList.remove('hidden');
     this.name.textContent = speaker;
     this.text.textContent = prompt;
+    this.parent.classList.add('in-dialogue');
+    voice.speak(prompt, speaker);
     this.hint.textContent = 'Choose a line';
     this.choices.replaceChildren();
     options.forEach((option) => {
@@ -102,12 +108,16 @@ export class Dialogue {
     this.stopTyping();
     this.active = false;
     this.mode = null;
+    voice.stop();
+    this.parent.classList.remove('in-dialogue');
     this.root.classList.add('hidden');
     this.choices.replaceChildren();
   }
 
   destroy() {
     this.stopTyping();
+    voice.stop();
+    this.parent.classList.remove('in-dialogue');
     this.root.remove();
   }
 }

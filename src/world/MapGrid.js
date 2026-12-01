@@ -1,23 +1,41 @@
+const sizeOf = (item) => ({ w: item.w || 1, h: item.h || 1 });
+
 export function footprints(map) {
   const rects = [];
-  map.buildings.forEach((b) => rects.push({ x: b.x, y: b.y, w: b.w, h: b.h }));
-  map.stalls.forEach((s) => rects.push({ x: s.x, y: s.y, w: s.w, h: s.h }));
-  map.props.forEach((p) => rects.push({ x: p.x, y: p.y, w: p.w, h: p.h }));
-  map.trees.forEach((t) => rects.push({ x: t.x, y: t.y, w: 1, h: 1 }));
+  (map.buildings || []).forEach((b) => rects.push({ x: b.x, y: b.y, w: b.w, h: b.h }));
+  (map.stalls || []).forEach((s) => rects.push({ x: s.x, y: s.y, w: s.w, h: s.h }));
+  (map.walls || []).forEach((w) => rects.push({ x: w.x, y: w.y, w: w.w, h: w.h }));
+  (map.props || []).forEach((p) => {
+    if (p.blocks !== false) rects.push({ x: p.x, y: p.y, ...sizeOf(p) });
+  });
+  (map.trees || []).forEach((t) => rects.push({ x: t.x, y: t.y, w: 1, h: 1 }));
   return rects;
 }
 
-export function riverRects(map) {
-  const { y, h } = map.river;
-  const { x, w } = map.bridge;
-  return [
-    { x: 0, y, w: x, h },
-    { x: x + w, y, w: map.width - (x + w), h }
-  ];
+function bridged(map, x, y) {
+  return (map.bridges || []).some((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
+}
+
+export function waterRects(map) {
+  const rects = [];
+  (map.water || []).forEach((water) => {
+    for (let y = water.y; y < water.y + water.h; y += 1) {
+      let start = null;
+      for (let x = water.x; x <= water.x + water.w; x += 1) {
+        const open = x < water.x + water.w && !bridged(map, x, y);
+        if (open && start === null) start = x;
+        if (!open && start !== null) {
+          rects.push({ x: start, y, w: x - start, h: 1 });
+          start = null;
+        }
+      }
+    }
+  });
+  return rects;
 }
 
 export function blockedRects(map) {
-  return [...footprints(map), ...riverRects(map)];
+  return [...footprints(map), ...waterRects(map)];
 }
 
 export function buildBlockedGrid(map) {

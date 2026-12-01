@@ -64,3 +64,16 @@ export function showAward({ title, lines, buttons }) {
   lines.forEach((line) => panel.append(el('p', 'overlay-body', line)));
   panel.append(actions);
 }
+
+export function showArchive({ rows, overall }) {
+  const { panel, close } = openModal('modal-wide');
+  panel.append(el('h2', '', 'Folio Archive'), el('p', 'overlay-sub', `Overall analytical accuracy: ${overall}%`));
+  rows.forEach((row) => {
+    const status = row.accuracy === null ? row.status : `${row.status}, ${row.accuracy}% accuracy`;
+    panel.append(el('h3', '', row.title), el('p', 'overlay-note', status));
+    if (row.reflection) panel.append(el('p', 'journal-note', `Reflection: ${row.reflection}`));
+  });
+  const actions = el('div', 'overlay-nav');
+  actions.append(button('Close', close, 'overlay-button overlay-primary'));
+  panel.append(actions);
+}

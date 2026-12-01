@@ -1,0 +1,496 @@
+{
+ "id": 7,
+ "title": "Realm 7: The Globe Theatre, London",
+ "shardName": "Theme Shard VII: Holistic Synthesis",
+ "introNpc": "burbage",
+ "arrival": [
+  {
+   "speaker": "Bard's Quill",
+   "text": "The Globe Theatre, 1613. A spectral fire threatens to burn the wooden O before the final curtain, and the Unmaking waits in the wings."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "Find Richard Burbage, who is waiting on stage."
+  }
+ ],
+ "npcs": [
+  {
+   "id": "burbage",
+   "name": "Richard Burbage",
+   "tile": {
+    "x": 14,
+    "y": 9
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#d8a67f",
+    "hair": "#3a2415",
+    "outfit": "#6b2f3a",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "intro": [
+     {
+      "speaker": "Richard Burbage",
+      "text": "Quick, quick! The fire burns without heat, and the groundlings have forgotten why they came."
+     },
+     {
+      "speaker": "Richard Burbage",
+      "text": "Master Shakespeare must stage a last scene that proves stories endure. But the Unmaking is erasing the stage."
+     },
+     {
+      "speaker": "Richard Burbage",
+      "text": "Find the pieces of a story around the pit: setting, character, conflict, dialogue, plot, and impact."
+     }
+    ],
+    "gather": [
+     {
+      "speaker": "Richard Burbage",
+      "text": "Keep searching. Every part of a story is hidden somewhere in this theatre."
+     }
+    ],
+    "scroll": [
+     {
+      "speaker": "Richard Burbage",
+      "text": "A scroll waits near the gate. Read it."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "Richard Burbage",
+      "text": "Go to Master Shakespeare. The final scene is yours to direct."
+     }
+    ],
+    "reflect": [
+     {
+      "speaker": "Richard Burbage",
+      "text": "Write your reflection on the final scene."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Richard Burbage",
+      "text": "The fire is out, and the groundlings are cheering."
+     }
+    ]
+   }
+  },
+  {
+   "id": "shakespeare",
+   "name": "William Shakespeare",
+   "tile": {
+    "x": 17,
+    "y": 9
+   },
+   "lethargic": false,
+   "appearance": {
+    "skin": "#e8bb94",
+    "hair": "#3a2415",
+    "outfit": "#1b1620",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "William Shakespeare",
+      "text": "Kit! The Folio is nearly bound, but the Unmaking is taking the last pages. We must stage the final scene together."
+     }
+    ],
+    "writing": [
+     {
+      "speaker": "William Shakespeare",
+      "text": "The Censor comes. Use what each realm taught you, and the Groundlings will help us."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "William Shakespeare",
+      "text": "Well done, Kit Arden. The Folio holds, and so does the story."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ground1",
+   "name": "Groundling",
+   "tile": {
+    "x": 10,
+    "y": 13
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#c68863",
+    "hair": "#3a2415",
+    "outfit": "#5a3a22",
+    "accent": "#b8553a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Groundling",
+      "text": "We came for a play, but the stage is empty. Where is the story?"
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Groundling",
+      "text": "Huzzah! Do it again!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ground2",
+   "name": "Groundling",
+   "tile": {
+    "x": 14,
+    "y": 15
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#e0ac82",
+    "hair": "#a8452d",
+    "outfit": "#2f5d50",
+    "accent": "#d4a73a",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Groundling",
+      "text": "I paid a penny to stand. I want a story that moves me."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Groundling",
+      "text": "I wept, and I cheered. A fine afternoon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ground3",
+   "name": "Groundling",
+   "tile": {
+    "x": 20,
+    "y": 14
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#9a6644",
+    "hair": "#1b1620",
+    "outfit": "#35507a",
+    "accent": "#f1e4c3",
+    "hairStyle": "cropped"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Groundling",
+      "text": "The fire is cold and the stage is bare. Something is very wrong."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Groundling",
+      "text": "A play worth remembering."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ground4",
+   "name": "Groundling",
+   "tile": {
+    "x": 24,
+    "y": 16
+   },
+   "lethargic": true,
+   "appearance": {
+    "skin": "#f1c9a5",
+    "hair": "#6b4a2a",
+    "outfit": "#6b2f3a",
+    "accent": "#d4a73a",
+    "hairStyle": "long"
+   },
+   "lines": {
+    "default": [
+     {
+      "speaker": "Groundling",
+      "text": "Please, someone, give us a reason to stay."
+     }
+    ],
+    "done": [
+     {
+      "speaker": "Groundling",
+      "text": "Bravo! Bravo!"
+     }
+    ]
+   }
+  }
+ ],
+ "clues": [
+  {
+   "id": "torch",
+   "category": "Setting",
+   "label": "The stage lighting",
+   "tile": {
+    "x": 9,
+    "y": 10
+   },
+   "observe": [
+    "A torch above the stage burns without heat, and the stage below is bare."
+   ],
+   "phrase": "Setting: stage lighting, props, and place establish mood and meaning."
+  },
+  {
+   "id": "mask",
+   "category": "Character",
+   "label": "A costume trunk",
+   "tile": {
+    "x": 24,
+    "y": 10
+   },
+   "observe": [
+    "A trunk of costumes, every mask blank."
+   ],
+   "phrase": "Character: motive and choices make a character more than a costume."
+  },
+  {
+   "id": "quill",
+   "category": "Conflict",
+   "label": "The conflict board",
+   "tile": {
+    "x": 10,
+    "y": 17
+   },
+   "observe": [
+    "A board with a list of quarrels, each one struck through."
+   ],
+   "phrase": "Conflict: stakes give a story urgency and make an ending matter."
+  },
+  {
+   "id": "script",
+   "category": "Dialogue",
+   "label": "The prompt book",
+   "tile": {
+    "x": 23,
+    "y": 17
+   },
+   "observe": [
+    "A prompt book whose pages are blank."
+   ],
+   "phrase": "Dialogue: tone and word choice reveal feeling and subtext."
+  },
+  {
+   "id": "plot",
+   "category": "Plot",
+   "label": "The plot scroll",
+   "tile": {
+    "x": 17,
+    "y": 13
+   },
+   "observe": [
+    "A long scroll, with its sections cut apart and mixed."
+   ],
+   "phrase": "Plot: structure and sequence connect events so each part matters."
+  },
+  {
+   "id": "crowd",
+   "category": "Impact",
+   "label": "The empty pit",
+   "tile": {
+    "x": 17,
+    "y": 19
+   },
+   "observe": [
+    "The pit where the groundlings should be is cold and quiet."
+   ],
+   "phrase": "Impact: a story succeeds when audience feeling is moved, and every element must work together."
+  }
+ ],
+ "scroll": {
+  "tile": {
+   "x": 15,
+   "y": 20
+  },
+  "foundLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Six elements gathered, and the Globe glows a little. A scroll waits near the gate. Read it."
+   }
+  ],
+  "afterLessonLines": [
+   {
+    "speaker": "Bard's Quill",
+    "text": "Go to Master Shakespeare at the stage. The Censor is near."
+   }
+  ]
+ },
+ "lesson": {
+  "title": "The Composer's Craft: Synthesizing Narrative Elements to Create Lasting Literary Impact",
+  "videoUrl": "",
+  "slides": [
+   {
+    "heading": "Elements work together",
+    "body": "Setting, character, plot, conflict, and dialogue are not separate boxes. Each shapes the others."
+   },
+   {
+    "heading": "Impact comes from unity",
+    "body": "A story moves us when all of its parts point toward one theme and one feeling."
+   },
+   {
+    "heading": "Spotting distortion",
+    "body": "When one element is missing or wrong, the whole story weakens. A good composer notices which part has failed."
+   },
+   {
+    "heading": "Endings that resolve",
+    "body": "A strong ending uses setting, conflict, and tone together, so the final lines feel earned."
+   }
+  ]
+ },
+ "challenge": {
+  "type": "boss",
+  "npc": "shakespeare",
+  "waves": [
+   {
+    "distortion": "Macbeth wants to be king. He is sad. The end.",
+    "element": "character",
+    "restored": "Macbeth burns with ambition yet recoils at what it demands, and his mind is a battlefield.",
+    "explain": "The inner life and motive of the character have been stripped away."
+   },
+   {
+    "distortion": "The lovers meet somewhere. It is a place. Nothing in particular surrounds them.",
+    "element": "setting",
+    "restored": "Under a moonlit orchard, with a guard's lantern sweeping the path, the lovers whisper.",
+    "explain": "The details of place, time, and mood have been removed."
+   },
+   {
+    "distortion": "Rosalind is in Arden. Then Rosalind is at the wedding. Nothing in between matters.",
+    "element": "plot",
+    "restored": "Banished, disguised, and tangled in courtships, Rosalind earns her wedding.",
+    "explain": "The chain of events that links beginning to end has been cut."
+   },
+   {
+    "distortion": "Shylock and Antonio agree on everything, and nobody wants anything.",
+    "element": "conflict",
+    "restored": "A sealed bond and a plea for mercy collide, and the stakes are a life.",
+    "explain": "The clash of goals and values that creates tension is gone."
+   },
+   {
+    "distortion": "Hamlet says: 'I think the king did something bad. Probably.'",
+    "element": "dialogue",
+    "restored": "The play's the thing wherein I'll catch the conscience of the king.",
+    "explain": "The sharp diction and subtext of the speech have been flattened."
+   },
+   {
+    "distortion": "The Blasted Heath is bright and sunny, with cheerful birds singing.",
+    "element": "setting",
+    "restored": "Fog chokes the heath, and the air tastes of ash.",
+    "explain": "The setting now contradicts the mood the scene needs."
+   },
+   {
+    "distortion": "The Nurse suddenly speaks like a grim philosopher, and Juliet like a stern soldier.",
+    "element": "character",
+    "restored": "The Nurse chatters and fusses, and Juliet speaks with tender, secret fire.",
+    "explain": "The characters no longer act or sound like themselves."
+   },
+   {
+    "distortion": "The trial ends at once, because the Duke cancels the bond and nobody argues.",
+    "element": "conflict",
+    "restored": "The Duke weighs law against mercy while Portia argues for both.",
+    "explain": "The stakes and opposition have been erased."
+   }
+  ],
+  "resolution": {
+   "setting": [
+    {
+     "id": "dawn",
+     "label": "A breaking dawn over a quiet stage",
+     "line": "Light breaks softly over the quiet stage.",
+     "tag": "hope",
+     "score": 2
+    },
+    {
+     "id": "storm",
+     "label": "A thunderous storm",
+     "line": "Thunder rolls across the wooden O.",
+     "tag": "tragic",
+     "score": 2
+    },
+    {
+     "id": "dark",
+     "label": "An empty, dark stage",
+     "line": "The stage lies empty in the dark.",
+     "tag": "void",
+     "score": 0
+    }
+   ],
+   "conflict": [
+    {
+     "id": "reconcile",
+     "label": "Reconciliation through sacrifice",
+     "line": "Old enemies lay their weapons down, and one gives all to save the other.",
+     "tag": "hope",
+     "score": 2
+    },
+    {
+     "id": "realize",
+     "label": "Tragic realization",
+     "line": "Too late, the truth arrives, and with it the cost of every choice.",
+     "tag": "tragic",
+     "score": 2
+    },
+    {
+     "id": "ignore",
+     "label": "The conflict is ignored",
+     "line": "No one speaks of what was lost, and the matter is left unsaid.",
+     "tag": "void",
+     "score": 0
+    }
+   ],
+   "tone": [
+    {
+     "id": "hopeful",
+     "label": "Triumphant and hopeful",
+     "line": "So let the story rise, and let the living carry its light.",
+     "tag": "hope",
+     "score": 2
+    },
+    {
+     "id": "solemn",
+     "label": "Solemn and reflective",
+     "line": "Remember this, and let the silence after be our witness.",
+     "tag": "tragic",
+     "score": 2
+    },
+    {
+     "id": "flat",
+     "label": "Flat and matter-of-fact",
+     "line": "That is all that happened. The end.",
+     "tag": "void",
+     "score": 0
+    }
+   ],
+   "closing": "Our play is done: take it, and keep it unbound."
+  }
+ },
+ "thawLines": [
+  {
+   "speaker": "William Shakespeare",
+   "text": "The fire fades. The Censor is shaken."
+  },
+  {
+   "speaker": "Bard's Quill",
+   "text": "Now for the final act."
+  }
+ ],
+ "reflection": {
+  "prompt": "The final scene combined setting, character, conflict, and dialogue. Choose one choice you made in the Folio Editor and explain why it fits the story's theme.",
+  "minWords": 15
+ }
+}
