@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Unbound Folio - Teacher Data Center</title>
+<style>
+  :root { --bg:#f6f1e6; --card:#fffdf8; --ink:#241a12; --muted:#6a5a48; --line:#d9cdb6; --brand:#3d2466; --gold:#b8862b; --good:#2f6b3f; --warn:#9a6a10; --bad:#9a2f2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  header h1 { font-size:18px; margin:0; flex:1; }
+  main { max-width:1280px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  h2 { margin:0 0 10px; font-size:17px; } h3 { margin:14px 0 6px; font-size:15px; }
+  button, select, input { font:inherit; padding:7px 11px; border-radius:7px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+  button { cursor:pointer; } button:hover { border-color:var(--brand); }
+  button.primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+  button.good { background:var(--good); color:#fff; border-color:var(--good); }
+  button.bad { background:var(--bad); color:#fff; border-color:var(--bad); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid var(--gold); outline-offset:1px; }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  nav button[aria-selected="true"] { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+  .filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:3px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .stat b { display:block; font-size:24px; } .stat span { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f1e9d8; position:sticky; top:0; }
+  .scroll { overflow:auto; max-height:520px; border:1px solid var(--line); border-radius:8px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:99px; font-size:12px; font-weight:600; }
+  .pending { background:#fff0c9; color:var(--warn); } .approved { background:#d7efdc; color:var(--good); }
+  .rejected, .revoked { background:#f6d6d6; color:var(--bad); } .none { background:#eee; color:#555; }
+  .mastery { background:#d7efdc; color:var(--good); } .developing { background:#fff0c9; color:var(--warn); } .support { background:#f6d6d6; color:var(--bad); }
+  .muted { color:var(--muted); } .hidden { display:none !important; }
+  .error { color:var(--bad); font-weight:600; } .notice { background:#eef3fb; border:1px solid #c7d6ee; padding:10px; border-radius:8px; }
+  svg text { font:12px system-ui, sans-serif; fill:var(--ink); }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; margin-top:4px; } .legend i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+  @media (max-width:640px) { main { padding:8px; } .stat b { font-size:20px; } }
+</style>
+</head>
+<body>
+<header><h1>The Unbound Folio - Teacher Data Center</h1><span id="who" class="muted"></span><button id="logout" class="hidden">Sign out</button></header>
+<main>
+  <section id="login" class="card" style="max-width:420px;margin:40px auto">
+    <h2>Teacher sign-in</h2>
+    <p class="muted">Student names and records are protected. Sign in with the teacher password set on the server.</p>
+    <p><label>Password<br><input id="password" type="password" autocomplete="current-password" style="width:100%"></label></p>
+    <p id="loginError" class="error" role="alert"></p>
+    <button id="loginBtn" class="primary">Sign in</button>
+  </section>
+  <section id="app" class="hidden">
+    <nav role="tablist" id="tabs"></nav>
+    <div id="panel"></div>
+  </section>
+</main>
+<script type="module" src="/teacher/dashboard.js"></script>
+</body>
+</html>

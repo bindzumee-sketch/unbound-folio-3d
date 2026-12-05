@@ -1,0 +1,11 @@
+{
+  "name": "unbound-folio-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional online backend for The Unbound Folio: cloud saves, Knowledge Duel rooms, matchmaking, and a leaderboard. No dependencies.",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.mjs && node test-teacher.mjs && node test-static.mjs"
+  }
+}
