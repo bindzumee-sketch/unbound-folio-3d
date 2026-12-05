@@ -1,45 +1,11 @@
-# The Unbound Folio: Chronicles of the Bard's Realm (3D)
+# The Unbound Folio: Chronicles of the Bard's Realm
 
-Browser-based educational RPG built with Three.js and Vite. This is the 3D rebuild; the 2D Phaser version lives in the separate `unbound-folio` folder.
+A web-based educational RPG (Three.js and Vite, a PWA) that teaches how composers use character, setting, plot, conflict, and dialogue.
 
-## Run
+Quick start (Node 20+): `npm install`, `npm run dev`, `npm test`.
 
-Requires Node 20 or newer.
+Read first: `docs/PROJECT_OVERVIEW.md`. Also: `ARCHITECTURE`, `EDUCATION_AND_CONTENT` (how to add questions, lessons, and videos, and what the client still needs to supply), `SAVE_OFFLINE_PWA`, `MULTIPLAYER_AND_CLOUD` (the optional server), `TESTING_AND_EVIDENCE` (what is and is not verified, test checklist, evidence checklist), `TERMINOLOGY`, `DEPLOYMENT`, `FILE_CHANGES`.
 
-    npm install
-    npm run dev
-    npm test
+Controls: WASD or arrows to move, Space, F, or Enter to interact, Q and E (or drag) to rotate the camera left and right, J for the journal. On touch screens: hold on the left for a floating stick, drag on the right to rotate, Act button to interact.
 
-## Controls
-
-WASD or arrow keys to move. Q and R, or drag the mouse or screen, to rotate the camera. E, Space, or Enter to interact. J for the journal.
-On touch screens use the on-screen stick and Act button.
-
-## Structure
-
-- `src/engine`: Three.js rendering (voxel box batching, characters, camera, input, Stratford world)
-- `src/screens`: menu, settings, credits, character creator, intro, game
-- `src/quest`: Realm 1 quest logic, independent of rendering
-- `src/ui`: DOM interface (dialogue, HUD, modals, overlays)
-- `src/core`: save system, settings, scoring, constants
-- `src/world`: pure map grid and collision logic (unit tested)
-- `src/data`: JSON content (realms, map, character options, credits)
-
-## Status
-
-Playable: main menu, 3D character creator, 3D print shop intro, and Realm 1 (Stratford-upon-Avon) with the full quest: sensory notes, Muse's Scroll lesson, writing rounds, reflection log, and Theme Shard.
-All models are blocky placeholders built from code. The Scriptorium Nexus hub is not built yet.
-
-## Adding the lesson video
-
-Set `lesson.videoUrl` in `src/data/realms/realm1.json` to a video file URL. When empty, the slide lesson is shown instead.
-
-## Hosting on GitHub Pages
-
-1. Push the project to a GitHub repository (branch `main`).
-2. In the repository, open Settings, then Pages, and set Source to GitHub Actions.
-3. Each push builds and deploys the game.
-
-## Known limits
-
-The camera can pass through buildings. Models face one way and use simple swing animation.
+All sample questions, lesson notes, and competency descriptions are placeholders until the client supplies official materials.
