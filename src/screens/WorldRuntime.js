@@ -7,10 +7,13 @@ import { RenderHost } from '../engine/RenderHost.js';
 import { VoxelCharacter } from '../engine/VoxelCharacter.js';
 import { CameraRig } from '../engine/CameraRig.js';
 import { InputManager } from '../engine/InputManager.js';
-import { blockedRects } from '../world/MapGrid.js';
+import { blockedRects, footprints } from '../world/MapGrid.js';
 import { resolveMove, toWorldRects } from '../world/Collision.js';
 import { SettingsStore } from '../core/SettingsStore.js';
 import { voice } from '../audio/Voice.js';
+import { audio } from '../audio/AudioEngine.js';
+import { Economy } from '../core/Economy.js';
+import { SaveSystem } from '../core/SaveSystem.js';
 
 const PLAYER_RADIUS = 0.3;
 const NPC_RADIUS = 0.45;
@@ -26,6 +29,7 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
   const world = new World(host.scene, map, { reducedMotion: SettingsStore.get().reducedMotion });
   const rig = new CameraRig(host.camera);
   const solids = toWorldRects(blockedRects(map));
+  rig.setOccluders(toWorldRects(footprints(map)));
   const circles = [];
   const interactables = [];
   const npcs = [];
@@ -52,6 +56,8 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
     onJournal: guarded(handlers.onJournal),
     onMenu: guarded(handlers.onMenu),
     onNexus: handlers.onNexus ? guarded(handlers.onNexus) : null,
+    onSideTasks: handlers.onSideTasks ? guarded(handlers.onSideTasks) : null,
+    onHint: guarded(() => game.requestHint()),
     onVoice: () => {
       SettingsStore.set('voice', !SettingsStore.get().voice);
       voice.stop();
@@ -59,6 +65,16 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
     voiceAvailable: voice.available
   });
   const input = new InputManager(stage, { onJournal: guarded(handlers.onJournal) });
+  hud.setStats(Economy.snapshot());
+  const unsubscribe = [
+    Economy.on((event) => {
+      if (event.type === 'changed') hud.setStats(Economy.snapshot());
+    }),
+    SaveSystem.onChange((info) => hud.setSaveStatus(info))
+  ];
+  let stepTimer = 0;
+  let hint = null;
+  let idleTime = 0;
 
   const game = {
     save,
@@ -67,7 +83,7 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
     dialogue,
     map,
     addNpc(def) {
-      const character = new VoxelCharacter(def.appearance);
+      const character = new VoxelCharacter(def.appearance, { npc: true });
       const x = def.tile.x + 0.5;
       const z = def.tile.y + 0.5;
       character.group.position.set(x, 0, z);
@@ -88,6 +104,29 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
       setTimeout(() => flashLayer.classList.remove('flash-on'), 500);
     },
     isBlocked,
+    noteProgress() {
+      idleTime = 0;
+    },
+    /** Point an on-screen arrow at the nearest useful target for a few seconds. */
+    requestHint(seconds = 9) {
+      let best = null;
+      let bestDistance = Infinity;
+      interactables.forEach((item) => {
+        if (!item.active || !item.hintable) return;
+        const distance = Math.hypot(position.x - item.x, position.z - item.z);
+        if (distance < bestDistance) {
+          best = item;
+          bestDistance = distance;
+        }
+      });
+      idleTime = 0;
+      if (!best) {
+        hud.setPrompt(null);
+        return false;
+      }
+      hint = { item: best, until: time + seconds };
+      return true;
+    },
     leave: handlers.leave,
     showEnding: handlers.showEnding
   };
@@ -122,6 +161,32 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
     return from + diff * amount;
   }
 
+  function updateCompass() {
+    if (!hint || time > hint.until || destroyed || !hint.item.active) {
+      hint = null;
+      hud.setCompass(null);
+      return;
+    }
+    const s = toScreen(hint.item.x, 2.6, hint.item.z);
+    const w = host.width;
+    const h = host.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const margin = 46;
+    // behind the camera: flip so the arrow still points the right way
+    const sx = s.visible ? s.x : w - s.x;
+    const sy = s.visible ? s.y : h - s.y;
+    const onScreen = s.visible && sx > margin && sx < w - margin && sy > margin && sy < h - margin;
+    if (onScreen) {
+      hud.setCompass({ x: sx, y: sy - 34 + Math.sin(time * 6) * 6, angle: Math.PI });
+      return;
+    }
+    const dx = sx - cx;
+    const dy = sy - cy;
+    const scale = Math.min((cx - margin) / Math.max(Math.abs(dx), 0.001), (cy - margin) / Math.max(Math.abs(dy), 0.001));
+    hud.setCompass({ x: cx + dx * scale, y: cy + dy * scale, angle: Math.atan2(dy, dx) + Math.PI / 2 });
+  }
+
   function frame(delta) {
     time += delta;
     rig.rotate(input.consumeYaw(delta));
@@ -143,6 +208,15 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
     player.group.position.set(position.x, 0, position.z);
     player.group.rotation.y = facing;
     player.update(delta, wants && moved, time);
+    if (wants && moved) {
+      stepTimer += delta;
+      if (stepTimer > 0.38) {
+        stepTimer = 0;
+        audio.sfx('step');
+      }
+    } else {
+      stepTimer = 0.3;
+    }
 
     npcs.forEach((npc) => {
       const dx = position.x - npc.x;
@@ -156,11 +230,16 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
 
     world.update(delta, position);
     rig.update(delta, position);
+    if (world.setCutaway) world.setCutaway(host.camera.position, position);
+
+    idleTime += blocked ? 0 : delta;
+    if (!hint && idleTime > 75) game.requestHint();
+    updateCompass();
 
     const target = blocked ? null : findTarget();
     if (target) {
       const screen = toScreen(target.x, 2.3, target.z);
-      const key = input.touch ? 'Tap Act' : 'E';
+      const key = input.touch ? 'Tap Act' : 'Space';
       hud.setPrompt(screen.visible ? { text: `${key}: ${target.verb} ${target.label}`, x: screen.x, y: screen.y } : null);
     } else {
       hud.setPrompt(null);
@@ -168,7 +247,11 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
 
     if (input.consumeAction()) {
       if (dialogue.active) dialogue.advance();
-      else if (modalState.count === 0 && target) target.onUse(target);
+      else if (modalState.count === 0 && target) {
+        audio.sfx('interact');
+        idleTime = 0;
+        target.onUse(target);
+      }
     }
   }
 
@@ -179,6 +262,7 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
     },
     destroy() {
       destroyed = true;
+      unsubscribe.forEach((off) => off());
       input.dispose();
       dialogue.destroy();
       hud.destroy();

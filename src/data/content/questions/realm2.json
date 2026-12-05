@@ -1,0 +1,259 @@
+{
+  "bankId": "realm2",
+  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "questions": [
+    {
+      "id": "r2-q1",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "mcq",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "What is subtext?",
+      "options": [
+        "The meaning beneath the words",
+        "A character's name",
+        "The stage directions",
+        "A rhyme scheme"
+      ],
+      "answer": 0,
+      "explanation": "Subtext is what characters mean but do not say plainly."
+    },
+    {
+      "id": "r2-q2",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "tf",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "Dramatic irony happens when the audience knows something the characters do not.",
+      "answer": true,
+      "explanation": "The audience's extra knowledge adds a second meaning to the lines."
+    },
+    {
+      "id": "r2-q3",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "id",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "What figure of speech compares two things directly, such as 'Juliet is the sun'? (one word)",
+      "accepted": [
+        "metaphor"
+      ],
+      "answer": "metaphor",
+      "explanation": "A metaphor compares two things without using 'like' or 'as'."
+    },
+    {
+      "id": "r2-q4",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Why do the lovers speak quietly and in coded language?",
+      "options": [
+        "Guards and the feud make plain speech dangerous",
+        "They forgot their lines",
+        "They are rehearsing",
+        "The balcony is too high"
+      ],
+      "answer": 0,
+      "explanation": "Danger changes how people speak: quieter, shorter, more coded."
+    },
+    {
+      "id": "r2-q5",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Match each dialogue term to its meaning.",
+      "pairs": [
+        {
+          "left": "Diction",
+          "right": "word choice"
+        },
+        {
+          "left": "Imagery",
+          "right": "language that appeals to the senses"
+        },
+        {
+          "left": "Metaphor",
+          "right": "a direct comparison without like or as"
+        },
+        {
+          "left": "Subtext",
+          "right": "meaning beneath the words"
+        }
+      ],
+      "explanation": "These tools build tension and theme in dialogue."
+    },
+    {
+      "id": "r2-q6",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [],
+      "prompt": "Describe how danger changes the way characters speak.",
+      "keywords": [
+        [
+          "quiet",
+          "whisper",
+          "coded",
+          "short",
+          "careful",
+          "indirect"
+        ],
+        [
+          "danger",
+          "guards",
+          "risk",
+          "secret",
+          "feud"
+        ]
+      ],
+      "sampleAnswer": "Under threat, characters speak quietly and indirectly, hiding feelings in imagery.",
+      "explanation": "Pressure produces coded, cautious dialogue."
+    },
+    {
+      "id": "r2-q7",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "Romeo swears by the moon. Juliet answers, 'O, swear not by the moon, th'inconstant moon.' Why does she reject that oath?",
+      "options": [
+        "She distrusts a promise tied to something that keeps changing, which hints at her worry about his sincerity",
+        "She dislikes astronomy",
+        "The moon is not visible",
+        "She wants him to swear by a flower"
+      ],
+      "answer": 0,
+      "explanation": "Her words are about the moon, but the subtext is whether Romeo's love will change."
+    },
+    {
+      "id": "r2-q8",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "You are writing a scene where a character is furious but must stay polite at a dinner. Which line best shows this through subtext?",
+      "options": [
+        "'What a lovely speech. I'm sure no one noticed the mistakes.'",
+        "'I am so angry I could scream at you right now.'",
+        "'Pass the salt.'",
+        "'Dinner is at eight.'"
+      ],
+      "answer": 0,
+      "explanation": "The polite surface hides sharp meaning underneath, which is subtext."
+    },
+    {
+      "id": "r2-q9",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "tf",
+      "difficulty": 2,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "Short, clipped lines in an argument always mean the characters are calm.",
+      "answer": false,
+      "explanation": "Clipped lines more often show tension, urgency or anger."
+    },
+    {
+      "id": "r2-q10",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Match each dialogue technique to the effect it creates.",
+      "pairs": [
+        {
+          "left": "Interruption",
+          "right": "shows urgency or conflict"
+        },
+        {
+          "left": "Pause or silence",
+          "right": "hints at hidden feeling"
+        },
+        {
+          "left": "Repetition",
+          "right": "stresses an obsession or theme"
+        },
+        {
+          "left": "Rhetorical question",
+          "right": "invites the audience to reflect"
+        }
+      ],
+      "explanation": "Choosing a technique for its effect is how writers shape tension and theme."
+    },
+    {
+      "id": "r2-q11",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "Two characters talk about the weather while avoiding mention of a recent death. What does the weather talk most likely reveal?",
+      "options": [
+        "Their reluctance to face their grief directly",
+        "That they are interested in weather",
+        "That the setting is unimportant",
+        "That the plot is finished"
+      ],
+      "answer": 0,
+      "explanation": "Avoiding the real subject is a classic form of subtext."
+    },
+    {
+      "id": "r2-q12",
+      "realmId": 2,
+      "competencyId": "comp-dialogue",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Write one or two lines of dialogue in which a character hides jealousy, then explain the subtext.",
+      "keywords": [
+        [
+          "jealous",
+          "envy",
+          "envious",
+          "resent",
+          "bitter",
+          "jealousy"
+        ],
+        [
+          "subtext",
+          "hidden",
+          "really means",
+          "beneath",
+          "underneath",
+          "implies",
+          "actually"
+        ]
+      ],
+      "sampleAnswer": "'Congratulations. I suppose some people are just lucky.' The subtext is that the speaker resents the other person's success.",
+      "explanation": "Good subtext lets the speaker say one thing and mean another."
+    }
+  ]
+}

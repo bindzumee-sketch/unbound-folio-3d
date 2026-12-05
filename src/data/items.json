@@ -1,0 +1,560 @@
+{
+  "slots": [
+    "hairStyle",
+    "outfitStyle",
+    "coat",
+    "hat",
+    "shoes",
+    "carry",
+    "eyes",
+    "accessory"
+  ],
+  "slotLabels": {
+    "hairStyle": "Hair",
+    "outfitStyle": "Clothing",
+    "hat": "Hats",
+    "shoes": "Boots and Shoes",
+    "eyes": "Eyes",
+    "accessory": "Accessories",
+    "coat": "Coats",
+    "carry": "Baskets and Bags"
+  },
+  "defaults": {
+    "hairStyle": "hair-cropped",
+    "outfitStyle": "outfit-tunic",
+    "hat": "hat-none",
+    "shoes": "shoes-boots",
+    "eyes": "eyes-round",
+    "accessory": "acc-quill",
+    "coat": "coat-none",
+    "carry": "carry-none"
+  },
+  "items": [
+    {
+      "id": "hair-cropped",
+      "slot": "hairStyle",
+      "name": "Cropped",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair-long",
+      "slot": "hairStyle",
+      "name": "Long",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair-bun",
+      "slot": "hairStyle",
+      "name": "Top Bun",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair-bald",
+      "slot": "hairStyle",
+      "name": "Shaved",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair-curly",
+      "slot": "hairStyle",
+      "name": "Curls",
+      "unlock": {
+        "type": "level",
+        "value": 2
+      }
+    },
+    {
+      "id": "hair-braids",
+      "slot": "hairStyle",
+      "name": "Braids",
+      "unlock": {
+        "type": "realm",
+        "value": 2
+      }
+    },
+    {
+      "id": "outfit-tunic",
+      "slot": "outfitStyle",
+      "name": "Scribe Tunic",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "outfit-robe",
+      "slot": "outfitStyle",
+      "name": "Long Robe",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "outfit-doublet",
+      "slot": "outfitStyle",
+      "name": "Stratford Doublet",
+      "unlock": {
+        "type": "realm",
+        "value": 1
+      }
+    },
+    {
+      "id": "outfit-jerkin",
+      "slot": "outfitStyle",
+      "name": "Leather Jerkin",
+      "unlock": {
+        "type": "coins",
+        "price": 80
+      }
+    },
+    {
+      "id": "outfit-ruffled",
+      "slot": "outfitStyle",
+      "name": "Ruffled Collar",
+      "unlock": {
+        "type": "achievement",
+        "id": "scholar-three"
+      }
+    },
+    {
+      "id": "hat-none",
+      "slot": "hat",
+      "name": "No Hat",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hat-scribe-cap",
+      "slot": "hat",
+      "name": "Scribe Cap",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hat-feather",
+      "slot": "hat",
+      "name": "Feathered Cap",
+      "unlock": {
+        "type": "coins",
+        "price": 60
+      }
+    },
+    {
+      "id": "hat-jester",
+      "slot": "hat",
+      "name": "Touchstone's Cap",
+      "unlock": {
+        "type": "realm",
+        "value": 5
+      }
+    },
+    {
+      "id": "hat-laurel",
+      "slot": "hat",
+      "name": "Laurel Wreath",
+      "unlock": {
+        "type": "realm",
+        "value": 7
+      }
+    },
+    {
+      "id": "hat-crown",
+      "slot": "hat",
+      "name": "Composer's Crown",
+      "unlock": {
+        "type": "achievement",
+        "id": "master-seven"
+      }
+    },
+    {
+      "id": "shoes-boots",
+      "slot": "shoes",
+      "name": "Leather Boots",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "shoes-sandals",
+      "slot": "shoes",
+      "name": "Sandals",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "shoes-buskins",
+      "slot": "shoes",
+      "name": "Buskins",
+      "unlock": {
+        "type": "coins",
+        "price": 50
+      }
+    },
+    {
+      "id": "shoes-gold",
+      "slot": "shoes",
+      "name": "Golden Boots",
+      "unlock": {
+        "type": "level",
+        "value": 5
+      }
+    },
+    {
+      "id": "eyes-round",
+      "slot": "eyes",
+      "name": "Round",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "eyes-narrow",
+      "slot": "eyes",
+      "name": "Narrow",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "eyes-wide",
+      "slot": "eyes",
+      "name": "Wide",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "eyes-sparkle",
+      "slot": "eyes",
+      "name": "Sparkling",
+      "unlock": {
+        "type": "achievement",
+        "id": "perfectionist"
+      }
+    },
+    {
+      "id": "acc-none",
+      "slot": "accessory",
+      "name": "None",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "acc-quill",
+      "slot": "accessory",
+      "name": "Quill",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "acc-glasses",
+      "slot": "accessory",
+      "name": "Round Glasses",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "acc-scarf",
+      "slot": "accessory",
+      "name": "Wool Scarf",
+      "unlock": {
+        "type": "level",
+        "value": 3
+      }
+    },
+    {
+      "id": "acc-cape",
+      "slot": "accessory",
+      "name": "Heath Cape",
+      "unlock": {
+        "type": "realm",
+        "value": 3
+      }
+    },
+    {
+      "id": "acc-mask",
+      "slot": "accessory",
+      "name": "Masquerade Mask",
+      "unlock": {
+        "type": "coins",
+        "price": 70
+      }
+    },
+    {
+      "id": "hair-ponytail",
+      "slot": "hairStyle",
+      "name": "Ponytail",
+      "unlock": {
+        "type": "free"
+      },
+      "forms": [
+        "girl"
+      ]
+    },
+    {
+      "id": "hair-bob",
+      "slot": "hairStyle",
+      "name": "Short Bob",
+      "unlock": {
+        "type": "free"
+      },
+      "forms": [
+        "girl"
+      ]
+    },
+    {
+      "id": "hair-quiff",
+      "slot": "hairStyle",
+      "name": "Quiff",
+      "unlock": {
+        "type": "free"
+      },
+      "forms": [
+        "boy"
+      ]
+    },
+    {
+      "id": "hair-wavy",
+      "slot": "hairStyle",
+      "name": "Short Waves",
+      "unlock": {
+        "type": "free"
+      },
+      "forms": [
+        "boy"
+      ]
+    },
+    {
+      "id": "outfit-vest",
+      "slot": "outfitStyle",
+      "name": "Waistcoat",
+      "unlock": {
+        "type": "free"
+      },
+      "forms": [
+        "boy"
+      ]
+    },
+    {
+      "id": "outfit-pinafore",
+      "slot": "outfitStyle",
+      "name": "Pinafore",
+      "unlock": {
+        "type": "free"
+      },
+      "forms": [
+        "girl"
+      ]
+    },
+    {
+      "id": "coat-none",
+      "slot": "coat",
+      "name": "No Coat",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "coat-wool",
+      "slot": "coat",
+      "name": "Stratford Wool Coat",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm1:all",
+        "label": "Finish all Stratford side tasks"
+      },
+      "color": "#6b5a48",
+      "trim": "#d9d4cc",
+      "length": "long"
+    },
+    {
+      "id": "coat-cloak",
+      "slot": "coat",
+      "name": "Verona Evening Cloak",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm2:all",
+        "label": "Finish all Verona side tasks"
+      },
+      "color": "#6b2f3a",
+      "trim": "#d4a73a",
+      "length": "short"
+    },
+    {
+      "id": "coat-greatcoat",
+      "slot": "coat",
+      "name": "Heath Greatcoat",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm3:all",
+        "label": "Finish all Heath side tasks"
+      },
+      "color": "#4a4a58",
+      "trim": "#a8452d",
+      "length": "long"
+    },
+    {
+      "id": "coat-merchant",
+      "slot": "coat",
+      "name": "Merchant's Coat",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm4:all",
+        "label": "Finish all Venice side tasks"
+      },
+      "color": "#35507a",
+      "trim": "#d4a73a",
+      "length": "long"
+    },
+    {
+      "id": "coat-forest",
+      "slot": "coat",
+      "name": "Forester's Coat",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm5:all",
+        "label": "Finish all Arden side tasks"
+      },
+      "color": "#2f5d50",
+      "trim": "#c9a14a",
+      "length": "long"
+    },
+    {
+      "id": "coat-court",
+      "slot": "coat",
+      "name": "Court Coat",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm6:all",
+        "label": "Finish all Elsinore side tasks"
+      },
+      "color": "#3d2466",
+      "trim": "#d9d4cc",
+      "length": "long"
+    },
+    {
+      "id": "coat-globe",
+      "slot": "coat",
+      "name": "Globe Players' Coat",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm7:all",
+        "label": "Finish all Globe side tasks"
+      },
+      "color": "#b8553a",
+      "trim": "#f1e4c3",
+      "length": "long"
+    },
+    {
+      "id": "shoes-snow",
+      "slot": "shoes",
+      "name": "Snow Boots",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm1:frozen-trail",
+        "label": "Complete \"Walk the Frozen Town\" in Stratford"
+      }
+    },
+    {
+      "id": "shoes-riding",
+      "slot": "shoes",
+      "name": "Riding Boots",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm4:canal-walk",
+        "label": "Complete \"Canal Crossing\" in Venice"
+      }
+    },
+    {
+      "id": "shoes-trail",
+      "slot": "shoes",
+      "name": "Trail Boots",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm5:forest-herbs",
+        "label": "Complete \"Forester's Herbs\" in Arden"
+      }
+    },
+    {
+      "id": "carry-none",
+      "slot": "carry",
+      "name": "Nothing",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "carry-basket",
+      "slot": "carry",
+      "name": "Forager's Basket",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm1:lost-quills",
+        "label": "Complete \"The Lost Quills\" in Stratford"
+      }
+    },
+    {
+      "id": "carry-lantern",
+      "slot": "carry",
+      "name": "Garden Lantern",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm2:orchard-lanterns",
+        "label": "Complete \"Lantern Lighting\" in Verona"
+      }
+    },
+    {
+      "id": "carry-satchel",
+      "slot": "carry",
+      "name": "Scribe's Satchel",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm4:ledger-sort",
+        "label": "Complete \"The Merchant's Ledger\" in Venice"
+      }
+    },
+    {
+      "id": "carry-book",
+      "slot": "carry",
+      "name": "Folio Book",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm6:play-script",
+        "label": "Complete \"Order the Play\" in Elsinore"
+      }
+    },
+    {
+      "id": "hat-flower",
+      "slot": "hat",
+      "name": "Garden Wreath",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm2:balcony-petals",
+        "label": "Complete \"Petals for the Balcony\" in Verona"
+      }
+    },
+    {
+      "id": "hat-hood",
+      "slot": "hat",
+      "name": "Heath Hood",
+      "unlock": {
+        "type": "sidetask",
+        "id": "realm3:heath-cairns",
+        "label": "Complete \"Heath Cairns\" in the Heath"
+      }
+    }
+  ]
+}

@@ -1,21 +1,18 @@
 import { RenderHost } from '../engine/RenderHost.js';
 import { NexusWorld } from '../engine/NexusWorld.js';
 import { SaveSystem } from '../core/SaveSystem.js';
-import { overallAccuracy, realmAccuracies } from '../core/Scoring.js';
+import { overallAccuracy } from '../core/Scoring.js';
+import { portalState, lockedReason } from '../core/progression.js';
+import { showPauseMenu } from '../ui/Modals.js';
+import { showProgressModal } from '../ui/ProgressView.js';
+import scoring from '../data/content/scoring.json';
 import { SAVE_SCENES } from '../core/constants.js';
-import { confirmDialog, showArchive } from '../ui/Modals.js';
+import { audio } from '../audio/AudioEngine.js';
 import { showToast } from '../ui/Toast.js';
 import { REALMS, NEXUS_MAP, shortTitle } from '../data/registry.js';
 import { createWorldRuntime } from './WorldRuntime.js';
 
 const QUILL = "Bard's Quill";
-
-export function portalState(id, completed) {
-  if (completed.includes(id)) return 'complete';
-  if (id === 1) return 'open';
-  if (id === 7) return completed.filter((n) => n < 7).length >= 6 ? 'open' : 'locked';
-  return completed.includes(id - 1) ? 'open' : 'locked';
-}
 
 export function createNexusScreen(app) {
   const save = SaveSystem.load();
@@ -34,6 +31,7 @@ export function createNexusScreen(app) {
 
   const completed = save.progress.completedRealms;
   const flags = save.progress.flags;
+  const minAccuracy = scoring.unlock.minAccuracy;
   const overall = overallAccuracy(flags);
 
   const runtime = createWorldRuntime({
@@ -43,13 +41,7 @@ export function createNexusScreen(app) {
     World: NexusWorld,
     handlers: {
       onJournal: () => openArchive(),
-      onMenu: () =>
-        confirmDialog({
-          message: 'Return to the main menu? Your progress is saved.',
-          confirmLabel: 'Main Menu',
-          cancelLabel: 'Stay',
-          onConfirm: () => app.show('menu')
-        }),
+      onMenu: () => showPauseMenu({ onMenu: () => app.show('menu'), onSettings: () => app.show('settings') }),
       leave: () => {},
       showEnding: () => app.show('ending')
     }
@@ -57,7 +49,7 @@ export function createNexusScreen(app) {
   const { game } = runtime;
   game.hud.setTitle('The Scriptorium Nexus');
   game.hud.setCounts(`Theme Shards ${completed.length}/7   Accuracy ${overall}%`);
-  const next = REALMS.find((entry) => portalState(entry.id, completed) === 'open');
+  const next = REALMS.find((entry) => portalState(entry.id, save, minAccuracy) === 'open');
   game.hud.setObjective(
     completed.includes(7)
       ? 'All realms restored. Speak to the Bard\'s Quill for the ending.'
@@ -68,21 +60,12 @@ export function createNexusScreen(app) {
   game.world.setRestoration(completed.length / 7, false);
   const states = {};
   REALMS.forEach((entry) => {
-    states[entry.id] = portalState(entry.id, completed);
+    states[entry.id] = portalState(entry.id, save, minAccuracy);
   });
   game.world.setPortalStates(states);
 
   function openArchive() {
-    const accuracies = realmAccuracies(flags);
-    showArchive({
-      overall,
-      rows: REALMS.map((entry) => ({
-        title: entry.realm.title,
-        status: { complete: 'Restored', open: 'Open', locked: 'Locked' }[states[entry.id]],
-        accuracy: accuracies[entry.id] ?? null,
-        reflection: save.progress.reflections[`realm${entry.id}`] || ''
-      }))
-    });
+    showProgressModal(SaveSystem.load());
   }
 
   NEXUS_MAP.props
@@ -98,10 +81,7 @@ export function createNexusScreen(app) {
         radius: 2.2,
         onUse: () => {
           if (states[prop.portal] === 'locked') {
-            const text =
-              prop.portal === 7
-                ? 'The Globe is sealed until the first six realms are restored.'
-                : `This portal is sealed until Realm ${prop.portal - 1} is restored.`;
+            const text = lockedReason(prop.portal, SaveSystem.load(), minAccuracy);
             game.dialogue.show([{ speaker: QUILL, text }], () => {});
             return;
           }
@@ -115,7 +95,10 @@ export function createNexusScreen(app) {
               ]
             },
             (go) => {
-              if (go) app.show('game', { realmId: prop.portal });
+              if (go) {
+                audio.sfx('portal');
+                app.show('game', { realmId: prop.portal });
+              }
             }
           );
         }
@@ -151,6 +134,25 @@ export function createNexusScreen(app) {
         () => {}
       );
     }
+  });
+
+  game.addInteractable({
+    id: 'wardrobe',
+    label: 'Wardrobe Mirror',
+    verb: 'Open',
+    x: 10.5,
+    z: 17.5,
+    radius: 2,
+    onUse: () => app.show('wardrobe', { from: 'nexus' })
+  });
+  game.addInteractable({
+    id: 'practice',
+    label: 'Practice Hall',
+    verb: 'Enter',
+    x: 21.5,
+    z: 17.5,
+    radius: 2,
+    onUse: () => app.show('practice')
   });
 
   game.addInteractable({

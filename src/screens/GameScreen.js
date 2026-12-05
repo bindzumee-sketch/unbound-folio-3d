@@ -1,11 +1,12 @@
 import { RenderHost } from '../engine/RenderHost.js';
 import { RealmWorld } from '../engine/RealmWorld.js';
 import { SaveSystem } from '../core/SaveSystem.js';
-import { confirmDialog, showJournal } from '../ui/Modals.js';
+import { confirmDialog, showJournal, showPauseMenu } from '../ui/Modals.js';
 import { showToast } from '../ui/Toast.js';
 import { RealmQuest } from '../quest/RealmQuest.js';
 import { realmById } from '../data/registry.js';
 import { createWorldRuntime } from './WorldRuntime.js';
+import { showSideTasks } from '../ui/SideTasks.js';
 
 export function createGameScreen(app, params = {}) {
   const entry = realmById(params.realmId || 1);
@@ -28,6 +29,7 @@ export function createGameScreen(app, params = {}) {
     World: RealmWorld,
     handlers: {
       onJournal: () => showJournal(quest.journalData()),
+      onSideTasks: () => showSideTasks(entry.id),
       onNexus: () =>
         confirmDialog({
           message: 'Return to the Scriptorium Nexus? Your progress is saved at each step.',
@@ -35,13 +37,7 @@ export function createGameScreen(app, params = {}) {
           cancelLabel: 'Stay',
           onConfirm: () => app.show('nexus')
         }),
-      onMenu: () =>
-        confirmDialog({
-          message: 'Return to the main menu? Your progress is saved at each step.',
-          confirmLabel: 'Main Menu',
-          cancelLabel: 'Stay',
-          onConfirm: () => app.show('menu')
-        }),
+      onMenu: () => showPauseMenu({ onNexus: () => app.show('nexus'), onMenu: () => app.show('menu'), onSettings: () => app.show('settings') }),
       leave: () => app.show('nexus'),
       showEnding: () => app.show('ending')
     }

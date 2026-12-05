@@ -1,8 +1,8 @@
 import { el } from '../ui/dom.js';
 import { modalState } from '../ui/modalState.js';
 
-const ACTION_KEYS = new Set(['KeyE', 'Space', 'Enter']);
-const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyR', 'Space', 'Enter', 'KeyE']);
+const ACTION_KEYS = new Set(['Space', 'Enter', 'KeyF']);
+const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyE', 'Space', 'Enter', 'KeyF']);
 const STICK_RADIUS = 58;
 const DEAD_ZONE = 0.12;
 const UI_SELECTOR = '.hud-button, .hud-panel, .touch-action, .touch-rotate, .dialogue-box, .choice, .overlay';
@@ -176,7 +176,7 @@ export class InputManager {
     this.yawDelta = 0;
     if (modalState.count === 0) {
       if (this.down.has('KeyQ')) amount -= delta * 1.8;
-      if (this.down.has('KeyR')) amount += delta * 1.8;
+      if (this.down.has('KeyE')) amount += delta * 1.8;
       amount += this.rotateHeld * delta * 1.8;
     }
     return amount;

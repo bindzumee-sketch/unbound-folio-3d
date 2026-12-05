@@ -1,0 +1,266 @@
+{
+  "bankId": "realm3",
+  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "questions": [
+    {
+      "id": "r3-q1",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "mcq",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "A character who contrasts with another to highlight differences is called a:",
+      "options": [
+        "Foil",
+        "Narrator",
+        "Chorus",
+        "Prologue"
+      ],
+      "answer": 0,
+      "explanation": "Banquo is a foil for Macbeth."
+    },
+    {
+      "id": "r3-q2",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "tf",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "An aside lets a character speak private thoughts to the audience.",
+      "answer": true,
+      "explanation": "Asides reveal the gap between public and private selves."
+    },
+    {
+      "id": "r3-q3",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "id",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "What term describes a trait that leads a tragic hero to ruin? (two words)",
+      "accepted": [
+        "tragic flaw",
+        "fatal flaw",
+        "hamartia"
+      ],
+      "answer": "tragic flaw",
+      "explanation": "Macbeth's unchecked ambition is a tragic flaw."
+    },
+    {
+      "id": "r3-q4",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Which pair best describes Macbeth's internal conflict?",
+      "options": [
+        "Ambition versus conscience",
+        "Love versus duty to the king",
+        "Greed versus hunger",
+        "Fear of water"
+      ],
+      "answer": 0,
+      "explanation": "He wants the crown but recoils at what it demands."
+    },
+    {
+      "id": "r3-q5",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Match each character term to its meaning.",
+      "pairs": [
+        {
+          "left": "Aside",
+          "right": "private thought spoken to the audience"
+        },
+        {
+          "left": "Foil",
+          "right": "character who contrasts another"
+        },
+        {
+          "left": "Internal conflict",
+          "right": "struggle within a character"
+        },
+        {
+          "left": "Tragic flaw",
+          "right": "trait that leads to downfall"
+        }
+      ],
+      "explanation": "These terms describe how characters are built."
+    },
+    {
+      "id": "r3-q6",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [],
+      "prompt": "Explain how Banquo helps us understand Macbeth.",
+      "keywords": [
+        [
+          "banquo",
+          "foil",
+          "contrast"
+        ],
+        [
+          "macbeth",
+          "ambition",
+          "prophecy"
+        ],
+        [
+          "differently",
+          "different",
+          "cautious",
+          "suspicious",
+          "react"
+        ]
+      ],
+      "sampleAnswer": "Banquo hears the same prophecy but reacts with suspicion, which highlights Macbeth's ambition.",
+      "explanation": "A foil sharpens a character by contrast."
+    },
+    {
+      "id": "r3-q7",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "Lady Macbeth urges ambition early on, then sleepwalks and tries to wash her hands. What does this shift reveal?",
+      "options": [
+        "Guilt has overcome her earlier resolve, showing internal conflict",
+        "She has become more ambitious",
+        "She wants to clean the castle",
+        "Nothing has changed about her"
+      ],
+      "answer": 0,
+      "explanation": "The change shows her conscience breaking through her earlier confidence."
+    },
+    {
+      "id": "r3-q8",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Which line characterises Mara indirectly?",
+      "options": [
+        "Mara slipped her last coin into the beggar's cup and told the baker she was not hungry.",
+        "Mara was generous.",
+        "Mara was born in spring.",
+        "Mara had brown hair."
+      ],
+      "answer": 0,
+      "explanation": "Indirect characterisation shows traits through actions and speech."
+    },
+    {
+      "id": "r3-q9",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "tf",
+      "difficulty": 2,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A trait that never causes a character any trouble works as a tragic flaw.",
+      "answer": false,
+      "explanation": "A tragic flaw must contribute to the character's downfall."
+    },
+    {
+      "id": "r3-q10",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Match each characterisation term to its meaning.",
+      "pairs": [
+        {
+          "left": "Direct characterisation",
+          "right": "the narrator states a trait"
+        },
+        {
+          "left": "Indirect characterisation",
+          "right": "traits shown through actions and speech"
+        },
+        {
+          "left": "Foil",
+          "right": "a character who contrasts with another"
+        },
+        {
+          "left": "Dynamic character",
+          "right": "a character who changes over the story"
+        }
+      ],
+      "explanation": "Knowing these terms helps you plan and analyse characters."
+    },
+    {
+      "id": "r3-q11",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A hero refuses a crown twice in Act 1 but seizes it in Act 3 after a prophecy. Which explanation fits best?",
+      "options": [
+        "Outside temptation awakened a desire that was already inside him",
+        "The crown changed its appearance",
+        "He forgot his earlier refusal",
+        "The prophecy is unrelated"
+      ],
+      "answer": 0,
+      "explanation": "Internal conflict is revealed when a temptation meets a hidden desire."
+    },
+    {
+      "id": "r3-q12",
+      "realmId": 3,
+      "competencyId": "comp-character",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Give a character a strength that becomes a tragic flaw, and explain how it leads to a downfall.",
+      "keywords": [
+        [
+          "strength",
+          "pride",
+          "loyal",
+          "loyalty",
+          "ambition",
+          "courage",
+          "trust",
+          "confidence"
+        ],
+        [
+          "downfall",
+          "leads",
+          "causes",
+          "ruin",
+          "fall",
+          "mistake",
+          "consequence",
+          "destroy"
+        ]
+      ],
+      "sampleAnswer": "Her loyalty is a strength, but it blinds her to her friend's lies, and that mistake ruins her family.",
+      "explanation": "A tragic flaw grows from a strength or desire and drives the downfall."
+    }
+  ]
+}

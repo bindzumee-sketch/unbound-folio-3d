@@ -1,492 +1,598 @@
 {
- "id": 1,
- "title": "Realm 1: Stratford-upon-Avon",
- "shardName": "Theme Shard I: Setting and Atmosphere",
- "arrival": [
-  {
-   "speaker": "Bard's Quill",
-   "text": "Stratford-upon-Avon, where a boy once learned his letters. Look at it now: the Avon frozen solid, the bells dull, the villagers drifting like sleepwalkers."
-  },
-  {
-   "speaker": "Kit",
-   "text": "It looks like a place with all the feeling scraped out of it."
-  },
-  {
-   "speaker": "Bard's Quill",
-   "text": "Exactly so. The Unmaking has erased the town's sensory details. Cross the bridge and find the schoolmaster at the grammar school."
-  },
-  {
-   "speaker": "Bard's Quill",
-   "text": "Move with WASD or the arrow keys, or the on-screen stick. Press E, Space, or the round button to interact."
-  }
- ],
- "npcs": [
-  {
-   "id": "jenkins",
-   "name": "Master Jenkins",
-   "tile": {
-    "x": 8,
-    "y": 8
-   },
-   "lethargic": false,
-   "appearance": {
-    "skin": "#d8a67f",
-    "hair": "#d9d4cc",
-    "outfit": "#1b1620",
-    "accent": "#f1e4c3",
-    "hairStyle": "cropped"
-   },
-   "lines": {
-    "intro": [
-     {
-      "speaker": "Master Jenkins",
-      "text": "A stranger in ink-stained cuffs. You must be the quill-bearer I was warned of. I am Master Thomas Jenkins, schoolmaster of this grammar school."
-     },
-     {
-      "speaker": "Master Jenkins",
-      "text": "Look about you. The Avon is frozen, the bells are dull, and my pupil, young Will, sits staring at a blank page. His rhetorical exercise is due and he has not written a word."
-     },
-     {
-      "speaker": "Master Jenkins",
-      "text": "He claims the town has nothing left to describe. I say he is idle. Prove one of us right."
-     },
-     {
+  "id": 1,
+  "title": "Realm 1: Stratford-upon-Avon",
+  "shardName": "Theme Shard I: Setting and Atmosphere",
+  "arrival": [
+    {
       "speaker": "Bard's Quill",
-      "text": "The town's sensory details have been stolen, Kit. Setting is more than a backdrop: what we see, hear, and smell tells us how a place feels."
-     },
-     {
+      "text": "Stratford-upon-Avon, where a boy once learned his letters. Look at it now: the Avon frozen solid, the bells dull, the villagers drifting like sleepwalkers."
+    },
+    {
+      "speaker": "Kit",
+      "text": "It looks like a place with all the feeling scraped out of it."
+    },
+    {
       "speaker": "Bard's Quill",
-      "text": "Explore Stratford and examine the glowing marks. Collect six sensory notes: two sights, two sounds, and two smells. The villagers may know where to look."
-     }
-    ],
-    "gather": [
-     {
-      "speaker": "Master Jenkins",
-      "text": "Six sensory notes, Kit: sight, sound, and smell. A writer who only looks has met only a third of the world."
-     }
-    ],
-    "scroll": [
-     {
-      "speaker": "Master Jenkins",
-      "text": "Your notes are growing bright. There is a scroll on the street by the schoolhouse that was not there before. Read it."
-     }
-    ],
-    "writing": [
-     {
-      "speaker": "Master Jenkins",
-      "text": "Now to Will. He waits by the river on the south bank. Help him put what you have gathered into words."
-     }
-    ],
-    "reflect": [
-     {
-      "speaker": "Master Jenkins",
-      "text": "Write your reflection while the thoughts are still warm."
-     }
-    ],
-    "done": [
-     {
-      "speaker": "Master Jenkins",
-      "text": "The river runs! I confess the boy had a point: a place without feeling is not worth describing. Rest, Kit. The next realm will not wait forever."
-     }
-    ]
-   }
-  },
-  {
-   "id": "will",
-   "name": "Young Will",
-   "tile": {
-    "x": 9,
-    "y": 18
-   },
-   "lethargic": true,
-   "appearance": {
-    "skin": "#e8bb94",
-    "hair": "#8a5a2b",
-    "outfit": "#6b4a2a",
-    "accent": "#f1e4c3",
-    "hairStyle": "cropped"
-   },
-   "lines": {
-    "intro": [
-     {
-      "speaker": "Young Will",
-      "text": "Master Jenkins wants a description of the market on a winter morning. But I look at the square and see nothing worth writing."
-     },
-     {
-      "speaker": "Young Will",
-      "text": "It is all grey and flat. Everything that made this place feel like home is simply gone."
-     }
-    ],
-    "gather": [
-     {
-      "speaker": "Young Will",
-      "text": "Still hunting for details? Perhaps if the town remembered what it looked, sounded, and smelled like, I could write again."
-     }
-    ],
-    "scroll": [
-     {
-      "speaker": "Young Will",
-      "text": "You have the town's sights, sounds, and smells? Then read the scroll by the school before we begin."
-     }
-    ],
-    "writing": [
-     {
-      "speaker": "Young Will",
-      "text": "You are back! Come, help me write this exercise. I have only a blank page and a few poor sentences."
-     }
-    ],
-    "reflect": [
-     {
-      "speaker": "Young Will",
-      "text": "I can hear the Avon moving again. Thank you, Kit."
-     }
-    ],
-    "done": [
-     {
-      "speaker": "Young Will",
-      "text": "I can almost hear the bells now. Perhaps one day I shall write something that lasts. Thank you, Kit."
-     }
-    ]
-   }
-  },
-  {
-   "id": "baker",
-   "name": "Baker",
-   "tile": {
-    "x": 19,
-    "y": 8
-   },
-   "lethargic": true,
-   "appearance": {
-    "skin": "#e0ac82",
-    "hair": "#3a2415",
-    "outfit": "#d9d4cc",
-    "accent": "#b8553a",
-    "hairStyle": "cropped"
-   },
-   "lines": {
-    "default": [
-     {
-      "speaker": "Baker",
-      "text": "My oven is warm, yet I cannot smell my own bread. The scent drifting from my chimney was the heart of this square."
-     }
-    ],
-    "done": [
-     {
-      "speaker": "Baker",
-      "text": "Bread and woodsmoke! The whole square smells alive again. Thank you, scribe."
-     }
-    ]
-   }
-  },
-  {
-   "id": "fisherman",
-   "name": "Fisherman",
-   "tile": {
-    "x": 11,
-    "y": 12
-   },
-   "lethargic": true,
-   "appearance": {
-    "skin": "#c68863",
-    "hair": "#a8452d",
-    "outfit": "#2f5d50",
-    "accent": "#d4a73a",
-    "hairStyle": "cropped"
-   },
-   "lines": {
-    "default": [
-     {
-      "speaker": "Fisherman",
-      "text": "The Avon groans under the ice at night. Stand near the bridge and listen, and you may still hear it."
-     }
-    ],
-    "done": [
-     {
-      "speaker": "Fisherman",
-      "text": "She runs! Listen to that water!"
-     }
-    ]
-   }
-  },
-  {
-   "id": "widow",
-   "name": "Widow",
-   "tile": {
-    "x": 28,
-    "y": 10
-   },
-   "lethargic": true,
-   "appearance": {
-    "skin": "#e8bb94",
-    "hair": "#d9d4cc",
-    "outfit": "#35507a",
-    "accent": "#f1e4c3",
-    "hairStyle": "long"
-   },
-   "lines": {
-    "default": [
-     {
-      "speaker": "Widow",
-      "text": "The church bell has not rung properly since the ink came. I sit and listen for it every morning."
-     }
-    ],
-    "done": [
-     {
-      "speaker": "Widow",
-      "text": "That bell! Oh, how it rings across the square again."
-     }
-    ]
-   }
-  }
- ],
- "scroll": {
-  "tile": {
-   "x": 5,
-   "y": 9
-  },
-  "foundLines": [
-   {
-    "speaker": "Bard's Quill",
-    "text": "Six notes gathered, and the world flickers back a little. The Muse's Scroll has appeared on the street near the schoolhouse. Go and read it."
-   }
+      "text": "Exactly so. The Unmaking has erased the town's sensory details. Cross the bridge and find the schoolmaster at the grammar school."
+    },
+    {
+      "speaker": "Bard's Quill",
+      "text": "Move with WASD or the arrow keys, or the on-screen stick. Press Space or F, or tap the Act button, to interact. Rotate the camera with Q and E or by dragging."
+    }
   ],
-  "afterLessonLines": [
-   {
-    "speaker": "Bard's Quill",
-    "text": "Now you know why setting matters. Go to Will on the south bank and put your notes to work."
-   }
-  ]
- },
- "lesson": {
-  "title": "World-Building and Atmosphere: How Setting Mirrors Internal Emotion and Establishes Theme",
-  "videoUrl": "",
-  "slides": [
-   {
-    "heading": "Setting is more than where and when",
-    "body": "Setting includes place, time, weather, and the social world of a story. It shapes what characters can do and how readers feel as they read."
-   },
-   {
-    "heading": "Use the senses",
-    "body": "Sight, sound, smell, touch, and taste make a place real. Specific details such as 'pale ink frost on the glass' work better than general words like 'cold' or 'sad'."
-   },
-   {
-    "heading": "Setting mirrors emotion",
-    "body": "A frozen, silent town can mirror numbness or grief. Writers choose details that match the mood they want readers to feel."
-   },
-   {
-    "heading": "Setting foreshadows theme",
-    "body": "Repeated images, such as winter or silence, hint at larger ideas like lost inspiration before the plot ever states them."
-   }
-  ]
- },
- "thawLines": [
-  {
-   "speaker": "Young Will",
-   "text": "Wait... I can see the river! Cracked glass, pewter grey, and now it moves!"
+  "npcs": [
+    {
+      "id": "jenkins",
+      "name": "Master Jenkins",
+      "tile": {
+        "x": 8,
+        "y": 8
+      },
+      "lethargic": false,
+      "appearance": {
+        "skin": "#d8a67f",
+        "hair": "#d9d4cc",
+        "outfit": "#1b1620",
+        "accent": "#f1e4c3",
+        "hairStyle": "cropped"
+      },
+      "lines": {
+        "intro": [
+          {
+            "speaker": "Master Jenkins",
+            "text": "A stranger in ink-stained cuffs. You must be the quill-bearer I was warned of. I am Master Thomas Jenkins, schoolmaster of this grammar school."
+          },
+          {
+            "speaker": "Master Jenkins",
+            "text": "Look about you. The Avon is frozen, the bells are dull, and my pupil, young Will, sits staring at a blank page. His rhetorical exercise is due and he has not written a word."
+          },
+          {
+            "speaker": "Master Jenkins",
+            "text": "He claims the town has nothing left to describe. I say he is idle. Prove one of us right."
+          },
+          {
+            "speaker": "Bard's Quill",
+            "text": "The town's sensory details have been stolen, Kit. Setting is more than a backdrop: what we see, hear, and smell tells us how a place feels."
+          },
+          {
+            "speaker": "Bard's Quill",
+            "text": "Explore Stratford and examine the glowing marks. Collect ten sensory notes, two for each of the five senses: sight, hearing, smell, touch, and taste. The villagers may know where to look."
+          }
+        ],
+        "gather": [
+          {
+            "speaker": "Master Jenkins",
+            "text": "Ten sensory notes, Kit, two for each of the five senses. A writer who only looks has met only a fifth of the world."
+          }
+        ],
+        "scroll": [
+          {
+            "speaker": "Master Jenkins",
+            "text": "Your notes are growing bright. There is a scroll on the street by the schoolhouse that was not there before. Read it."
+          }
+        ],
+        "writing": [
+          {
+            "speaker": "Master Jenkins",
+            "text": "Now to Will. He waits by the river on the south bank. Help him put what you have gathered into words."
+          }
+        ],
+        "reflect": [
+          {
+            "speaker": "Master Jenkins",
+            "text": "Write your reflection while the thoughts are still warm."
+          }
+        ],
+        "done": [
+          {
+            "speaker": "Master Jenkins",
+            "text": "The river runs! I confess the boy had a point: a place without feeling is not worth describing. Rest, Kit. The next realm will not wait forever."
+          }
+        ]
+      }
+    },
+    {
+      "id": "will",
+      "name": "Young Will",
+      "tile": {
+        "x": 9,
+        "y": 18
+      },
+      "lethargic": true,
+      "appearance": {
+        "skin": "#e8bb94",
+        "hair": "#8a5a2b",
+        "outfit": "#6b4a2a",
+        "accent": "#f1e4c3",
+        "hairStyle": "cropped"
+      },
+      "lines": {
+        "intro": [
+          {
+            "speaker": "Young Will",
+            "text": "Master Jenkins wants a description of the market on a winter morning. But I look at the square and see nothing worth writing."
+          },
+          {
+            "speaker": "Young Will",
+            "text": "It is all grey and flat. Everything that made this place feel like home is simply gone."
+          }
+        ],
+        "gather": [
+          {
+            "speaker": "Young Will",
+            "text": "Still hunting for details? Perhaps if the town remembered what it looked, sounded, and smelled like, I could write again."
+          }
+        ],
+        "scroll": [
+          {
+            "speaker": "Young Will",
+            "text": "You have the town's sights, sounds, and smells? Then read the scroll by the school before we begin."
+          }
+        ],
+        "writing": [
+          {
+            "speaker": "Young Will",
+            "text": "You are back! Come, help me write this exercise. I have only a blank page and a few poor sentences."
+          }
+        ],
+        "reflect": [
+          {
+            "speaker": "Young Will",
+            "text": "I can hear the Avon moving again. Thank you, Kit."
+          }
+        ],
+        "done": [
+          {
+            "speaker": "Young Will",
+            "text": "I can almost hear the bells now. Perhaps one day I shall write something that lasts. Thank you, Kit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "baker",
+      "name": "Baker",
+      "tile": {
+        "x": 19,
+        "y": 8
+      },
+      "lethargic": true,
+      "appearance": {
+        "skin": "#e0ac82",
+        "hair": "#3a2415",
+        "outfit": "#d9d4cc",
+        "accent": "#b8553a",
+        "hairStyle": "cropped"
+      },
+      "lines": {
+        "default": [
+          {
+            "speaker": "Baker",
+            "text": "My oven is warm, yet I cannot smell my own bread. The scent drifting from my chimney was the heart of this square."
+          }
+        ],
+        "done": [
+          {
+            "speaker": "Baker",
+            "text": "Bread and woodsmoke! The whole square smells alive again. Thank you, scribe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fisherman",
+      "name": "Fisherman",
+      "tile": {
+        "x": 11,
+        "y": 12
+      },
+      "lethargic": true,
+      "appearance": {
+        "skin": "#c68863",
+        "hair": "#a8452d",
+        "outfit": "#2f5d50",
+        "accent": "#d4a73a",
+        "hairStyle": "cropped"
+      },
+      "lines": {
+        "default": [
+          {
+            "speaker": "Fisherman",
+            "text": "The Avon groans under the ice at night. Stand near the bridge and listen, and you may still hear it."
+          }
+        ],
+        "done": [
+          {
+            "speaker": "Fisherman",
+            "text": "She runs! Listen to that water!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "widow",
+      "name": "Widow",
+      "tile": {
+        "x": 28,
+        "y": 10
+      },
+      "lethargic": true,
+      "appearance": {
+        "skin": "#e8bb94",
+        "hair": "#d9d4cc",
+        "outfit": "#35507a",
+        "accent": "#f1e4c3",
+        "hairStyle": "long"
+      },
+      "lines": {
+        "default": [
+          {
+            "speaker": "Widow",
+            "text": "The church bell has not rung properly since the ink came. I sit and listen for it every morning."
+          }
+        ],
+        "done": [
+          {
+            "speaker": "Widow",
+            "text": "That bell! Oh, how it rings across the square again."
+          }
+        ]
+      }
+    }
+  ],
+  "scroll": {
+    "tile": {
+      "x": 5,
+      "y": 9
+    },
+    "foundLines": [
+      {
+        "speaker": "Bard's Quill",
+        "text": "Ten notes gathered, one pair for each sense, and the world flickers back a little. The Muse's Scroll has appeared on the street near the schoolhouse. Go and read it."
+      }
+    ],
+    "afterLessonLines": [
+      {
+        "speaker": "Bard's Quill",
+        "text": "Now you know why setting matters. Go to Will on the south bank and put your notes to work."
+      }
+    ]
   },
-  {
-   "speaker": "Bard's Quill",
-   "text": "You helped Will make his setting specific, sensory, and emotionally true. Watch: the thaw begins."
+  "lesson": {
+    "title": "World-Building and Atmosphere: How Setting Mirrors Internal Emotion and Establishes Theme",
+    "videoUrl": "",
+    "slides": [
+      {
+        "heading": "Setting is more than where and when",
+        "body": "Setting includes place, time, weather, and the social world of a story. It shapes what characters can do and how readers feel as they read."
+      },
+      {
+        "heading": "Use the senses",
+        "body": "Sight, hearing, smell, touch, and taste make a place real. Sight tells us what we see, hearing what we hear, smell what we breathe in, touch what we feel on the skin, and taste what is on the tongue. Specific details such as 'pale ink frost on the glass' work better than general words like 'cold' or 'sad'."
+      },
+      {
+        "heading": "Setting mirrors emotion",
+        "body": "A frozen, silent town can mirror numbness or grief. Writers choose details that match the mood they want readers to feel."
+      },
+      {
+        "heading": "Setting foreshadows theme",
+        "body": "Repeated images, such as winter or silence, hint at larger ideas like lost inspiration before the plot ever states them."
+      }
+    ]
+  },
+  "thawLines": [
+    {
+      "speaker": "Young Will",
+      "text": "Wait... I can see the river! Cracked glass, pewter grey, and now it moves!"
+    },
+    {
+      "speaker": "Bard's Quill",
+      "text": "You helped Will make his setting specific, sensory, and emotionally true. Watch: the thaw begins."
+    }
+  ],
+  "reflection": {
+    "prompt": "Imagine the market square in warm summer sunshine instead of frozen winter. How would Will's writing and the mood of the story change? Name one setting detail you would change and explain its effect.",
+    "minWords": 15
+  },
+  "clues": [
+    {
+      "id": "frozen_avon",
+      "category": "sight",
+      "label": "The frozen River Avon",
+      "tile": {
+        "x": 12,
+        "y": 12
+      },
+      "observe": [
+        "The river lies silent. There are no ripples, no glitter, and no life in the ice at all."
+      ],
+      "phrase": "the Avon lay frozen, a pane of cracked glass the colour of dull pewter"
+    },
+    {
+      "id": "frosted_windows",
+      "category": "sight",
+      "label": "The schoolhouse windows",
+      "tile": {
+        "x": 9,
+        "y": 7
+      },
+      "observe": [
+        "Frost has crept across every pane, drawing pale feathers over the glass."
+      ],
+      "phrase": "frost feathered across the schoolhouse windows like pale ink on glass"
+    },
+    {
+      "id": "church_bell",
+      "category": "hearing",
+      "label": "The church bell",
+      "tile": {
+        "x": 32,
+        "y": 8
+      },
+      "observe": [
+        "Kit listens. A single bell tolls, slow and low, and nothing answers it."
+      ],
+      "phrase": "the church bell tolled slow and low across the empty square"
+    },
+    {
+      "id": "groaning_ice",
+      "category": "hearing",
+      "label": "The ice by the bridge",
+      "tile": {
+        "x": 23,
+        "y": 12
+      },
+      "observe": [
+        "Beneath Kit's boots the ice creaks and shudders, as if the river is trying to breathe."
+      ],
+      "phrase": "the ice groaned and shifted beneath the bridge like a sleeper turning over"
+    },
+    {
+      "id": "bakery_smoke",
+      "category": "smell",
+      "label": "The baker's chimney",
+      "tile": {
+        "x": 17,
+        "y": 7
+      },
+      "observe": [
+        "A thin thread of smoke rises from the chimney, carrying the faint ghost of baking bread."
+      ],
+      "phrase": "warm bread and woodsmoke curled from the baker's chimney"
+    },
+    {
+      "id": "sheep_pen",
+      "category": "smell",
+      "label": "The sheep pen",
+      "tile": {
+        "x": 26,
+        "y": 19
+      },
+      "observe": [
+        "The pen smells of damp fleece and frozen earth, heavy and close."
+      ],
+      "phrase": "wet wool and cold stone hung in the damp air"
+    },
+    {
+      "id": "frozen_rail",
+      "category": "touch",
+      "label": "The frozen market rail",
+      "tile": {
+        "x": 27,
+        "y": 11
+      },
+      "observe": [
+        "Kit rests a hand on the stall rail. The iron bites with cold, and the frost leaves it rough and prickling under the fingertips."
+      ],
+      "phrase": "the iron rail bit cold and rough beneath my bare fingers"
+    },
+    {
+      "id": "stiff_wool",
+      "category": "touch",
+      "label": "The frozen washing line",
+      "tile": {
+        "x": 10,
+        "y": 21
+      },
+      "observe": [
+        "A woollen cloak hangs stiff on the line. When Kit presses it, the fabric is hard and brittle, like bark."
+      ],
+      "phrase": "the wool cloak hung stiff as bark, crackling when I pressed it"
+    },
+    {
+      "id": "stale_loaf",
+      "category": "taste",
+      "label": "The baker's abandoned loaf",
+      "tile": {
+        "x": 15,
+        "y": 9
+      },
+      "observe": [
+        "Kit breaks off a crumb of the cold loaf. It is dry and flat, with no sweetness at all, only a dull whisper of salt."
+      ],
+      "phrase": "the bread tasted dry and flat, all its sweetness stolen away"
+    },
+    {
+      "id": "well_water",
+      "category": "taste",
+      "label": "The village well",
+      "tile": {
+        "x": 23,
+        "y": 23
+      },
+      "observe": [
+        "Kit cups a little meltwater from the well. It tastes of cold iron and old stone, sharp on the tongue."
+      ],
+      "phrase": "the well water tasted of cold iron and sharp, old stone"
+    }
+  ],
+  "introNpc": "jenkins",
+  "challenge": {
+    "type": "rounds",
+    "npc": "will",
+    "rounds": [
+      {
+        "focus": "Sight",
+        "willLine": "I wrote: 'The river was cold and sad.' That is all I have.",
+        "prompt": "Which line shows the setting through a sight detail that also creates the mood?",
+        "options": [
+          {
+            "text": "The Avon lay frozen, a pane of cracked glass the colour of dull pewter.",
+            "correct": true,
+            "feedback": "Yes. A concrete image lets us see the cold and the town's lifelessness without simply announcing the feeling."
+          },
+          {
+            "text": "The river was very, very cold and everyone was sad.",
+            "correct": false,
+            "feedback": "That tells us the feeling flatly. Setting works best when sensory detail lets readers feel the mood for themselves."
+          },
+          {
+            "text": "The river sparkled in the golden summer sun.",
+            "correct": false,
+            "feedback": "That detail contradicts this setting. Details must fit the time, place, and mood of the scene."
+          },
+          {
+            "text": "The bell tolled slow and low over the river.",
+            "correct": false,
+            "feedback": "A fine sound detail, but this moment needs a sight. Match the sense to what you want the reader to picture."
+          }
+        ]
+      },
+      {
+        "focus": "Hearing",
+        "willLine": "Next I wrote: 'The square was quiet.' Is that enough?",
+        "prompt": "Which line gives the square a sound detail that carries the mood?",
+        "options": [
+          {
+            "text": "The church bell tolled slow and low across the empty square.",
+            "correct": true,
+            "feedback": "Yes. One slow bell makes the silence around it felt, and the word 'empty' adds the town's loneliness."
+          },
+          {
+            "text": "The square was quiet and boring.",
+            "correct": false,
+            "feedback": "'Quiet' and 'boring' are labels, not sounds. Give the reader something to hear."
+          },
+          {
+            "text": "Loud carts rattled through the busy market as traders shouted their prices.",
+            "correct": false,
+            "feedback": "That sound belongs to a lively market, not this frozen, drained town. Details must match the setting."
+          },
+          {
+            "text": "Frost feathered across the windows like pale ink on glass.",
+            "correct": false,
+            "feedback": "A good image, but it is a sight, not a sound. This line needs something to hear."
+          }
+        ]
+      },
+      {
+        "focus": "Smell",
+        "willLine": "And the baker's shop: 'It smelled nice.' I know, I know.",
+        "prompt": "Which line uses smell to make the setting vivid?",
+        "options": [
+          {
+            "text": "Warm bread and woodsmoke curled from the baker's chimney.",
+            "correct": true,
+            "feedback": "Yes. Specific smells bring warmth and memory into the scene, which stands out against the cold."
+          },
+          {
+            "text": "The baker's shop smelled really nice.",
+            "correct": false,
+            "feedback": "'Nice' is vague. Name the smell so the reader can smell it too."
+          },
+          {
+            "text": "The air smelled of hot sand and desert spice.",
+            "correct": false,
+            "feedback": "Those smells do not belong in a winter market in Stratford. Keep details true to the setting."
+          },
+          {
+            "text": "The ice groaned and shifted beneath the bridge like a sleeper turning over.",
+            "correct": false,
+            "feedback": "A vivid sound, but this round asks for a smell."
+          }
+        ]
+      },
+      {
+        "focus": "Touch",
+        "willLine": "My hands are numb, so how do I write about what the town feels like?",
+        "prompt": "Which line uses the sense of touch to show the cold in a way readers can feel?",
+        "options": [
+          {
+            "text": "The iron rail bit cold and rough beneath my bare fingers.",
+            "correct": true,
+            "feedback": "Yes. Touch details such as texture, temperature, and pressure let readers feel the setting on their own skin."
+          },
+          {
+            "text": "The rail was a rail and it was cold.",
+            "correct": false,
+            "feedback": "That names the cold but gives no texture or sensation. Touch needs specific physical feeling."
+          },
+          {
+            "text": "The rail glinted dully in the grey light.",
+            "correct": false,
+            "feedback": "A sight detail. It shows what the eye sees, not what the hand feels."
+          },
+          {
+            "text": "Somewhere a dog barked at the cold.",
+            "correct": false,
+            "feedback": "That is a sound detail. It does not use the sense of touch."
+          }
+        ]
+      },
+      {
+        "focus": "Taste",
+        "willLine": "Nothing has any flavour here. How would a writer put that on the page?",
+        "prompt": "Which line uses the sense of taste to show that the town has lost its warmth?",
+        "options": [
+          {
+            "text": "The bread tasted dry and flat, all its sweetness stolen away.",
+            "correct": true,
+            "feedback": "Yes. A taste detail tied to flavour (sweet, bitter, salt, sour) makes the loss of warmth personal and immediate."
+          },
+          {
+            "text": "The bread smelled of woodsmoke and old flour.",
+            "correct": false,
+            "feedback": "That describes smell. Smell and taste work together, but this line never mentions flavour on the tongue."
+          },
+          {
+            "text": "The bread was in the shop and it was old.",
+            "correct": false,
+            "feedback": "That is flat telling with no flavour. Taste details need a specific flavour or mouthfeel."
+          },
+          {
+            "text": "The loaf looked pale and cracked on the shelf.",
+            "correct": false,
+            "feedback": "A sight detail. It shows appearance, not taste."
+          }
+        ]
+      },
+      {
+        "focus": "Setting and theme",
+        "willLine": "I have my sights, sounds, and smells now. But why do they matter to the story?",
+        "prompt": "How does the frozen, silent setting shape the story's mood and theme?",
+        "options": [
+          {
+            "text": "The cold, silent details mirror the town's numbness, so the setting reveals emotion and hints at the theme of lost inspiration.",
+            "correct": true,
+            "feedback": "Exactly. Setting can mirror inner emotion and foreshadow theme at the same time."
+          },
+          {
+            "text": "Setting only tells the reader what the weather was.",
+            "correct": false,
+            "feedback": "Setting does far more than report weather. It shapes mood, character, and meaning."
+          },
+          {
+            "text": "Setting does not matter as long as the characters speak well.",
+            "correct": false,
+            "feedback": "Dialogue and setting work together. Without setting, speech floats in empty space."
+          },
+          {
+            "text": "The frozen river is decoration and could be replaced with anything without changing the story.",
+            "correct": false,
+            "feedback": "A frozen river mirrors the town's stillness. Swap it out and the mood and theme change."
+          }
+        ]
+      }
+    ]
   }
- ],
- "reflection": {
-  "prompt": "Imagine the market square in warm summer sunshine instead of frozen winter. How would Will's writing and the mood of the story change? Name one setting detail you would change and explain its effect.",
-  "minWords": 15
- },
- "clues": [
-  {
-   "id": "frozen_avon",
-   "category": "sight",
-   "label": "The frozen River Avon",
-   "tile": {
-    "x": 12,
-    "y": 12
-   },
-   "observe": [
-    "The river lies silent. There are no ripples, no glitter, and no life in the ice at all."
-   ],
-   "phrase": "the Avon lay frozen, a pane of cracked glass the colour of dull pewter"
-  },
-  {
-   "id": "frosted_windows",
-   "category": "sight",
-   "label": "The schoolhouse windows",
-   "tile": {
-    "x": 9,
-    "y": 7
-   },
-   "observe": [
-    "Frost has crept across every pane, drawing pale feathers over the glass."
-   ],
-   "phrase": "frost feathered across the schoolhouse windows like pale ink on glass"
-  },
-  {
-   "id": "church_bell",
-   "category": "sound",
-   "label": "The church bell",
-   "tile": {
-    "x": 32,
-    "y": 8
-   },
-   "observe": [
-    "Kit listens. A single bell tolls, slow and low, and nothing answers it."
-   ],
-   "phrase": "the church bell tolled slow and low across the empty square"
-  },
-  {
-   "id": "groaning_ice",
-   "category": "sound",
-   "label": "The ice by the bridge",
-   "tile": {
-    "x": 23,
-    "y": 12
-   },
-   "observe": [
-    "Beneath Kit's boots the ice creaks and shudders, as if the river is trying to breathe."
-   ],
-   "phrase": "the ice groaned and shifted beneath the bridge like a sleeper turning over"
-  },
-  {
-   "id": "bakery_smoke",
-   "category": "smell",
-   "label": "The baker's chimney",
-   "tile": {
-    "x": 17,
-    "y": 7
-   },
-   "observe": [
-    "A thin thread of smoke rises from the chimney, carrying the faint ghost of baking bread."
-   ],
-   "phrase": "warm bread and woodsmoke curled from the baker's chimney"
-  },
-  {
-   "id": "sheep_pen",
-   "category": "smell",
-   "label": "The sheep pen",
-   "tile": {
-    "x": 26,
-    "y": 19
-   },
-   "observe": [
-    "The pen smells of damp fleece and frozen earth, heavy and close."
-   ],
-   "phrase": "wet wool and cold stone hung in the damp air"
-  }
- ],
- "introNpc": "jenkins",
- "challenge": {
-  "type": "rounds",
-  "npc": "will",
-  "rounds": [
-   {
-    "focus": "Sight",
-    "willLine": "I wrote: 'The river was cold and sad.' That is all I have.",
-    "prompt": "Which line shows the setting through a sight detail that also creates the mood?",
-    "options": [
-     {
-      "text": "The Avon lay frozen, a pane of cracked glass the colour of dull pewter.",
-      "correct": true,
-      "feedback": "Yes. A concrete image lets us see the cold and the town's lifelessness without simply announcing the feeling."
-     },
-     {
-      "text": "The river was very, very cold and everyone was sad.",
-      "correct": false,
-      "feedback": "That tells us the feeling flatly. Setting works best when sensory detail lets readers feel the mood for themselves."
-     },
-     {
-      "text": "The river sparkled in the golden summer sun.",
-      "correct": false,
-      "feedback": "That detail contradicts this setting. Details must fit the time, place, and mood of the scene."
-     },
-     {
-      "text": "The bell tolled slow and low over the river.",
-      "correct": false,
-      "feedback": "A fine sound detail, but this moment needs a sight. Match the sense to what you want the reader to picture."
-     }
-    ]
-   },
-   {
-    "focus": "Sound",
-    "willLine": "Next I wrote: 'The square was quiet.' Is that enough?",
-    "prompt": "Which line gives the square a sound detail that carries the mood?",
-    "options": [
-     {
-      "text": "The church bell tolled slow and low across the empty square.",
-      "correct": true,
-      "feedback": "Yes. One slow bell makes the silence around it felt, and the word 'empty' adds the town's loneliness."
-     },
-     {
-      "text": "The square was quiet and boring.",
-      "correct": false,
-      "feedback": "'Quiet' and 'boring' are labels, not sounds. Give the reader something to hear."
-     },
-     {
-      "text": "Loud carts rattled through the busy market as traders shouted their prices.",
-      "correct": false,
-      "feedback": "That sound belongs to a lively market, not this frozen, drained town. Details must match the setting."
-     },
-     {
-      "text": "Frost feathered across the windows like pale ink on glass.",
-      "correct": false,
-      "feedback": "A good image, but it is a sight, not a sound. This line needs something to hear."
-     }
-    ]
-   },
-   {
-    "focus": "Smell",
-    "willLine": "And the baker's shop: 'It smelled nice.' I know, I know.",
-    "prompt": "Which line uses smell to make the setting vivid?",
-    "options": [
-     {
-      "text": "Warm bread and woodsmoke curled from the baker's chimney.",
-      "correct": true,
-      "feedback": "Yes. Specific smells bring warmth and memory into the scene, which stands out against the cold."
-     },
-     {
-      "text": "The baker's shop smelled really nice.",
-      "correct": false,
-      "feedback": "'Nice' is vague. Name the smell so the reader can smell it too."
-     },
-     {
-      "text": "The air smelled of hot sand and desert spice.",
-      "correct": false,
-      "feedback": "Those smells do not belong in a winter market in Stratford. Keep details true to the setting."
-     },
-     {
-      "text": "The ice groaned and shifted beneath the bridge like a sleeper turning over.",
-      "correct": false,
-      "feedback": "A vivid sound, but this round asks for a smell."
-     }
-    ]
-   },
-   {
-    "focus": "Setting and theme",
-    "willLine": "I have my sights, sounds, and smells now. But why do they matter to the story?",
-    "prompt": "How does the frozen, silent setting shape the story's mood and theme?",
-    "options": [
-     {
-      "text": "The cold, silent details mirror the town's numbness, so the setting reveals emotion and hints at the theme of lost inspiration.",
-      "correct": true,
-      "feedback": "Exactly. Setting can mirror inner emotion and foreshadow theme at the same time."
-     },
-     {
-      "text": "Setting only tells the reader what the weather was.",
-      "correct": false,
-      "feedback": "Setting does far more than report weather. It shapes mood, character, and meaning."
-     },
-     {
-      "text": "Setting does not matter as long as the characters speak well.",
-      "correct": false,
-      "feedback": "Dialogue and setting work together. Without setting, speech floats in empty space."
-     },
-     {
-      "text": "The frozen river is decoration and could be replaced with anything without changing the story.",
-      "correct": false,
-      "feedback": "A frozen river mirrors the town's stillness. Swap it out and the mood and theme change."
-     }
-    ]
-   }
-  ]
- }
 }

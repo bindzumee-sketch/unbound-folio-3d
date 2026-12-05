@@ -1,0 +1,124 @@
+{
+ "achievements": [
+  {
+   "id": "first-clue",
+   "name": "First Clue",
+   "description": "Collect your first clue in any realm.",
+   "condition": {
+    "type": "cluesCollected",
+    "value": 1
+   },
+   "xp": 10,
+   "coins": 5
+  },
+  {
+   "id": "clue-hunter",
+   "name": "Clue Hunter",
+   "description": "Collect 20 clues.",
+   "condition": {
+    "type": "cluesCollected",
+    "value": 20
+   },
+   "xp": 40,
+   "coins": 15
+  },
+  {
+   "id": "first-realm",
+   "name": "Realm Restored",
+   "description": "Restore your first realm.",
+   "condition": {
+    "type": "realmsCompleted",
+    "value": 1
+   },
+   "xp": 50,
+   "coins": 20
+  },
+  {
+   "id": "scholar-three",
+   "name": "Rising Scholar",
+   "description": "Restore three realms.",
+   "condition": {
+    "type": "realmsCompleted",
+    "value": 3
+   },
+   "xp": 80,
+   "coins": 30
+  },
+  {
+   "id": "master-seven",
+   "name": "Master of the Seven",
+   "description": "Restore all seven realms.",
+   "condition": {
+    "type": "realmsCompleted",
+    "value": 7
+   },
+   "xp": 200,
+   "coins": 100
+  },
+  {
+   "id": "perfectionist",
+   "name": "Perfectionist",
+   "description": "Score 100% in any activity.",
+   "condition": {
+    "type": "perfectActivity"
+   },
+   "xp": 40,
+   "coins": 15
+  },
+  {
+   "id": "lesson-lover",
+   "name": "Lesson Lover",
+   "description": "Complete three lessons.",
+   "condition": {
+    "type": "lessonsCompleted",
+    "value": 3
+   },
+   "xp": 40,
+   "coins": 15
+  },
+  {
+   "id": "practice-ten",
+   "name": "Dedicated Student",
+   "description": "Complete 10 activities.",
+   "condition": {
+    "type": "activitiesCompleted",
+    "value": 10
+   },
+   "xp": 60,
+   "coins": 25
+  },
+  {
+   "id": "level-five",
+   "name": "Seasoned Scribe",
+   "description": "Reach level 5.",
+   "condition": {
+    "type": "level",
+    "value": 5
+   },
+   "xp": 0,
+   "coins": 40
+  },
+  {
+   "id": "streak-three",
+   "name": "Steady Hand",
+   "description": "Play on three days in a row.",
+   "condition": {
+    "type": "streak",
+    "value": 3
+   },
+   "xp": 30,
+   "coins": 15
+  },
+  {
+   "id": "first-duel-win",
+   "name": "Duelist",
+   "description": "Win a Knowledge Duel.",
+   "condition": {
+    "type": "duelWins",
+    "value": 1
+   },
+   "xp": 40,
+   "coins": 20
+  }
+ ]
+}

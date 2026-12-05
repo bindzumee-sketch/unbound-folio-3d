@@ -1,0 +1,264 @@
+{
+  "bankId": "realm4",
+  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "questions": [
+    {
+      "id": "r4-q1",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "mcq",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "External conflict is a struggle between a character and:",
+      "options": [
+        "Another person, group, or system",
+        "Their own thoughts",
+        "Their memories",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "The bond pits Shylock against Antonio and the law."
+    },
+    {
+      "id": "r4-q2",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "tf",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "A strong conflict gives both sides understandable reasons.",
+      "answer": true,
+      "explanation": "Two human sides make the audience weigh the moral question."
+    },
+    {
+      "id": "r4-q3",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "id",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "What is the term for an argument that appeals to emotion? (one word)",
+      "accepted": [
+        "pathos"
+      ],
+      "answer": "pathos",
+      "explanation": "Pathos appeals to feeling."
+    },
+    {
+      "id": "r4-q4",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Why does Shylock use a run of questions in 'Hath not a Jew eyes?'",
+      "options": [
+        "To build empathy by asking for shared humanity",
+        "To confuse the court",
+        "To end the trial",
+        "To prove a legal point"
+      ],
+      "answer": 0,
+      "explanation": "Rhetorical questions invite agreement and build empathy."
+    },
+    {
+      "id": "r4-q5",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Match each rhetorical term to its meaning.",
+      "pairs": [
+        {
+          "left": "Pathos",
+          "right": "appeal to emotion"
+        },
+        {
+          "left": "Logos",
+          "right": "appeal to logic"
+        },
+        {
+          "left": "Ethos",
+          "right": "appeal to credibility"
+        },
+        {
+          "left": "Antithesis",
+          "right": "contrast of opposites"
+        }
+      ],
+      "explanation": "Persuasion blends these appeals."
+    },
+    {
+      "id": "r4-q6",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [],
+      "prompt": "Explain how mercy and justice conflict in the trial.",
+      "keywords": [
+        [
+          "mercy",
+          "compassion",
+          "forgive"
+        ],
+        [
+          "justice",
+          "law",
+          "bond",
+          "legal"
+        ],
+        [
+          "conflict",
+          "clash",
+          "tension",
+          "balance",
+          "versus"
+        ]
+      ],
+      "sampleAnswer": "Justice demands the bond be kept while mercy asks for compassion, and the court must balance them.",
+      "explanation": "The clash reveals the story's moral theme."
+    },
+    {
+      "id": "r4-q7",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "Portia lets Shylock claim his bond but forbids him to shed blood. How does this resolve the conflict?",
+      "options": [
+        "It turns the strict letter of the law back against him",
+        "It cancels the contract unfairly",
+        "It ignores the law",
+        "It makes him richer"
+      ],
+      "answer": 0,
+      "explanation": "His own insistence on strict law is used to stop him, which also comments on mercy and justice."
+    },
+    {
+      "id": "r4-q8",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Which opening to a persuasive speech best uses ethos?",
+      "options": [
+        "'As a doctor with twenty years of experience, I have seen this harm up close.'",
+        "'Everyone is crying about this.'",
+        "'Statistics show 5,000 cases a year.'",
+        "'Please, think of the children.'"
+      ],
+      "answer": 0,
+      "explanation": "Ethos builds trust through the speaker's credibility."
+    },
+    {
+      "id": "r4-q9",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "tf",
+      "difficulty": 2,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A conflict that never escalates can still build strong tension.",
+      "answer": false,
+      "explanation": "Tension depends on rising stakes or obstacles."
+    },
+    {
+      "id": "r4-q10",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Match each persuasive term to its meaning.",
+      "pairs": [
+        {
+          "left": "Ethos",
+          "right": "the speaker's credibility"
+        },
+        {
+          "left": "Pathos",
+          "right": "an appeal to emotion"
+        },
+        {
+          "left": "Logos",
+          "right": "logic and evidence"
+        },
+        {
+          "left": "Stakes",
+          "right": "what a character stands to lose"
+        }
+      ],
+      "explanation": "These tools shape how conflict and persuasion work together."
+    },
+    {
+      "id": "r4-q11",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A Venetian merchant risks his life to fund a friend's courtship. Which moral question does this conflict raise?",
+      "options": [
+        "What do we owe each other, and what happens when debts are called in?",
+        "Which canal is the longest?",
+        "How are ships built?",
+        "Why is the sky blue?"
+      ],
+      "answer": 0,
+      "explanation": "The central conflict is built around obligation and its cost."
+    },
+    {
+      "id": "r4-q12",
+      "realmId": 4,
+      "competencyId": "comp-conflict",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Describe a conflict between two characters and explain how you would raise the stakes.",
+      "keywords": [
+        [
+          "conflict",
+          "against",
+          "versus",
+          "disagree",
+          "rival",
+          "feud",
+          "argue"
+        ],
+        [
+          "stakes",
+          "lose",
+          "risk",
+          "danger",
+          "consequence",
+          "escalate",
+          "worse",
+          "higher"
+        ]
+      ],
+      "sampleAnswer": "Two shopkeepers fight over one lease, and the stakes rise when the loser would lose her home.",
+      "explanation": "Stakes make conflict matter and drive rising action."
+    }
+  ]
+}

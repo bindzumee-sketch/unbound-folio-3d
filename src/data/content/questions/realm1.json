@@ -1,0 +1,285 @@
+{
+  "bankId": "realm1",
+  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "questions": [
+    {
+      "id": "r1-q1",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "mcq",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "Which detail best shows setting through the senses?",
+      "options": [
+        "It was cold and sad.",
+        "Frost feathered across the schoolhouse windows.",
+        "The town was in England.",
+        "Everyone felt tired."
+      ],
+      "answer": 1,
+      "explanation": "A concrete sensory image lets readers see and feel the setting instead of being told the mood."
+    },
+    {
+      "id": "r1-q2",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "tf",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "Setting only means the place where a story happens.",
+      "answer": false,
+      "explanation": "Setting also includes time, weather, and the social world, and it shapes mood."
+    },
+    {
+      "id": "r1-q3",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "id",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "Name one sense, other than sight, that a writer can use to build setting.",
+      "accepted": [
+        "hearing",
+        "sound",
+        "smell",
+        "touch",
+        "taste"
+      ],
+      "answer": "sound",
+      "explanation": "Hearing, smell, touch, and taste make a place feel real alongside sight."
+    },
+    {
+      "id": "r1-q4",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "A frozen, silent town most strongly mirrors which emotion?",
+      "options": [
+        "Numbness or loss",
+        "Excitement",
+        "Anger",
+        "Joy"
+      ],
+      "answer": 0,
+      "explanation": "Cold and silence often mirror numbness, grief, or stillness."
+    },
+    {
+      "id": "r1-q5",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Match each element to an example from Stratford.",
+      "pairs": [
+        {
+          "left": "Sight",
+          "right": "pale frost on glass"
+        },
+        {
+          "left": "Hearing",
+          "right": "a slow, low bell"
+        },
+        {
+          "left": "Smell",
+          "right": "warm bread and woodsmoke"
+        },
+        {
+          "left": "Touch",
+          "right": "stiff, prickling frost on iron"
+        },
+        {
+          "left": "Taste",
+          "right": "dry, flat, sweetless bread"
+        }
+      ],
+      "explanation": "Each of the five senses contributes a different kind of detail to the mood of a setting."
+    },
+    {
+      "id": "r1-q6",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [],
+      "prompt": "In one or two sentences, explain how setting can foreshadow a story's theme.",
+      "keywords": [
+        [
+          "setting",
+          "place",
+          "winter",
+          "weather",
+          "atmosphere"
+        ],
+        [
+          "theme",
+          "idea",
+          "meaning",
+          "message"
+        ],
+        [
+          "hint",
+          "foreshadow",
+          "suggest",
+          "mirror",
+          "reflect",
+          "signal"
+        ]
+      ],
+      "sampleAnswer": "A bleak winter setting can hint at a theme of lost inspiration before the plot states it.",
+      "explanation": "Repeated images such as winter hint at larger ideas."
+    },
+    {
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "tags": [
+        "sense:touch"
+      ],
+      "id": "r1-q7",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "A writer describes 'the stiff cloak crackling when pressed.' Which sense is this, and why does it work?",
+      "options": [
+        "Touch: it gives texture and physical feeling that the reader can imagine on their own skin",
+        "Sight: it describes the colour of the cloak",
+        "Hearing: it describes a loud noise",
+        "Taste: it describes what the cloak is like to eat"
+      ],
+      "answer": 0,
+      "explanation": "Texture, temperature, and pressure belong to the sense of touch. The crackle adds a little hearing, but the main detail is how the cloak feels."
+    },
+    {
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "tags": [
+        "sense:taste"
+      ],
+      "id": "r1-q8",
+      "type": "mcq",
+      "difficulty": 2,
+      "prompt": "Which sentence uses taste, not smell, to show a place has lost its warmth?",
+      "options": [
+        "The kitchen smelled of cold ash.",
+        "The soup tasted thin and sour, as if all the warmth had gone out of it.",
+        "The kitchen was dark and bare.",
+        "Nobody spoke in the kitchen."
+      ],
+      "answer": 1,
+      "explanation": "Taste is about flavour on the tongue, such as sweet, sour, bitter, or salty. Smell is what we breathe in."
+    },
+    {
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "tags": [
+        "sense:application"
+      ],
+      "id": "r1-q9",
+      "type": "mcq",
+      "difficulty": 3,
+      "prompt": "Will's draft says: 'The market was cold and quiet and sad.' Which revision best applies several senses to show the mood?",
+      "options": [
+        "The market was very cold and very quiet and everyone seemed sad.",
+        "Frost furred the stalls, the iron rails bit my palms, and no voice broke the hush.",
+        "The market was in Stratford in the winter.",
+        "It was a bad day at the market."
+      ],
+      "answer": 1,
+      "explanation": "The best revision replaces labels (cold, quiet, sad) with concrete sensory details from sight, touch, and hearing that let readers feel the mood themselves."
+    },
+    {
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "tags": [
+        "sense:application"
+      ],
+      "id": "r1-q10",
+      "type": "tf",
+      "difficulty": 2,
+      "prompt": "The smell of bread and the taste of bread are the same sense, so a writer only needs one of them.",
+      "answer": false,
+      "explanation": "Smell and taste are two different senses. Smell is breathed in through the nose, taste is on the tongue. Using both can make a scene richer."
+    },
+    {
+      "id": "r1-q11",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A tavern is described as 'cramped and smoky' when the hero feels trapped, but 'warm and golden' when she feels welcome. What does this show about setting?",
+      "options": [
+        "Setting can be shaped to mirror a character's emotion",
+        "Setting must stay the same in every scene",
+        "Setting only gives the time of day",
+        "Setting replaces dialogue"
+      ],
+      "answer": 0,
+      "explanation": "The same place is described differently to match how the character feels, so setting carries emotion."
+    },
+    {
+      "id": "r1-q12",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Which revision of 'The room was scary.' builds atmosphere best?",
+      "options": [
+        "The lamp guttered, and every shadow leaned toward the door.",
+        "The room was very, very scary.",
+        "It was a scary room indeed.",
+        "The room was a room that scared people."
+      ],
+      "answer": 0,
+      "explanation": "Concrete sensory images let readers feel the fear instead of being told about it."
+    },
+    {
+      "id": "r1-q13",
+      "realmId": 1,
+      "competencyId": "comp-setting",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Describe a place using at least three of the five senses, and say what mood it creates.",
+      "keywords": [
+        [
+          "smell",
+          "sound",
+          "taste",
+          "touch",
+          "sight",
+          "hear",
+          "see",
+          "feel",
+          "smoke",
+          "cold",
+          "warm"
+        ],
+        [
+          "mood",
+          "atmosphere",
+          "feeling",
+          "creates",
+          "makes",
+          "feels"
+        ]
+      ],
+      "sampleAnswer": "The bakery smelled of warm bread, the oven hummed, and flour dusted my fingers, making the room feel safe and cheerful.",
+      "explanation": "Strong setting writing combines several senses and links them to a mood."
+    }
+  ]
+}

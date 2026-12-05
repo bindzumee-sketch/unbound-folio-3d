@@ -97,7 +97,7 @@ export function createIntroScreen(app) {
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
   const onKey = (event) => {
-    if (['Space', 'Enter', 'KeyE'].includes(event.code)) {
+    if (['Space', 'Enter', 'KeyF'].includes(event.code)) {
       event.preventDefault();
       dialogue.advance();
     }
@@ -149,6 +149,7 @@ export function createIntroScreen(app) {
     dialogue.show(
       [
         { speaker: 'The Censor', text: 'Feeling. Meaning. Mercy. It is all noise. I shall make every story quiet.' },
+        { speaker: NARRATOR, text: 'This is the Unmaking: a creeping silence that unwrites every tale it touches, one word at a time.' },
         { speaker: NARRATOR, text: 'The Censor pours into the master manuscripts. The pages begin to bleed ink, and the floor falls away.' }
       ],
       toNexus

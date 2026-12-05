@@ -1,0 +1,263 @@
+{
+  "bankId": "realm5",
+  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "questions": [
+    {
+      "id": "r5-q1",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "mcq",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "Which part of a plot introduces background and setting?",
+      "options": [
+        "Exposition",
+        "Climax",
+        "Resolution",
+        "Rising action"
+      ],
+      "answer": 0,
+      "explanation": "Exposition sets up characters and situation."
+    },
+    {
+      "id": "r5-q2",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "tf",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "The climax is the point of greatest tension or turning point.",
+      "answer": true,
+      "explanation": "The climax is where the main conflict peaks."
+    },
+    {
+      "id": "r5-q3",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "id",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "What is it called when the audience knows a secret the characters do not? (two words)",
+      "accepted": [
+        "dramatic irony"
+      ],
+      "answer": "dramatic irony",
+      "explanation": "Dramatic irony gives lines a second meaning."
+    },
+    {
+      "id": "r5-q4",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "What does a subplot do?",
+      "options": [
+        "Mirrors or complicates the main plot",
+        "Replaces the main plot",
+        "Ends the story",
+        "Names the characters"
+      ],
+      "answer": 0,
+      "explanation": "Parallel plots echo and enrich the main story."
+    },
+    {
+      "id": "r5-q5",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Match each plot stage to its role.",
+      "pairs": [
+        {
+          "left": "Exposition",
+          "right": "background and setting"
+        },
+        {
+          "left": "Inciting incident",
+          "right": "event that starts the main conflict"
+        },
+        {
+          "left": "Rising action",
+          "right": "events that build tension"
+        },
+        {
+          "left": "Resolution",
+          "right": "how the conflicts are settled"
+        }
+      ],
+      "explanation": "Each stage has a job."
+    },
+    {
+      "id": "r5-q6",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [],
+      "prompt": "Explain how disguise creates humor in As You Like It.",
+      "keywords": [
+        [
+          "disguise",
+          "ganymede",
+          "rosalind",
+          "secret"
+        ],
+        [
+          "audience",
+          "irony",
+          "know",
+          "dramatic"
+        ],
+        [
+          "humor",
+          "comic",
+          "funny",
+          "laugh"
+        ]
+      ],
+      "sampleAnswer": "The audience knows Ganymede is Rosalind, so Orlando's advice becomes funny dramatic irony.",
+      "explanation": "Disguise plus audience knowledge produces comedy."
+    },
+    {
+      "id": "r5-q7",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A subplot of mistaken identities mirrors the main love plot's disguises. What does the subplot mainly do?",
+      "options": [
+        "Echoes and comments on the main plot's theme",
+        "Replaces the main plot",
+        "Removes the climax",
+        "Adds unrelated jokes only"
+      ],
+      "answer": 0,
+      "explanation": "Parallel subplots deepen theme through comparison."
+    },
+    {
+      "id": "r5-q8",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Where should a writer plant a hidden key so that its use at the climax feels earned?",
+      "options": [
+        "Early, in the exposition or rising action",
+        "Only in the last line",
+        "Never mention it before use",
+        "In the title only"
+      ],
+      "answer": 0,
+      "explanation": "Setups placed early make payoffs feel fair and satisfying."
+    },
+    {
+      "id": "r5-q9",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "tf",
+      "difficulty": 2,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "The falling action exists only to add random events after the climax.",
+      "answer": false,
+      "explanation": "It shows consequences and moves the story toward resolution."
+    },
+    {
+      "id": "r5-q10",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Match each plot stage to its job.",
+      "pairs": [
+        {
+          "left": "Exposition",
+          "right": "introduces setting and characters"
+        },
+        {
+          "left": "Rising action",
+          "right": "builds complications"
+        },
+        {
+          "left": "Climax",
+          "right": "the turning point of highest tension"
+        },
+        {
+          "left": "Resolution",
+          "right": "ties up loose ends"
+        }
+      ],
+      "explanation": "Each stage has a different purpose in pacing the story."
+    },
+    {
+      "id": "r5-q11",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A story slows its pace in the forest scenes. Which is the best reason?",
+      "options": [
+        "To let relationships deepen and build anticipation before the climax",
+        "Because the writer ran out of ideas",
+        "To skip the climax",
+        "To avoid characters"
+      ],
+      "answer": 0,
+      "explanation": "Pacing choices can build feeling and anticipation."
+    },
+    {
+      "id": "r5-q12",
+      "realmId": 5,
+      "competencyId": "comp-plot",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Outline a setup and payoff for a story of your own.",
+      "keywords": [
+        [
+          "setup",
+          "early",
+          "plant",
+          "foreshadow",
+          "hint",
+          "introduce",
+          "establish"
+        ],
+        [
+          "payoff",
+          "later",
+          "climax",
+          "result",
+          "reveal",
+          "pays off",
+          "finally"
+        ]
+      ],
+      "sampleAnswer": "Early on the hero is shown to be afraid of heights (setup), and at the climax she must cross a bridge to save her friend (payoff).",
+      "explanation": "Setup and payoff connect early details to later outcomes."
+    }
+  ]
+}

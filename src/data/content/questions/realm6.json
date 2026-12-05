@@ -1,0 +1,265 @@
+{
+  "bankId": "realm6",
+  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "questions": [
+    {
+      "id": "r6-q1",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "mcq",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "Intertextuality means:",
+      "options": [
+        "One text echoing or referring to another",
+        "Spelling errors",
+        "A long speech",
+        "Stage lighting"
+      ],
+      "answer": 0,
+      "explanation": "A play within a play echoes the main plot."
+    },
+    {
+      "id": "r6-q2",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "tf",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "A play within a play can reveal truths that direct speech cannot.",
+      "answer": true,
+      "explanation": "Hamlet uses the Mousetrap to catch the King's conscience."
+    },
+    {
+      "id": "r6-q3",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "id",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "What object in the Mousetrap symbolises secret murder? (one word)",
+      "accepted": [
+        "poison",
+        "vial"
+      ],
+      "answer": "poison",
+      "explanation": "Poison stands for hidden murder."
+    },
+    {
+      "id": "r6-q4",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "What is a symbol?",
+      "options": [
+        "An object or image that carries added meaning",
+        "A character's name",
+        "A stage direction",
+        "A type of rhyme"
+      ],
+      "answer": 0,
+      "explanation": "Symbols stand for larger ideas."
+    },
+    {
+      "id": "r6-q5",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Match each theme and symbol term to its meaning.",
+      "pairs": [
+        {
+          "left": "Symbol",
+          "right": "object that stands for an idea"
+        },
+        {
+          "left": "Mirror scene",
+          "right": "a scene that echoes the main plot"
+        },
+        {
+          "left": "Prop",
+          "right": "object used on stage"
+        },
+        {
+          "left": "Theme",
+          "right": "central idea of a work"
+        }
+      ],
+      "explanation": "Terms for layered stories."
+    },
+    {
+      "id": "r6-q6",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [],
+      "prompt": "Explain how the play within the play exposes Claudius's guilt.",
+      "keywords": [
+        [
+          "mirror",
+          "echo",
+          "reenact",
+          "parallel",
+          "same"
+        ],
+        [
+          "claudius",
+          "king"
+        ],
+        [
+          "guilt",
+          "guilty",
+          "reaction",
+          "conscience",
+          "react"
+        ]
+      ],
+      "sampleAnswer": "The play mirrors the murder, and Claudius reacts with visible guilt.",
+      "explanation": "A mirrored story forces a reaction."
+    },
+    {
+      "id": "r6-q7",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A modern story's hero hesitates over revenge, much like Hamlet. What does this echo mainly do?",
+      "options": [
+        "Invites readers to compare the two stories and deepen the theme",
+        "Proves the stories are identical",
+        "Replaces the plot",
+        "Hides the theme"
+      ],
+      "answer": 0,
+      "explanation": "Intertextuality links works so each adds meaning to the other."
+    },
+    {
+      "id": "r6-q8",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Which is a symbol?",
+      "options": [
+        "A cracked mirror that appears whenever a character lies about who they are",
+        "A character's name",
+        "A list of scenes",
+        "A page number"
+      ],
+      "answer": 0,
+      "explanation": "A repeated object that stands for an idea is a symbol."
+    },
+    {
+      "id": "r6-q9",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "tf",
+      "difficulty": 2,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A play-within-a-play can reveal theme by mirroring events in the main story.",
+      "answer": true,
+      "explanation": "The inner story acts as a mirror that makes the theme visible."
+    },
+    {
+      "id": "r6-q10",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Match each literary device to its meaning.",
+      "pairs": [
+        {
+          "left": "Symbol",
+          "right": "an object that stands for an idea"
+        },
+        {
+          "left": "Motif",
+          "right": "a repeated element that builds theme"
+        },
+        {
+          "left": "Allusion",
+          "right": "a reference to another work"
+        },
+        {
+          "left": "Irony",
+          "right": "a gap between expectation and reality"
+        }
+      ],
+      "explanation": "These devices let a text carry deeper meaning."
+    },
+    {
+      "id": "r6-q11",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "Why might a writer repeat images of poison throughout a story?",
+      "options": [
+        "To build a motif of corruption that supports the theme",
+        "To list ingredients",
+        "To change the setting",
+        "To end the story early"
+      ],
+      "answer": 0,
+      "explanation": "Repetition turns an image into a motif that reinforces theme."
+    },
+    {
+      "id": "r6-q12",
+      "realmId": 6,
+      "competencyId": "comp-theme",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Choose an everyday object and explain how it could symbolise a theme.",
+      "keywords": [
+        [
+          "symbol",
+          "represents",
+          "stands for",
+          "symbolize",
+          "symbolise",
+          "symbolizes",
+          "symbolises"
+        ],
+        [
+          "theme",
+          "idea",
+          "meaning",
+          "loss",
+          "hope",
+          "freedom",
+          "change",
+          "memory"
+        ]
+      ],
+      "sampleAnswer": "A locked door can symbolise fear of change, showing the theme of staying stuck in the past.",
+      "explanation": "A good symbol is concrete and linked to an abstract idea."
+    }
+  ]
+}

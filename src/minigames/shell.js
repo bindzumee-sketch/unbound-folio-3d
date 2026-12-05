@@ -1,8 +1,12 @@
 import { el } from '../ui/dom.js';
 import { trackModal } from '../ui/modalState.js';
+import { audio } from '../audio/AudioEngine.js';
 
 export function openGame(title) {
   const root = el('div', 'overlay');
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-label', title);
   const panel = el('div', 'overlay-panel modal-wide');
   root.append(panel);
   document.body.append(root);
@@ -37,7 +41,11 @@ export function createMeter(label, className = '') {
 export function optionButton(text, onClick, className = 'game-option') {
   const node = el('button', className, text);
   node.type = 'button';
-  node.addEventListener('click', () => onClick(node));
+  node.addEventListener('click', () => {
+    onClick(node);
+    if (node.classList.contains('correct')) audio.sfx('correct');
+    else if (node.classList.contains('wrong')) audio.sfx('wrong');
+  });
   return node;
 }
 

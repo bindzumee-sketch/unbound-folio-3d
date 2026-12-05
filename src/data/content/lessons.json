@@ -1,0 +1,144 @@
+{
+ "status": "PLACEHOLDER_CLIENT_TO_SUPPLY_VIDEOS_AND_MATERIALS",
+ "videoFormat": {
+  "kind": "file | url | embed",
+  "src": "path or URL",
+  "poster": "optional image",
+  "captions": [
+   {
+    "label": "English",
+    "lang": "en",
+    "src": "path to .vtt"
+   }
+  ],
+  "durationSec": "optional number"
+ },
+ "lessons": [
+  {
+   "id": "realm1-lesson",
+   "realmId": 1,
+   "title": "World-Building and Atmosphere: How Setting Mirrors Internal Emotion and Establishes Theme",
+   "description": "How place, time, weather, and the senses establish mood and mirror internal emotion.",
+   "objective": "Understand: Setting and Atmosphere.",
+   "competencyIds": [
+    "comp-setting"
+   ],
+   "required": true,
+   "video": null,
+   "resources": [],
+   "check": {
+    "tag": "lessonCheck",
+    "passPercent": 60,
+    "required": false
+   }
+  },
+  {
+   "id": "realm2-lesson",
+   "realmId": 2,
+   "title": "More Than Words: Using Diction, Imagery, and Dialogue to Build Tension and Theme",
+   "description": "How diction, imagery, and speech under pressure build tension and meaning.",
+   "objective": "Understand: Dialogue and Subtext.",
+   "competencyIds": [
+    "comp-dialogue"
+   ],
+   "required": true,
+   "video": null,
+   "resources": [],
+   "check": {
+    "tag": "lessonCheck",
+    "passPercent": 60,
+    "required": false
+   }
+  },
+  {
+   "id": "realm3-lesson",
+   "realmId": 3,
+   "title": "The Tragic Flaw: Crafting Complex Characters Through Internal Conflict",
+   "description": "How wants, fears, asides, and foils reveal a character and a tragic flaw.",
+   "objective": "Understand: Character and Internal Conflict.",
+   "competencyIds": [
+    "comp-character"
+   ],
+   "required": true,
+   "video": null,
+   "resources": [],
+   "check": {
+    "tag": "lessonCheck",
+    "passPercent": 60,
+    "required": false
+   }
+  },
+  {
+   "id": "realm4-lesson",
+   "realmId": 4,
+   "title": "The Engine of Story: Escalating External Conflict to Reveal Moral Themes",
+   "description": "How opposing arguments, rhetoric, and moral stakes drive a story.",
+   "objective": "Understand: External Conflict and Persuasion.",
+   "competencyIds": [
+    "comp-conflict"
+   ],
+   "required": true,
+   "video": null,
+   "resources": [],
+   "check": {
+    "tag": "lessonCheck",
+    "passPercent": 60,
+    "required": false
+   }
+  },
+  {
+   "id": "realm5-lesson",
+   "realmId": 5,
+   "title": "Pacing, Parallel Plots, and Payoffs: Structuring a Narrative for Maximum Impact",
+   "description": "How pacing, parallel plots, and dramatic irony shape a narrative.",
+   "objective": "Understand: Plot Structure and Subplots.",
+   "competencyIds": [
+    "comp-plot"
+   ],
+   "required": true,
+   "video": null,
+   "resources": [],
+   "check": {
+    "tag": "lessonCheck",
+    "passPercent": 60,
+    "required": false
+   }
+  },
+  {
+   "id": "realm6-lesson",
+   "realmId": 6,
+   "title": "Stories Within Stories: Using Intertextuality and Symbolism to Deepen Theme",
+   "description": "How stories within stories and symbols deepen theme.",
+   "objective": "Understand: Intertextuality and Theme Synthesis.",
+   "competencyIds": [
+    "comp-theme"
+   ],
+   "required": true,
+   "video": null,
+   "resources": [],
+   "check": {
+    "tag": "lessonCheck",
+    "passPercent": 60,
+    "required": false
+   }
+  },
+  {
+   "id": "realm7-lesson",
+   "realmId": 7,
+   "title": "The Composer's Craft: Synthesizing Narrative Elements to Create Lasting Literary Impact",
+   "description": "How all narrative elements combine to create lasting impact.",
+   "objective": "Understand: Holistic Synthesis and Multimodal Impact.",
+   "competencyIds": [
+    "comp-synthesis"
+   ],
+   "required": true,
+   "video": null,
+   "resources": [],
+   "check": {
+    "tag": "lessonCheck",
+    "passPercent": 60,
+    "required": false
+   }
+  }
+ ]
+}

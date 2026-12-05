@@ -1,0 +1,55 @@
+{
+ "status": "PLACEHOLDER_CLIENT_TO_CONFIRM",
+ "note": "Descriptions are summaries of the focus areas in the story document. 'code' is intentionally null until the client supplies official competency codes.",
+ "competencies": [
+  {
+   "id": "comp-setting",
+   "realmId": 1,
+   "name": "Setting and Atmosphere",
+   "description": "How place, time, weather, and the senses establish mood and mirror internal emotion.",
+   "code": null
+  },
+  {
+   "id": "comp-dialogue",
+   "realmId": 2,
+   "name": "Dialogue and Subtext",
+   "description": "How diction, imagery, and speech under pressure build tension and meaning.",
+   "code": null
+  },
+  {
+   "id": "comp-character",
+   "realmId": 3,
+   "name": "Character and Internal Conflict",
+   "description": "How wants, fears, asides, and foils reveal a character and a tragic flaw.",
+   "code": null
+  },
+  {
+   "id": "comp-conflict",
+   "realmId": 4,
+   "name": "External Conflict and Persuasion",
+   "description": "How opposing arguments, rhetoric, and moral stakes drive a story.",
+   "code": null
+  },
+  {
+   "id": "comp-plot",
+   "realmId": 5,
+   "name": "Plot Structure and Subplots",
+   "description": "How pacing, parallel plots, and dramatic irony shape a narrative.",
+   "code": null
+  },
+  {
+   "id": "comp-theme",
+   "realmId": 6,
+   "name": "Intertextuality and Theme Synthesis",
+   "description": "How stories within stories and symbols deepen theme.",
+   "code": null
+  },
+  {
+   "id": "comp-synthesis",
+   "realmId": 7,
+   "name": "Holistic Synthesis and Multimodal Impact",
+   "description": "How all narrative elements combine to create lasting impact.",
+   "code": null
+  }
+ ]
+}

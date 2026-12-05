@@ -357,11 +357,51 @@ export class RealmWorld {
   finishMeshes() {
     this.coverMaterial = voxelMaterial({ transparent: true });
     this.snowMaterial = voxelMaterial({ transparent: true });
-    this.group.add(this.groundBatch.build(voxelMaterial()), this.structureBatch.build(voxelMaterial()));
+    this.cutaway = { camera: new THREE.Vector3(), focus: new THREE.Vector3(), radius: { value: 1.6 } };
+    this.structureMaterial = voxelMaterial();
+    this.installCutaway(this.structureMaterial);
+    this.group.add(this.groundBatch.build(voxelMaterial()), this.structureBatch.build(this.structureMaterial));
     this.coverMesh = this.coverBatch.vertexCount ? this.coverBatch.build(this.coverMaterial) : null;
     this.snowMesh = this.snowBatch && this.snowBatch.vertexCount ? this.snowBatch.build(this.snowMaterial) : null;
     if (this.coverMesh) this.group.add(this.coverMesh);
     if (this.snowMesh) this.group.add(this.snowMesh);
+  }
+
+  // Dithered see-through cutaway: any trunk, leaf or wall that sits between the
+  // camera and the player (inside a small tube around that line of sight) is
+  // drawn as a checkerboard, so dense forests never hide Kit or a target.
+  installCutaway(material) {
+    const { camera, focus, radius } = this.cutaway;
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.uCutCam = { value: camera };
+      shader.uniforms.uCutFocus = { value: focus };
+      shader.uniforms.uCutRadius = radius;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vCutWorld;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCutWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vCutWorld;\nuniform vec3 uCutCam;\nuniform vec3 uCutFocus;\nuniform float uCutRadius;')
+        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+          {
+            vec3 toFocus = uCutFocus - uCutCam;
+            float len = length(toFocus);
+            vec3 dir = toFocus / max(len, 0.0001);
+            vec3 rel = vCutWorld - uCutCam;
+            float along = dot(rel, dir);
+            float side = length(rel - dir * along);
+            if (along > 0.5 && along < len - 0.2 && side < uCutRadius) {
+              float checker = mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0);
+              if (checker < 1.0) discard;
+            }
+          }`);
+    };
+    material.needsUpdate = true;
+  }
+
+  setCutaway(cameraPosition, focus) {
+    if (!this.cutaway) return;
+    this.cutaway.camera.copy(cameraPosition);
+    this.cutaway.focus.set(focus.x, 1.0, focus.z);
   }
 
   buildFragments() {

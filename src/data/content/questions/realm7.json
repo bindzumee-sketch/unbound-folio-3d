@@ -1,0 +1,264 @@
+{
+  "bankId": "realm7",
+  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "questions": [
+    {
+      "id": "r7-q1",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "mcq",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "A composer synthesizes narrative elements when they:",
+      "options": [
+        "Combine setting, character, conflict, plot, and dialogue toward one theme",
+        "Remove all dialogue",
+        "Use only setting",
+        "Avoid theme"
+      ],
+      "answer": 0,
+      "explanation": "Synthesis means making the parts work together."
+    },
+    {
+      "id": "r7-q2",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "tf",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "If one narrative element fails, the whole story can weaken.",
+      "answer": true,
+      "explanation": "The elements depend on each other."
+    },
+    {
+      "id": "r7-q3",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "id",
+      "difficulty": 1,
+      "tags": [
+        "lessonCheck"
+      ],
+      "prompt": "Name one of the five narrative elements the Censor distorts.",
+      "accepted": [
+        "character",
+        "setting",
+        "plot",
+        "conflict",
+        "dialogue"
+      ],
+      "answer": "character",
+      "explanation": "Character, setting, plot, conflict, and dialogue."
+    },
+    {
+      "id": "r7-q4",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "A strong ending usually:",
+      "options": [
+        "Uses setting, conflict, and tone together",
+        "Ignores the conflict",
+        "Changes the setting at random",
+        "Adds unrelated characters"
+      ],
+      "answer": 0,
+      "explanation": "Unity makes an ending feel earned."
+    },
+    {
+      "id": "r7-q5",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [],
+      "prompt": "Match each narrative element to its role.",
+      "pairs": [
+        {
+          "left": "Setting",
+          "right": "place, time, and mood"
+        },
+        {
+          "left": "Conflict",
+          "right": "the struggle that creates tension"
+        },
+        {
+          "left": "Plot",
+          "right": "sequence of events"
+        },
+        {
+          "left": "Dialogue",
+          "right": "characters' speech"
+        }
+      ],
+      "explanation": "Elements and roles."
+    },
+    {
+      "id": "r7-q6",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [],
+      "prompt": "Explain why unity of narrative elements matters for a story's impact.",
+      "keywords": [
+        [
+          "unity",
+          "together",
+          "work",
+          "combine",
+          "consistent",
+          "coherent"
+        ],
+        [
+          "theme",
+          "feeling",
+          "impact",
+          "emotion",
+          "meaning"
+        ]
+      ],
+      "sampleAnswer": "When elements work together they point to one theme and move the audience.",
+      "explanation": "Unity builds emotional impact."
+    },
+    {
+      "id": "r7-q7",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A writer changes a sunny setting to a storm to match the hero's guilt, but the dialogue stays cheerful. What is the best next revision?",
+      "options": [
+        "Adjust the dialogue so its subtext also carries the guilt",
+        "Delete the storm",
+        "Make the dialogue longer",
+        "Change the hero's name"
+      ],
+      "answer": 0,
+      "explanation": "Aligning elements with the theme is what synthesis means."
+    },
+    {
+      "id": "r7-q8",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "mcq",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Which sentence states a theme and not just a topic?",
+      "options": [
+        "Ambition without conscience destroys the ambitious.",
+        "Betrayal.",
+        "Macbeth is a king.",
+        "A story about a castle."
+      ],
+      "answer": 0,
+      "explanation": "A theme is a complete idea about life, not a one-word topic."
+    },
+    {
+      "id": "r7-q9",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "tf",
+      "difficulty": 2,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "A composer should use every technique in every scene to make the theme clear.",
+      "answer": false,
+      "explanation": "Impact comes from purposeful choices, not from piling on techniques."
+    },
+    {
+      "id": "r7-q10",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "match",
+      "difficulty": 2,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Match each story element to its function in supporting a theme.",
+      "pairs": [
+        {
+          "left": "Setting",
+          "right": "mirrors mood and context"
+        },
+        {
+          "left": "Character",
+          "right": "embodies the conflict"
+        },
+        {
+          "left": "Plot",
+          "right": "structures choices and consequences"
+        },
+        {
+          "left": "Dialogue",
+          "right": "reveals subtext and relationships"
+        }
+      ],
+      "explanation": "Each element has a distinct role, and together they carry the theme."
+    },
+    {
+      "id": "r7-q11",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "mcq",
+      "difficulty": 3,
+      "tags": [
+        "analysis"
+      ],
+      "prompt": "Draft A states its theme in the last sentence. Draft B lets the ending image echo the opening. Which shows stronger craft?",
+      "options": [
+        "Draft B, because structure and imagery imply the theme",
+        "Draft A, because it explains everything",
+        "Both are identical",
+        "Neither uses craft"
+      ],
+      "answer": 0,
+      "explanation": "Showing a theme through craft is usually stronger than announcing it."
+    },
+    {
+      "id": "r7-q12",
+      "realmId": 7,
+      "competencyId": "comp-synthesis",
+      "type": "short",
+      "difficulty": 3,
+      "tags": [
+        "application"
+      ],
+      "prompt": "Explain how two narrative elements work together to support one theme in a story you know.",
+      "keywords": [
+        [
+          "setting",
+          "character",
+          "plot",
+          "conflict",
+          "dialogue",
+          "symbol",
+          "imagery"
+        ],
+        [
+          "theme",
+          "together",
+          "support",
+          "reinforce",
+          "reveal",
+          "because",
+          "shows"
+        ]
+      ],
+      "sampleAnswer": "In Macbeth, the dark weather and the guilty dialogue both reinforce the theme that ambition corrupts.",
+      "explanation": "Synthesis means explaining how elements combine to carry meaning."
+    }
+  ]
+}

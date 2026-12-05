@@ -1,0 +1,49 @@
+{
+  "xp": {
+    "clue": 5,
+    "lesson": 20,
+    "reflection": 30,
+    "realmComplete": 60,
+    "challengeMax": 100,
+    "lessonCheckMax": 30,
+    "practiceMax": 20,
+    "duelParticipation": 15,
+    "duelWin": 25,
+    "dailyPlay": 5,
+    "sideTask": 15
+  },
+  "coins": {
+    "clue": 2,
+    "lesson": 10,
+    "reflection": 10,
+    "realmComplete": 50,
+    "challengeMax": 40,
+    "lessonCheckMax": 10,
+    "practiceMax": 8,
+    "duelParticipation": 5,
+    "duelWin": 15,
+    "dailyPlay": 2,
+    "sideTask": 8
+  },
+  "pass": {
+    "lessonCheck": 60,
+    "activity": 60
+  },
+  "stars": {
+    "one": 60,
+    "two": 80,
+    "three": 95
+  },
+  "duel": {
+    "questions": 8,
+    "secondsPerQuestion": 15,
+    "basePoints": 100,
+    "maxTimeBonus": 50,
+    "countdownSeconds": 3,
+    "revealSeconds": 4
+  },
+  "unlock": {
+    "minAccuracy": 0,
+    "note": "Set minAccuracy (for example 60) to require that accuracy in a realm before the next realm unlocks. 0 means completion only."
+  }
+}
