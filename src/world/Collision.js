@@ -29,3 +29,25 @@ export function resolveMove(position, move, { rects, circles = [], radius, bound
   z = Math.min(bounds.maxZ - radius, Math.max(bounds.minZ + radius, z));
   return { x, z };
 }
+
+/**
+ * How far the follow camera may sit behind the player before a tree, wall or
+ * building would block the view. Walks the camera's ground path outwards and
+ * stops just before the first footprint that is still taller than the line of
+ * sight. Pure geometry, so it is unit-tested without a browser.
+ */
+export function cameraClearance(focus, yaw, pitch, desired, rects, { occluderHeight = 3.5, eyeY = 1.2, minDistance = 2.4, step = 0.2, margin = 0.35 } = {}) {
+  const flat = Math.cos(pitch) * desired;
+  const rise = Math.tan(pitch);
+  const dx = Math.sin(yaw);
+  const dz = Math.cos(yaw);
+  for (let d = step; d <= flat; d += step) {
+    if (eyeY + rise * d >= occluderHeight) return desired;
+    const x = focus.x + dx * d;
+    const z = focus.z + dz * d;
+    if (rects.some((rect) => x > rect.x - margin && x < rect.x + rect.w + margin && z > rect.z - margin && z < rect.z + rect.d + margin)) {
+      return Math.min(desired, Math.max(minDistance, (d - step) / Math.cos(pitch)));
+    }
+  }
+  return desired;
+}

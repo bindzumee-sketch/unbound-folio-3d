@@ -1,8 +1,12 @@
 import { el, button } from './dom.js';
 import { trackModal } from './modalState.js';
+import { SaveSystem } from '../core/SaveSystem.js';
+import { showToast } from './Toast.js';
 
 function openModal(className) {
   const root = el('div', 'overlay');
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
   const panel = el('div', `overlay-panel ${className || ''}`.trim());
   root.append(panel);
   document.body.append(root);
@@ -76,4 +80,35 @@ export function showArchive({ rows, overall }) {
   const actions = el('div', 'overlay-nav');
   actions.append(button('Close', close, 'overlay-button overlay-primary'));
   panel.append(actions);
+}
+
+export function showPauseMenu({ onNexus, onMenu, onSettings }) {
+  const { panel, close } = openModal('modal-small');
+  panel.append(el('h2', '', 'Paused'));
+  const list = el('div', 'game-options');
+  list.append(
+    button('Resume', close, 'game-option'),
+    button('Save Progress Now', async () => {
+      await SaveSystem.flush();
+      showToast(SaveSystem.info().status === 'error' ? 'Could not save. Try exporting your save from Settings.' : 'Progress saved.', 2200);
+    }, 'game-option')
+  );
+  if (onNexus) {
+    list.append(button('Return to the Nexus', () => {
+      close();
+      onNexus();
+    }, 'game-option'));
+  }
+  if (onSettings) {
+    list.append(button('Settings', () => {
+      close();
+      onSettings();
+    }, 'game-option'));
+  }
+  list.append(button('Main Menu', () => {
+    close();
+    onMenu();
+  }, 'game-option'));
+  panel.append(list, el('p', 'overlay-note', 'Progress is saved automatically after each step.'));
+  list.firstChild.focus();
 }

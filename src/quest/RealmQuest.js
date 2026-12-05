@@ -1,6 +1,14 @@
 import { realmScene } from '../core/constants.js';
 import { loadRealmState, saveRealmState } from '../core/RealmProgress.js';
-import { showLesson, showReflection } from '../ui/Overlays.js';
+import { recordRealmComplete } from '../online/Records.js';
+import { showReflection } from '../ui/Overlays.js';
+import { Economy } from '../core/Economy.js';
+import { audio } from '../audio/AudioEngine.js';
+import { openLesson as openLessonPlayer } from '../edu/LessonPlayer.js';
+import { showResultCard } from '../edu/ResultCard.js';
+import { starsFor } from '../edu/grading.js';
+import { showBriefing } from '../ui/Briefing.js';
+import competencyData from '../data/content/competencies.json';
 import { showAward } from '../ui/Modals.js';
 import { showToast } from '../ui/Toast.js';
 import { startChallenge, CHALLENGE_LABELS } from '../minigames/index.js';
@@ -41,13 +49,37 @@ export class RealmQuest {
     this.refreshMarkers();
     this.applyStageVisuals(false);
     this.refreshHud();
+    Economy.playToday();
     if (!this.state.arrived) {
       this.state.arrived = true;
       this.persist();
-      this.dialogue.show(this.realm.arrival, () => {});
+      this.showRealmBriefing(() => this.dialogue.show(this.realm.arrival, () => {}));
     } else if (this.state.stage === 'reflect') {
       this.openReflection();
     }
+  }
+
+  competency() {
+    return competencyData.competencies.find((entry) => entry.realmId === this.realm.id);
+  }
+
+  showRealmBriefing(onStart) {
+    const competency = this.competency();
+    showBriefing({
+      title: this.realm.title,
+      sections: [
+        { heading: 'Learning focus', text: competency ? `${competency.name}: ${competency.description}` : this.realm.title },
+        { heading: 'The story so far', text: this.realm.arrival[0].text }
+      ],
+      steps: [
+        'Talk to the characters and find the glowing clues.',
+        "Read the Muse's Scroll to study the lesson, then take a short check.",
+        'Complete the realm challenge with the character who needs your help.',
+        'Write a Creative Reflection Log to earn the Theme Shard.'
+      ],
+      startLabel: 'Enter the Realm',
+      onStart
+    });
   }
 
   persist() {
@@ -82,14 +114,14 @@ export class RealmQuest {
     const npc = this.game.addNpc(def);
     npc.character.setTint(Boolean(def.lethargic));
     this.npcs.push(npc);
-    this.game.addInteractable({ id: def.id, label: def.name, verb: 'Talk', x: npc.x, z: npc.z, onUse: () => this.talk(def) });
+    npc.entry = this.game.addInteractable({ id: def.id, label: def.name, verb: 'Talk', x: npc.x, z: npc.z, onUse: () => this.talk(def) });
   }
 
   createClues() {
     this.realm.clues.forEach((clue) => {
       const x = clue.tile.x + 0.5;
       const z = clue.tile.y + 0.5;
-      const entry = this.game.addInteractable({ id: clue.id, label: clue.label, verb: 'Examine', x, z, radius: 1.8, onUse: () => this.examine(clue) });
+      const entry = this.game.addInteractable({ id: clue.id, label: clue.label, verb: 'Examine', x, z, radius: 1.8, hintable: true, onUse: () => this.examine(clue) });
       entry.marker = this.game.world.addMarker({ x, z, color: GOLD });
       this.clueEntries.push(entry);
     });
@@ -98,7 +130,7 @@ export class RealmQuest {
   createScroll() {
     const x = this.realm.scroll.tile.x + 0.5;
     const z = this.realm.scroll.tile.y + 0.5;
-    this.scrollEntry = this.game.addInteractable({ id: 'muse-scroll', label: "The Muse's Scroll", verb: 'Read', x, z, radius: 1.8, onUse: () => this.openLesson() });
+    this.scrollEntry = this.game.addInteractable({ id: 'muse-scroll', label: "The Muse's Scroll", verb: 'Read', x, z, radius: 1.8, hintable: true, onUse: () => this.openLesson() });
     this.scrollEntry.marker = this.game.world.addMarker({ x, z, color: VIOLET });
   }
 
@@ -108,6 +140,10 @@ export class RealmQuest {
       const show = gathering && !this.state.details.includes(entry.id);
       entry.active = show;
       entry.marker.setVisible(show);
+    });
+    const wanted = { intro: this.realm.introNpc, writing: this.realm.challenge.npc, reflect: this.realm.introNpc }[this.state.stage];
+    this.npcs.forEach((npc) => {
+      npc.entry.hintable = npc.def.id === wanted;
     });
     const showScroll = this.state.stage === 'scroll';
     this.scrollEntry.active = showScroll;
@@ -145,8 +181,8 @@ export class RealmQuest {
     }
     const categories = this.categories();
     hud.setCounts(
-      categories.length <= 3
-        ? categories.map((category) => `${category} ${this.categoryCount(category)}`).join('   ')
+      categories.length <= 5
+        ? categories.map((category) => `${category} ${this.categoryCount(category)}`).join(categories.length > 3 ? ' \u00b7 ' : '   ')
         : `Clues ${this.state.details.length}/${this.realm.clues.length}`
     );
   }
@@ -156,7 +192,7 @@ export class RealmQuest {
     const done = (i) => (i <= 3 ? at > i : at >= 5);
     const labels = [
       `Speak with ${this.npcName(this.realm.introNpc)}`,
-      `Gather six clues (${this.state.details.length}/${this.realm.clues.length})`,
+      `Gather ${this.realm.clues.length} clues (${this.state.details.length}/${this.realm.clues.length})`,
       "Read the Muse's Scroll",
       CHALLENGE_LABELS[this.realm.challenge.type],
       'Complete the Creative Reflection Log',
@@ -209,8 +245,10 @@ export class RealmQuest {
   }
 
   collectClue(clue) {
+    this.game.noteProgress();
     this.state.details.push(clue.id);
     this.persist();
+    Economy.grantOnce(`clue:${this.realm.id}:${clue.id}`, { xp: Economy.scoring.xp.clue, coins: Economy.scoring.coins.clue }, 'Clue');
     this.refreshMarkers();
     this.refreshHud();
     this.game.world.setRestoration(this.restoredRatio(), true);
@@ -221,12 +259,12 @@ export class RealmQuest {
   }
 
   openLesson() {
-    showLesson({
-      title: this.realm.lesson.title,
-      videoUrl: this.realm.lesson.videoUrl,
-      slides: this.realm.lesson.slides,
+    openLessonPlayer({
+      realmId: this.realm.id,
+      realmLesson: this.realm.lesson,
       onDone: () => {
         this.state.lessonDone = true;
+        audio.sfx('success');
         this.setStage('writing');
         this.dialogue.show(this.realm.scroll.afterLessonLines, () => {});
       }
@@ -234,9 +272,38 @@ export class RealmQuest {
   }
 
   runChallenge(replay) {
-    startChallenge(this.realm.challenge, { dialogue: this.dialogue }, (result) => {
-      if (replay) this.finishReplay(result);
-      else this.finishChallenge(result);
+    startChallenge(this.realm.challenge, { dialogue: this.dialogue, realmId: this.realm.id }, (result) => {
+      this.presentResult(result, () => {
+        if (replay) this.finishReplay(result);
+        else this.finishChallenge(result);
+      });
+    });
+  }
+
+  presentResult(result, then) {
+    const competency = this.competency();
+    const percent = result.accuracy;
+    Object.entries(result.byFocus || {}).forEach(([focus, firstTry]) => {
+      Economy.recordActivity(`realm${this.realm.id}:focus:${focus.toLowerCase().replace(/[^a-z]+/g, '-')}`, {
+        percent: firstTry ? 100 : 0,
+        passed: Boolean(firstTry),
+        byCompetency: {}
+      });
+    });
+    Economy.recordActivity(`realm${this.realm.id}:challenge`, {
+      percent,
+      passed: percent >= Economy.scoring.pass.activity,
+      byCompetency: competency ? { [competency.id]: { correct: percent / 100, total: 1 } } : {}
+    });
+    const outcome = Economy.rewardForPercent(`challenge:realm${this.realm.id}`, percent, 'challenge', 'Challenge');
+    audio.sfx('success');
+    showResultCard({
+      title: 'Challenge Complete',
+      percent,
+      stars: starsFor(percent, Economy.scoring.stars),
+      details: [percent >= Economy.scoring.pass.activity ? 'You met the pass mark for this activity.' : 'You can practice again later to improve your score.'],
+      rewards: outcome.result && outcome.result.granted ? { xp: outcome.result.xp, coins: outcome.result.coins } : null,
+      onClose: then
     });
   }
 
@@ -285,6 +352,10 @@ export class RealmQuest {
       if (!save.progress.shards.includes(realm.id)) save.progress.shards.push(realm.id);
       save.progress.reflections[this.key] = text;
     });
+    recordRealmComplete(realm.id, this.state.accuracy);
+    Economy.grantOnce(`reflection:realm${realm.id}`, { xp: Economy.scoring.xp.reflection, coins: Economy.scoring.coins.reflection }, 'Reflection');
+    Economy.grantOnce(`realm:${realm.id}`, { xp: Economy.scoring.xp.realmComplete, coins: Economy.scoring.coins.realmComplete }, 'Realm restored');
+    audio.sfx('achievement');
     this.refreshMarkers();
     this.refreshHud();
     const next = REALMS.find((entry) => entry.id === realm.id + 1);

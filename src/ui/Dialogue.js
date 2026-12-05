@@ -56,7 +56,7 @@ export class Dialogue {
   finishTyping() {
     this.stopTyping();
     this.text.textContent = this.full;
-    this.hint.textContent = 'Tap or press E to continue';
+    this.hint.textContent = 'Tap or press Space to continue';
   }
 
   stopTyping() {
