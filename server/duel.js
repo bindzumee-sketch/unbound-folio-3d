@@ -4,6 +4,21 @@ export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 export const publicQuestion = (q) => ({ id: q.id, type: q.type, prompt: q.prompt, options: q.type === 'mcq' ? q.options : null });
 
+/**
+ * Returns the question with its multiple-choice options in a random order and `answer`
+ * pointing at the same option. The question banks store the correct answer first, so
+ * without this the first button in a duel would almost always be the right one.
+ */
+export function shuffleOptions(q, random = Math.random) {
+  if (q.type !== 'mcq' || !Array.isArray(q.options)) return q;
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+
 export function correctText(q) {
   if (q.type === 'mcq') return q.options[q.answer];
   if (q.type === 'tf') return q.answer ? 'True' : 'False';
@@ -21,7 +36,7 @@ export class Duel {
     this.players = new Map();
     this.subscribers = new Map();
     this.votes = new Set();
-    this.questions = pickQuestions();
+    this.questions = pickQuestions().map((q) => shuffleOptions(q));
     this.phase = 'lobby';
     this.index = -1;
     this.current = {};
@@ -123,7 +138,7 @@ export class Duel {
         p.answers = [];
       });
       this.votes.clear();
-      this.questions = this.pickQuestions();
+      this.questions = this.pickQuestions().map((q) => shuffleOptions(q));
       this.index = -1;
       this.startCountdown();
     }

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { createApp, loadQuestions } from './index.js';
+import { shuffleOptions, correctText } from './duel.js';
+import { gradeAnswer } from '../src/edu/grading.js';
 
 const app = createApp({ config: { questions: 3, secondsPerQuestion: 2, countdownSeconds: 0.2, revealSeconds: 0.2 } });
 const port = await app.listen(0);
@@ -53,6 +55,24 @@ const alice = player('alice');
 const bob = player('bob');
 const mallory = { id: 'alice', token: 'wrong-token-0123456789' };
 
+await check('duel: options are shuffled, and grading and the revealed answer still agree', () => {
+  const mcqs = [...bank.values()].filter((q) => q.type === 'mcq');
+  assert.ok(mcqs.length >= 30);
+  const firstPosition = new Array(4).fill(0);
+  let trials = 0;
+  for (let round = 0; round < 400; round += 1) {
+    for (const q of mcqs) {
+      const s = shuffleOptions(q);
+      assert.equal(correctText(s), correctText(q), 'same correct text after shuffling');
+      assert.ok(gradeAnswer(s, s.answer).correct, 'new answer index is graded correct');
+      assert.ok(s.options.every((o, i) => i === s.answer || !gradeAnswer(s, i).correct), 'only one option is correct');
+      if (q.options.length === 4) { firstPosition[s.answer] += 1; trials += 1; }
+    }
+  }
+  firstPosition.forEach((count) => assert.ok(count / trials > 0.2 && count / trials < 0.3, `answer position skewed: ${firstPosition}`));
+  assert.equal(shuffleOptions({ type: 'tf', answer: true }).answer, true);
+});
+
 await check('health endpoint', async () => {
   const r = await fetch(`${base}/api/health`).then((x) => x.json());
   assert.equal(r.ok, true);
@@ -101,8 +121,10 @@ await check('private room duel: join, play, scoring, winner, leaderboard, rematc
       if (s.phase === 'question' && s.question && !answered.has(s.index)) {
         answered.add(s.index);
         const q = bank.get(s.question.id);
-        const right = q.type === 'mcq' ? q.answer : q.type === 'tf' ? q.answer : q.accepted[0];
-        const wrong = q.type === 'mcq' ? (q.answer + 1) % q.options.length : q.type === 'tf' ? !q.answer : 'zzz';
+        const rightText = q.type === 'mcq' ? q.options[q.answer] : null;
+        const rightIndex = q.type === 'mcq' ? s.question.options.indexOf(rightText) : -1; // the server shuffles, so find it by its text like a player
+        const right = q.type === 'mcq' ? rightIndex : q.type === 'tf' ? q.answer : q.accepted[0];
+        const wrong = q.type === 'mcq' ? (rightIndex + 1) % s.question.options.length : q.type === 'tf' ? !q.answer : 'zzz';
         assert.equal(JSON.stringify(s.question).includes('"answer"'), false, 'question leaked the answer');
         await call(alice, `/api/duels/${code}/answer`, 'POST', { qIndex: s.index, choice: right });
         await call(bob, `/api/duels/${code}/answer`, 'POST', { qIndex: s.index, choice: wrong });

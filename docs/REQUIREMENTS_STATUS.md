@@ -11,7 +11,7 @@ The full text of the client's 20 requirements was not available when this was wr
 | 5 | Forest visibility | Built: the follow camera pulls in before a tree, wall or building blocks the view (unit-tested; untested visually). |
 | 6 | Q and E rotate the camera | Built; interact is Space, Enter or F. |
 | 7 | Five senses in Realm 1 | Built: touch and taste clues and questions added. |
-| 9 | Video lessons | Player and offline support exist. Video files and lesson materials are placeholders until the client supplies them. |
+| 9 | Video lessons | Done. Seven captioned 2.5-minute slide videos in `public/videos/` (made by `tools/make-lesson-videos.py` from the lesson text), wired into `lessons.json` with posters and captions; the player has resume and offline support. They are silent slide videos: a recorded or narrated video can replace any of them by editing its `video` entry. |
 | 10 | Teacher approval | Built: registration request, pending/approved/rejected/revoked states, approval screen, server-side gate. |
 | 11 | Data Center | Built: teacher dashboard at /teacher with per-student and per-question statistics, filters, CSV export. The game uploads answers, activity results, side tasks and realm completions. |
 | 12 | Save Progress | "Save Progress Now" in the pause menu; progress also saves at every step. |

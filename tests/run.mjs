@@ -251,6 +251,17 @@ await checkAsync('save: corrupted storage recovers gracefully and v1 saves migra
   assert.deepEqual(migrated.progress.completedRealms, [1]);
 });
 
+await checkAsync('save: an unreadable stored save is backed up before a fresh one replaces it', async () => {
+  const unreadable = { version: 99, progress: { scene: 'Realm3Scene' } };
+  const backend = { name: 'test', get: async () => unreadable, set: async () => {}, delete: async () => {} };
+  globalThis.localStorage.removeItem('unbound-folio:save');
+  globalThis.localStorage.removeItem('unbound-folio:save-corrupt-backup');
+  const info = await SaveSystem.init({ backend });
+  assert.equal(info.loaded, false);
+  assert.ok(info.notice.length > 0);
+  assert.deepEqual(JSON.parse(globalThis.localStorage.getItem('unbound-folio:save-corrupt-backup')), unreadable);
+  await SaveSystem.init({ backend: { name: 'memory', get: async () => null, set: async () => {}, delete: async () => {} } });
+});
 check('save: unavailable localStorage does not crash writes', () => {
   const original = globalThis.localStorage.setItem;
   globalThis.localStorage.setItem = () => {
@@ -502,7 +513,8 @@ check('content configuration: subject, scoring, lessons, and client placeholders
   assert.equal(lessons.lessons.length, 7);
   lessons.lessons.forEach((lesson) => assert.ok(lesson.check.tag && lesson.competencyIds.every((id) => comps.competencies.some((c) => c.id === id))));
   assert.ok(scoring.duel.questions >= 5 && scoring.pass.activity > 0 && scoring.unlock.minAccuracy >= 0);
-  [1, 2, 3, 4, 5, 6, 7].forEach((id) => assert.ok(json(`src/data/content/questions/realm${id}.json`).status.startsWith('SAMPLE')));
+  [1, 2, 3, 4, 5, 6, 7].forEach((id) => assert.ok(/^(SAMPLE|DEVELOPER_AUTHORED)/.test(json(`src/data/content/questions/realm${id}.json`).status)));
+  lessons.lessons.forEach((lesson) => assert.ok(lesson.video && lesson.video.kind === 'file' && lesson.video.captions.length === 1 && lesson.video.durationSec >= 120, `lesson ${lesson.id} needs a captioned video`));
 });
 
 // ---------- accessibility
@@ -640,6 +652,72 @@ assert.equal(validateFullName({ firstName: 'A1', middleName: 'B', lastName: 'Cru
 });
 
 const { stepParticles, burst } = await import(href('src/ending/Fireworks.js'));
+const cssText = readFileSync(join(root, 'src/styles/main.css'), 'utf8');
+check('touch layout: controls keep to their own space (guards the Checkpoint 03 fixes)', () => {
+  assert.match(cssText, /\.hud-panel \{\s*box-sizing: border-box;\s*max-width: min\(380px, 38vw\);/);
+  assert.match(cssText, /@media \(max-height: 480px\) \{\s*\.touch-rotate,\s*\.touch-zoom \{\s*bottom: calc\(108px/);
+  assert.match(cssText, /\.zoom-in \{\s*right: calc\(244px/);
+});
+const { fitFontSize, portfolioHtml } = await import(href('src/ending/Certificate.js'));
+const { InputManager } = await import(href('src/engine/InputManager.js'));
+check('touch input: a new pinch after fingers lift does not inherit the old pinch distance', () => {
+  const hadWindow = 'window' in globalThis;
+  const savedWindow = globalThis.window;
+  globalThis.window = { addEventListener() {} };
+  try {
+    const surface = { addEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 900, height: 400 }) };
+    const input = new InputManager(surface);
+    const target = { closest: () => null };
+    const down = (id, x) => input.pointerDown({ pointerId: id, pointerType: 'mouse', button: 0, clientX: x, clientY: 200, target });
+    const move = (id, x) => input.pointerMove({ pointerId: id, clientX: x, clientY: 200 });
+    down(1, 100);
+    down(2, 700);
+    move(2, 710); // pinch in progress, wide apart
+    input.pointerUp({ pointerId: 2 });
+    input.pointerUp({ pointerId: 1 });
+    assert.equal(input.pinchDistance, null);
+    input.zoomDelta = 0;
+    down(3, 400);
+    down(4, 480); // new pinch, close together
+    move(3, 395);
+    assert.ok(Math.abs(input.zoomDelta) < 1, `zoom lurched by ${input.zoomDelta}`);
+  } finally {
+    if (hadWindow) globalThis.window = savedWindow;
+    else delete globalThis.window;
+  }
+});
+const { Dialogue } = await import(href('src/ui/Dialogue.js'));
+check('dialogue: an empty line list finishes at once instead of crashing', () => {
+  const fakeNode = () => ({ classList: { add() {}, remove() {} }, append() {}, replaceChildren() {}, addEventListener() {}, remove() {}, style: {} });
+  const hadDocument = 'document' in globalThis;
+  const savedDocument = globalThis.document;
+  globalThis.document = { createElement: fakeNode };
+  try {
+    const dialogue = new Dialogue(fakeNode());
+    let done = 0;
+    dialogue.show([], () => { done += 1; });
+    dialogue.show(undefined, () => { done += 1; });
+    assert.equal(done, 2);
+    assert.equal(dialogue.active, false);
+  } finally {
+    if (hadDocument) globalThis.document = savedDocument;
+    else delete globalThis.document;
+  }
+});
+check('quiz fairness: answer order uses a proper shuffle, never a random sort', () => {
+  const runner = readFileSync(join(root, 'src/edu/ActivityRunner.js'), 'utf8');
+  assert.ok(!/sort\(\(\) => Math\.random\(\)/.test(runner), 'biased shuffle came back');
+  assert.ok(/choiceWidget\(q, shuffled\(/.test(runner));
+});
+check('certificate: long names shrink to fit, and the portfolio escapes markup', () => {
+  const ctx = { font: '', measureText(text) { return { width: text.length * Number(/(\d+)px/.exec(this.font)[1]) * 0.5 }; } };
+  assert.equal(fitFontSize(ctx, 'Kit Arden', 82, 24, 800), 82);
+  const big = fitFontSize(ctx, 'A'.repeat(120), 82, 24, 800);
+  assert.ok(big < 82 && big >= 24);
+  assert.ok(ctx.measureText('A'.repeat(120)).width <= 800 || big === 24);
+  const html = portfolioHtml({ name: '<img src=x onerror=alert(1)>', overall: 90, rows: [{ title: 'R', accuracy: 90, reflection: '<script>x</script>' }] });
+  assert.ok(!html.includes('<img') && !html.includes('<script>x'));
+});
 check('ending: fireworks particles fall, fade and are removed', () => {
   let ps = burst(100, 100, 20, () => 0.5);
   assert.equal(ps.length, 20);
@@ -701,9 +779,9 @@ check('build safety net: every import in src/ resolves, bare imports are declare
 
 check('demand 18 checks: Q/E rotate opposite ways, dialogue hides fully, all five senses in Realm 1, Save Progress exists', () => {
   const input = read('src/engine/InputManager.js');
-  assert.ok(/KeyQ'\)\) amount -= /.test(input) && /KeyE'\)\) amount \+= /.test(input), 'Q and E rotate in opposite directions');
+  assert.ok(input.includes('keyboardYawDirection(this.down)'), 'InputManager must use the shared Q/E direction logic');
   const css = read('src/styles/main.css');
-  assert.ok(/\.hidden\s*\{[^}]*display:\s*none/.test(css), 'hidden class removes elements from layout');
+  assert.ok(/\.hidden\s*\{[^}]*display:\s*none\s*!important/.test(css), 'hidden class must win over .dialogue { display: flex } so an idle dialogue is really gone');
   assert.ok(/\.dialogue\s*\{[^}]*pointer-events:\s*none/.test(css), 'idle dialogue layer does not block clicks');
   const realm1 = json('src/data/realms/realm1.json');
   const cats = new Set(realm1.clues.map((c) => c.category));
@@ -715,6 +793,143 @@ check('demand 18 checks: Q/E rotate opposite ways, dialogue hides fully, all fiv
 check('content validator script passes', () => {
   execFileSync(process.execPath, [join(root, 'scripts/validate-content.mjs')], { stdio: 'pipe' });
 });
+
+
+// ---------- camera system (client requirement 3)
+{
+  const View = await import(href('src/world/CameraView.js'));
+  const { footprints } = await import(href('src/world/MapGrid.js'));
+
+  check('camera: Q and E rotate in opposite directions and cancel when both are held', () => {
+    assert.equal(View.keyboardYawDirection(new Set(['KeyQ'])), -1);
+    assert.equal(View.keyboardYawDirection(new Set(['KeyE'])), 1);
+    assert.equal(View.keyboardYawDirection(new Set(['KeyQ', 'KeyE'])), 0);
+    assert.equal(View.keyboardYawDirection(new Set()), 0);
+    assert.equal(View.keyboardZoomDirection(new Set(['Minus'])), 1);
+    assert.equal(View.keyboardZoomDirection(new Set(['Equal'])), -1);
+    assert.equal(View.keyboardZoomDirection(new Set(['NumpadAdd', 'NumpadSubtract'])), 0);
+  });
+
+  check('camera: E turns the view smoothly one way, Q turns it back, with no overshoot', () => {
+    const state = new View.CameraState();
+    const dt = 1 / 60;
+    let last = state.viewYaw;
+    for (let i = 0; i < 60; i += 1) {
+      state.rotate(View.CAMERA.yawRate * dt);
+      state.update(dt, { x: 20, y: 1.2, z: 20 }, []);
+      assert.ok(state.viewYaw >= last - 1e-9, 'view yaw went backwards while rotating with E');
+      assert.ok(state.viewYaw <= state.yaw + 1e-9, 'view yaw overshot the target');
+      last = state.viewYaw;
+    }
+    assert.ok(state.yaw > 1.7 && state.viewYaw > 1.2);
+    for (let i = 0; i < 60; i += 1) {
+      state.rotate(-View.CAMERA.yawRate * dt);
+      state.update(dt, { x: 20, y: 1.2, z: 20 }, []);
+    }
+    for (let i = 0; i < 90; i += 1) state.update(dt, { x: 20, y: 1.2, z: 20 }, []);
+    assert.ok(Math.abs(state.yaw) < 1e-6 && Math.abs(state.viewYaw) < 0.01, 'Q did not return the view');
+  });
+
+  check('camera: zoom clamps to its limits and eases toward the target', () => {
+    const state = new View.CameraState();
+    state.zoom(-50);
+    assert.equal(state.zoomTarget, View.CAMERA.minZoom);
+    state.zoom(80);
+    assert.equal(state.zoomTarget, View.CAMERA.maxZoom);
+    for (let i = 0; i < 240; i += 1) state.update(1 / 60, { x: 20, y: 1.2, z: 20 }, []);
+    assert.ok(Math.abs(state.distance - View.CAMERA.maxZoom) < 0.05, `distance ${state.distance}`);
+    assert.ok(View.CAMERA.minDistance < View.CAMERA.minZoom);
+  });
+
+  check('camera: behind a building the view rises first and never closes in below the minimum distance', () => {
+    const wall = [{ x: 10, z: 10, w: 8, d: 3 }];
+    const focus = { x: 14, y: 1.2, z: 13.8 };
+    const view = View.chooseView(focus, Math.PI, 7.5, wall);
+    assert.ok(view.obstructed, 'a building directly behind the camera should obstruct');
+    assert.ok(view.pitch > View.CAMERA.basePitch, 'camera should rise over the building');
+    assert.ok(view.distance >= View.CAMERA.minDistance - 1e-9, `distance ${view.distance}`);
+    const open = View.chooseView(focus, 0, 7.5, wall);
+    assert.equal(open.obstructed, false);
+    assert.ok(Math.abs(open.distance - 7.5) < 1e-9 && open.pitch === View.CAMERA.basePitch);
+  });
+
+  check('camera: in every realm, around every structure and at every angle, the camera stays at a safe distance', () => {
+    let samples = 0;
+    for (let id = 1; id <= 7; id += 1) {
+      const map = maps[id];
+      const rects = toWorldRects(footprints(map));
+      const grid = buildBlockedGrid(map);
+      rects.forEach((rect) => {
+        const points = [
+          [rect.x - 0.8, rect.z + rect.d / 2], [rect.x + rect.w + 0.8, rect.z + rect.d / 2],
+          [rect.x + rect.w / 2, rect.z - 0.8], [rect.x + rect.w / 2, rect.z + rect.d + 0.8],
+          [rect.x - 0.8, rect.z - 0.8], [rect.x + rect.w + 0.8, rect.z + rect.d + 0.8]
+        ];
+        points.forEach(([x, z]) => {
+          const tx = Math.floor(x);
+          const tz = Math.floor(z);
+          if (grid[tz]?.[tx] !== false) return;
+          for (let step = 0; step < 16; step += 1) {
+            const yaw = (step / 16) * Math.PI * 2;
+            [View.CAMERA.minZoom, View.CAMERA.defaultZoom, View.CAMERA.maxZoom].forEach((zoom) => {
+              const view = View.chooseView({ x, y: 1.2, z }, yaw, zoom, rects);
+              assert.ok(view.distance >= View.CAMERA.minDistance - 1e-9, `realm ${id}: distance ${view.distance.toFixed(2)} at ${x.toFixed(1)},${z.toFixed(1)} yaw ${yaw.toFixed(2)}`);
+              assert.ok(view.distance <= zoom + 1e-9);
+              assert.ok(view.pitch >= View.CAMERA.basePitch - 1e-9 && view.pitch <= View.CAMERA.maxPitch + 0.11);
+              samples += 1;
+            });
+          }
+        });
+      });
+    }
+    assert.ok(samples > 2000, `only ${samples} samples`);
+  });
+
+  check('camera: walking around a building and past trees never makes the view jump', () => {
+    for (const id of [1, 2, 5]) {
+      const map = maps[id];
+      const rects = toWorldRects(footprints(map));
+      const house = rects.sort((a, b) => b.w * b.d - a.w * a.d)[0];
+      const state = new View.CameraState();
+      const dt = 1 / 60;
+      const loop = [
+        [house.x - 1, house.z - 1], [house.x + house.w + 1, house.z - 1],
+        [house.x + house.w + 1, house.z + house.d + 1], [house.x - 1, house.z + house.d + 1]
+      ];
+      let position = { x: loop[3][0], z: loop[3][1] };
+      state.update(dt, { x: position.x, y: 1.2, z: position.z }, rects);
+      let maxJump = 0;
+      let maxTilt = 0;
+      let previous = { distance: state.distance, pitch: state.pitch };
+      loop.forEach(([tx, tz]) => {
+        while (Math.hypot(tx - position.x, tz - position.z) > 0.1) {
+          const dx = tx - position.x;
+          const dz = tz - position.z;
+          const length = Math.hypot(dx, dz);
+          position = { x: position.x + (dx / length) * 4.6 * dt, z: position.z + (dz / length) * 4.6 * dt };
+          const view = state.update(dt, { x: position.x, y: 1.2, z: position.z }, rects);
+          maxJump = Math.max(maxJump, Math.abs(view.distance - previous.distance));
+          maxTilt = Math.max(maxTilt, Math.abs(view.pitch - previous.pitch));
+          assert.ok(view.distance >= View.CAMERA.minDistance - 0.05, `realm ${id}: distance ${view.distance.toFixed(2)}`);
+          previous = { distance: view.distance, pitch: view.pitch };
+        }
+      });
+      assert.ok(maxJump < 0.3, `realm ${id}: distance jumped ${maxJump.toFixed(2)} in one frame`);
+      assert.ok(maxTilt < 0.05, `realm ${id}: pitch jumped ${maxTilt.toFixed(3)} in one frame`);
+    }
+  });
+
+  check('camera controls: keyboard, wheel, pinch, and touch buttons are wired and styled', () => {
+    const input = read('src/engine/InputManager.js');
+    ['wheel', 'pinchDistance', 'touch-zoom', 'consumeZoom', 'keyboardYawDirection', 'keyboardZoomDirection', 'rotateHeld'].forEach((needle) => assert.ok(input.includes(needle), needle));
+    assert.ok(input.includes("passive: false"), 'wheel must be non-passive to stop page scrolling');
+    const runtime = read('src/screens/WorldRuntime.js');
+    assert.ok(runtime.includes('rig.viewYaw') && runtime.includes('consumeZoom') && !runtime.includes('Math.sin(rig.yaw)'));
+    const css = read('src/styles/main.css');
+    assert.ok(css.includes('.touch-zoom') && css.includes('.stage.in-dialogue .touch-zoom'));
+    assert.ok(/\.hidden\s*\{[^}]*display:\s*none\s*!important/.test(css), '.hidden must use !important so the dialogue panel really disappears');
+  });
+}
 
 console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`);
 process.exit(failures === 0 ? 0 : 1);

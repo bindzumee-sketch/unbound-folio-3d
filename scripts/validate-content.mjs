@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -16,13 +16,20 @@ readdirSync(join(content, 'questions'))
   .forEach((file) => {
     const bank = read(`questions/${file}`);
     validateBank(bank, competencyIds).forEach((error) => problems.push(`${file}: ${error}`));
-    if (bank.status && bank.status.startsWith('SAMPLE')) console.log(`NOTE ${file}: sample content, replace with client materials.`);
+    if (bank.status && /^(SAMPLE|DEVELOPER_AUTHORED)/.test(bank.status)) console.log(`NOTE ${file}: written by the developer, awaiting client review.`);
   });
 
 const lessons = read('lessons.json').lessons;
 lessons.forEach((lesson) => {
   if (!lesson.id || !lesson.title) problems.push(`lesson ${lesson.id}: missing id or title`);
   if (lesson.video && !lesson.video.src) problems.push(`lesson ${lesson.id}: video needs a src`);
+  if (lesson.video && lesson.video.kind === 'file') {
+    // A file video must exist in public/ (relative paths) so the built game can play it.
+    const files = [lesson.video.src, lesson.video.poster, ...(lesson.video.captions || []).map((c) => c.src)].filter(Boolean);
+    files.filter((f) => !/^https?:/.test(f)).forEach((f) => {
+      if (!existsSync(new URL(`../public/${f}`, import.meta.url))) problems.push(`lesson ${lesson.id}: missing file public/${f}`);
+    });
+  }
   (lesson.competencyIds || []).forEach((id) => {
     if (!competencyIds.includes(id)) problems.push(`lesson ${lesson.id}: unknown competency ${id}`);
   });
