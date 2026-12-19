@@ -1,11 +1,12 @@
 import { el } from '../ui/dom.js';
 import { modalState } from '../ui/modalState.js';
+import { CAMERA, keyboardYawDirection, keyboardZoomDirection } from '../world/CameraView.js';
 
 const ACTION_KEYS = new Set(['Space', 'Enter', 'KeyF']);
-const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyE', 'Space', 'Enter', 'KeyF']);
+const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyE', 'Minus', 'Equal', 'NumpadAdd', 'NumpadSubtract', 'Space', 'Enter', 'KeyF']);
 const STICK_RADIUS = 58;
 const DEAD_ZONE = 0.12;
-const UI_SELECTOR = '.hud-button, .hud-panel, .touch-action, .touch-rotate, .dialogue-box, .choice, .overlay';
+const UI_SELECTOR = '.hud-button, .hud-panel, .touch-action, .touch-rotate, .touch-zoom, .dialogue-box, .choice, .overlay';
 
 export class InputManager {
   constructor(surface, { onJournal } = {}) {
@@ -16,6 +17,9 @@ export class InputManager {
     this.stick = { x: 0, y: 0 };
     this.yawDelta = 0;
     this.rotateHeld = 0;
+    this.zoomHeld = 0;
+    this.zoomDelta = 0;
+    this.pinchDistance = null;
     this.pointers = new Map();
     this.stickPointer = null;
     this.touch = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0;
@@ -33,6 +37,8 @@ export class InputManager {
     window.addEventListener('blur', this.handleBlur);
     surface.addEventListener('pointerdown', this.onPointerDown);
     surface.addEventListener('contextmenu', this.handleContextMenu);
+    this.onWheel = (event) => this.wheel(event);
+    surface.addEventListener('wheel', this.onWheel, { passive: false });
     window.addEventListener('pointermove', this.onPointerMove);
     window.addEventListener('pointerup', this.onPointerUp);
     window.addEventListener('pointercancel', this.onPointerUp);
@@ -46,6 +52,8 @@ export class InputManager {
     this.stickPointer = null;
     this.pointers.clear();
     this.rotateHeld = 0;
+    this.zoomHeld = 0;
+    this.pinchDistance = null;
     if (this.pad) this.pad.classList.remove('active');
   }
 
@@ -73,7 +81,7 @@ export class InputManager {
       return;
     }
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    this.pointers.set(event.pointerId, { role: 'look', lastX: event.clientX });
+    this.pointers.set(event.pointerId, { role: 'look', lastX: event.clientX, x: event.clientX, y: event.clientY });
   }
 
   pointerMove(event) {
@@ -89,15 +97,42 @@ export class InputManager {
       this.stick = Math.hypot(x, y) < DEAD_ZONE ? { x: 0, y: 0 } : { x, y };
       if (this.knob) this.knob.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
     } else {
+      info.x = event.clientX;
+      info.y = event.clientY;
+      const looks = [...this.pointers.values()].filter((entry) => entry.role === 'look');
+      if (looks.length >= 2) {
+        const distance = Math.hypot(looks[0].x - looks[1].x, looks[0].y - looks[1].y);
+        if (this.pinchDistance !== null) this.zoomDelta -= (distance - this.pinchDistance) * 0.03;
+        this.pinchDistance = distance;
+        looks.forEach((entry) => {
+          entry.lastX = entry.x;
+        });
+        return;
+      }
+      this.pinchDistance = null;
       this.yawDelta -= (event.clientX - info.lastX) * 0.006;
       info.lastX = event.clientX;
     }
+  }
+
+  wheel(event) {
+    if (event.target.closest && event.target.closest(UI_SELECTOR)) return;
+    event.preventDefault();
+    this.zoomDelta += Math.sign(event.deltaY) * 0.7;
   }
 
   pointerUp(event) {
     const info = this.pointers.get(event.pointerId);
     if (!info) return;
     this.pointers.delete(event.pointerId);
+    if (info.role === 'look') {
+      // Ending a pinch: forget its distance so the next pinch starts from its own spacing
+      // (a stale value made the zoom lurch), and re-anchor any finger left behind.
+      this.pinchDistance = null;
+      this.pointers.forEach((entry) => {
+        if (entry.role === 'look') entry.lastX = entry.x;
+      });
+    }
     if (info.role === 'stick') {
       this.stickPointer = null;
       this.stick = { x: 0, y: 0 };
@@ -149,6 +184,25 @@ export class InputManager {
       node.addEventListener('pointerleave', stop);
       return node;
     };
+    const zoom = (label, direction, className, name) => {
+      const node = el('div', `touch-zoom ${className}`, label);
+      node.setAttribute('role', 'button');
+      node.setAttribute('aria-label', name);
+      const stop = () => {
+        if (this.zoomHeld === direction) this.zoomHeld = 0;
+      };
+      node.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        this.zoomHeld = direction;
+      });
+      node.addEventListener('pointerup', stop);
+      node.addEventListener('pointercancel', stop);
+      node.addEventListener('pointerleave', stop);
+      return node;
+    };
+    this.zoomInButton = zoom('+', -1, 'zoom-in', 'Zoom in');
+    this.zoomOutButton = zoom('\u2212', 1, 'zoom-out', 'Zoom out');
+    this.surface.append(this.zoomInButton, this.zoomOutButton);
     this.rotateLeft = rotate('\u25C0', -1, 'rotate-left');
     this.rotateRight = rotate('\u25B6', 1, 'rotate-right');
     this.surface.append(this.pad, this.actionButton, this.rotateLeft, this.rotateRight);
@@ -174,11 +228,15 @@ export class InputManager {
   consumeYaw(delta) {
     let amount = this.yawDelta;
     this.yawDelta = 0;
-    if (modalState.count === 0) {
-      if (this.down.has('KeyQ')) amount -= delta * 1.8;
-      if (this.down.has('KeyE')) amount += delta * 1.8;
-      amount += this.rotateHeld * delta * 1.8;
-    }
+    if (modalState.count === 0) amount += (keyboardYawDirection(this.down) + this.rotateHeld) * CAMERA.yawRate * delta;
+    return amount;
+  }
+
+  /** Positive zooms out, negative zooms in. */
+  consumeZoom(delta) {
+    let amount = this.zoomDelta;
+    this.zoomDelta = 0;
+    if (modalState.count === 0) amount += (keyboardZoomDirection(this.down) + this.zoomHeld) * CAMERA.zoomRate * delta;
     return amount;
   }
 
@@ -188,10 +246,11 @@ export class InputManager {
     window.removeEventListener('blur', this.handleBlur);
     this.surface.removeEventListener('pointerdown', this.onPointerDown);
     this.surface.removeEventListener('contextmenu', this.handleContextMenu);
+    this.surface.removeEventListener('wheel', this.onWheel);
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
     window.removeEventListener('pointercancel', this.onPointerUp);
-    [this.pad, this.actionButton, this.rotateLeft, this.rotateRight].forEach((node) => {
+    [this.pad, this.actionButton, this.rotateLeft, this.rotateRight, this.zoomInButton, this.zoomOutButton].forEach((node) => {
       if (node) node.remove();
     });
   }

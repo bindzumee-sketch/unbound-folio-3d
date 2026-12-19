@@ -177,7 +177,7 @@ export function runActivity(config) {
     submit.disabled = true;
     const ready = (value) => (submit.disabled = !value);
     let widget;
-    if (q.type === 'mcq') widget = choiceWidget(q, q.options.map((text, value) => ({ text, value })).sort(() => Math.random() - 0.5), ready);
+    if (q.type === 'mcq') widget = choiceWidget(q, shuffled(q.options.map((text, value) => ({ text, value }))), ready);
     else if (q.type === 'tf') widget = choiceWidget(q, [{ text: 'True', value: true }, { text: 'False', value: false }], ready);
     else if (q.type === 'id') widget = textWidget(q, false, ready);
     else if (q.type === 'short') widget = textWidget(q, true, ready);

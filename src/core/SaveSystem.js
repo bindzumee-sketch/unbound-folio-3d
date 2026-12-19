@@ -113,8 +113,10 @@ export const SaveSystem = {
     state.notice = '';
     let fromBackend = null;
     let backendCorrupt = false;
+    let backendRaw = null;
     try {
       const stored = await state.backend.get('save');
+      backendRaw = stored || null;
       fromBackend = stored ? sanitize(stored) : null;
       backendCorrupt = Boolean(stored) && !fromBackend;
     } catch {
@@ -133,7 +135,9 @@ export const SaveSystem = {
     if (backendCorrupt || mirrorCorrupt) {
       state.notice = 'Some saved data was unreadable. We recovered what we could.';
       try {
-        localStorage.setItem(BACKUP_KEY, localStorage.getItem(SAVE_KEY) || '');
+        // Keep whichever copy was unreadable so nothing is lost when a fresh save overwrites it.
+        const unreadable = mirrorCorrupt ? localStorage.getItem(SAVE_KEY) : backendRaw ? JSON.stringify(backendRaw) : '';
+        localStorage.setItem(BACKUP_KEY, unreadable || '');
       } catch {
         state.notice += ' (Backup could not be stored.)';
       }

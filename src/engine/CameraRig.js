@@ -1,13 +1,10 @@
 import * as THREE from 'three';
-import { cameraClearance } from '../world/Collision.js';
+import { CameraState } from '../world/CameraView.js';
 
 export class CameraRig {
   constructor(camera) {
     this.camera = camera;
-    this.yaw = 0;
-    this.pitch = 0.62;
-    this.distance = 7.5;
-    this.currentDistance = 7.5;
+    this.state = new CameraState();
     this.occluders = [];
     this.target = new THREE.Vector3();
     this.snapped = false;
@@ -18,8 +15,17 @@ export class CameraRig {
     this.occluders = rects || [];
   }
 
+  /** The direction the player sees. Movement is relative to this, so controls always match the screen. */
+  get viewYaw() {
+    return this.state.viewYaw;
+  }
+
   rotate(amount) {
-    this.yaw += amount;
+    this.state.rotate(amount);
+  }
+
+  zoom(amount) {
+    this.state.zoom(amount);
   }
 
   update(delta, focus) {
@@ -28,17 +34,14 @@ export class CameraRig {
       this.target.copy(goal);
       this.snapped = true;
     } else {
-      this.target.lerp(goal, 1 - Math.exp(-delta * 8));
+      this.target.lerp(goal, 1 - Math.exp(-delta * 10));
     }
-    // Pull in quickly when something blocks the view, ease back out when it clears.
-    const wanted = cameraClearance(this.target, this.yaw, this.pitch, this.distance, this.occluders);
-    const rate = wanted < this.currentDistance ? 14 : 3;
-    this.currentDistance += (wanted - this.currentDistance) * (1 - Math.exp(-delta * rate));
-    const flat = Math.cos(this.pitch) * this.currentDistance;
+    const view = this.state.update(delta, this.target, this.occluders);
+    const flat = Math.cos(view.pitch) * view.distance;
     this.camera.position.set(
-      this.target.x + Math.sin(this.yaw) * flat,
-      this.target.y + Math.sin(this.pitch) * this.currentDistance,
-      this.target.z + Math.cos(this.yaw) * flat
+      this.target.x + Math.sin(view.yaw) * flat,
+      Math.max(1.0, this.target.y + Math.sin(view.pitch) * view.distance),
+      this.target.z + Math.cos(view.yaw) * flat
     );
     this.camera.lookAt(this.target);
   }

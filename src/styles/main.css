@@ -295,7 +295,7 @@ body {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 .dialogue {
@@ -1599,3 +1599,75 @@ body.high-contrast .overlay-textarea {
 
 .sidetask-row { margin: 10px 0; padding: 10px 12px; border: 1px solid rgba(212, 167, 58, 0.5); border-radius: 8px; }
 .sidetask-row h3 { margin: 0 0 4px; }
+
+
+/* Camera zoom buttons (touch). They sit in the same row as the turn buttons, to their left,
+   so they never collide with the stick, Act, turn buttons or the top-right HUD buttons,
+   whatever the screen height. */
+.touch-zoom {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(138px + var(--sab));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid rgba(212, 167, 58, 0.8);
+  border-radius: 50%;
+  background: rgba(20, 16, 26, 0.55);
+  color: var(--parchment);
+  font-size: calc(26px * var(--ts, 1));
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.zoom-out {
+  right: calc(180px + var(--sar));
+}
+
+.zoom-in {
+  right: calc(244px + var(--sar));
+}
+
+.stage.in-dialogue .touch-zoom {
+  display: none;
+}
+
+@media (max-height: 480px) {
+  .touch-zoom {
+    width: 46px;
+    height: 46px;
+    bottom: calc(98px + var(--sab));
+  }
+
+  .zoom-out {
+    right: calc(142px + var(--sar));
+  }
+
+  .zoom-in {
+    right: calc(196px + var(--sar));
+  }
+}
+
+/* Layout fixes found by measuring the real CSS in a browser (Checkpoint 03).
+   1. On screens 480px tall or less, the Act button (border included) reached 4px above the
+      row of turn and zoom buttons. That row now sits slightly higher.
+   2. The objective panel and the top-right HUD buttons shared more than the screen width.
+      The panel and the button group now each keep to their own share. */
+.hud-panel {
+  box-sizing: border-box;
+  max-width: min(380px, 38vw);
+}
+
+.hud-buttons {
+  max-width: calc(62vw - 36px - var(--sal) - var(--sar));
+}
+
+@media (max-height: 480px) {
+  .touch-rotate,
+  .touch-zoom {
+    bottom: calc(108px + var(--sab));
+  }
+}

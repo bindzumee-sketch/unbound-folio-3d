@@ -27,6 +27,11 @@ export class Dialogue {
 
   show(lines, onDone) {
     this.stopTyping();
+    // Nothing to say (an empty line list in the data): finish at once rather than crash.
+    if (!Array.isArray(lines) || lines.length === 0) {
+      if (onDone) onDone();
+      return;
+    }
     this.queue = lines;
     this.index = 0;
     this.onDone = onDone || null;

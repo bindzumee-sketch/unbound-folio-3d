@@ -1,6 +1,6 @@
 {
   "bankId": "realm1",
-  "status": "SAMPLE_CONTENT_REPLACE_WITH_CLIENT_MATERIALS",
+  "status": "DEVELOPER_AUTHORED_PENDING_CLIENT_REVIEW",
   "questions": [
     {
       "id": "r1-q1",

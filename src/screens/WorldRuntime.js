@@ -190,11 +190,12 @@ export function createWorldRuntime({ app, save, map, World, handlers }) {
   function frame(delta) {
     time += delta;
     rig.rotate(input.consumeYaw(delta));
+    rig.zoom(input.consumeZoom(delta));
 
     const blocked = isBlocked();
     const v = blocked ? { x: 0, y: 0 } : input.vector;
-    const sin = Math.sin(rig.yaw);
-    const cos = Math.cos(rig.yaw);
+    const sin = Math.sin(rig.viewYaw);
+    const cos = Math.cos(rig.viewYaw);
     const move = {
       x: (cos * v.x + sin * v.y) * SPEED * delta,
       z: (-sin * v.x + cos * v.y) * SPEED * delta
