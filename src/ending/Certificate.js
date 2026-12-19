@@ -18,6 +18,15 @@ function wrap(context, text, maxWidth) {
   return lines;
 }
 
+/** Largest size from `max` down to `min` at which `text` fits in `maxWidth`, so long names never run off the certificate. */
+export function fitFontSize(context, text, max, min, maxWidth) {
+  for (let size = max; size > min; size -= 2) {
+    context.font = `bold ${size}px Georgia, serif`;
+    if (context.measureText(text).width <= maxWidth) return size;
+  }
+  return min;
+}
+
 export function drawCertificate({ name, accuracy, dateText }) {
   const canvas = document.createElement('canvas');
   canvas.width = 1400;
@@ -46,7 +55,7 @@ export function drawCertificate({ name, accuracy, dateText }) {
   c.fillText('This certifies that', canvas.width / 2, 350);
 
   c.fillStyle = '#3d2466';
-  c.font = 'bold 82px Georgia, serif';
+  c.font = `bold ${fitFontSize(c, name, 82, 24, canvas.width - 600)}px Georgia, serif`;
   c.fillText(name, canvas.width / 2, 450);
   c.strokeStyle = '#d4a73a';
   c.lineWidth = 3;
@@ -98,18 +107,22 @@ export function certificateBlob(options) {
   return new Promise((resolve) => drawCertificate(options).toBlob(resolve, 'image/png'));
 }
 
+// Numbers come from the save file, which a player can edit, so they are never trusted as markup.
+const percentText = (value) => (Number.isFinite(Number(value)) && value !== null && value !== '' ? `${Math.round(Number(value))}%` : escapeHtml(value));
+
 export function portfolioHtml({ name, overall, rows }) {
   const items = rows
     .map(
-      (row) => `<section><h2>${escapeHtml(row.title)}</h2><p><strong>Analytical accuracy:</strong> ${row.accuracy === null ? 'Not completed' : `${row.accuracy}%`}</p><p>${row.reflection ? escapeHtml(row.reflection) : '<em>No reflection recorded.</em>'}</p></section>`
+      (row) => `<section><h2>${escapeHtml(row.title)}</h2><p><strong>Analytical accuracy:</strong> ${row.accuracy === null || row.accuracy === undefined ? 'Not completed' : percentText(row.accuracy)}</p><p>${row.reflection ? escapeHtml(row.reflection) : '<em>No reflection recorded.</em>'}</p></section>`
     )
     .join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Creative Reflection Portfolio</title><style>body{font-family:Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#3a2415;line-height:1.5}h1{color:#3d2466}h2{color:#5a3a22;border-bottom:2px solid #d4a73a;padding-bottom:4px}</style></head><body><h1>Creative Reflection Portfolio</h1><p><strong>Learner:</strong> ${escapeHtml(name)}</p><p><strong>Overall analytical accuracy:</strong> ${overall}%</p>${items}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Creative Reflection Portfolio</title><style>body{font-family:Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#3a2415;line-height:1.5}h1{color:#3d2466}h2{color:#5a3a22;border-bottom:2px solid #d4a73a;padding-bottom:4px}</style></head><body><h1>Creative Reflection Portfolio</h1><p><strong>Learner:</strong> ${escapeHtml(name)}</p><p><strong>Overall analytical accuracy:</strong> ${percentText(overall)}</p>${items}</body></html>`;
 }
 
 export function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
-  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const nav = typeof navigator !== 'undefined' ? navigator : {};
+  const ios = /iP(hone|ad|od)/.test(nav.userAgent || '') || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
   if (ios) {
     window.open(url, '_blank');
   } else {
