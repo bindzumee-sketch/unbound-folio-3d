@@ -709,6 +709,13 @@ check('quiz fairness: answer order uses a proper shuffle, never a random sort', 
   assert.ok(!/sort\(\(\) => Math\.random\(\)/.test(runner), 'biased shuffle came back');
   assert.ok(/choiceWidget\(q, shuffled\(/.test(runner));
 });
+check('portfolio: every value from the save is escaped, including numbers a player edited', () => {
+  const hostile = '<img src=x onerror=alert(1)>';
+  const html = portfolioHtml({ name: hostile, overall: hostile, rows: [{ title: hostile, accuracy: hostile, reflection: hostile }, { title: 'Realm 2', accuracy: 87.6, reflection: '' }, { title: 'Realm 3', accuracy: null, reflection: '' }] });
+  assert.ok(!html.includes('<img'), 'markup leaked into the portfolio');
+  assert.ok(html.includes('&lt;img'), 'hostile text should appear escaped');
+  assert.ok(html.includes('88%') && html.includes('Not completed'), 'normal numbers still render');
+});
 check('certificate: long names shrink to fit, and the portfolio escapes markup', () => {
   const ctx = { font: '', measureText(text) { return { width: text.length * Number(/(\d+)px/.exec(this.font)[1]) * 0.5 }; } };
   assert.equal(fitFontSize(ctx, 'Kit Arden', 82, 24, 800), 82);
