@@ -8,6 +8,9 @@ const STICK_RADIUS = 58;
 const DEAD_ZONE = 0.12;
 const UI_SELECTOR = '.hud-button, .hud-panel, .touch-action, .touch-rotate, .touch-zoom, .dialogue-box, .choice, .overlay';
 
+// `navigator` does not exist in every Node version the tests run on, so never touch it unguarded.
+const hasNavigator = () => typeof navigator !== 'undefined' && navigator !== null;
+
 export class InputManager {
   constructor(surface, { onJournal } = {}) {
     this.surface = surface;
@@ -22,7 +25,7 @@ export class InputManager {
     this.pinchDistance = null;
     this.pointers = new Map();
     this.stickPointer = null;
-    this.touch = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0;
+    this.touch = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || (hasNavigator() && navigator.maxTouchPoints > 0);
 
     this.handleKeyDown = (event) => this.keyDown(event);
     this.handleKeyUp = (event) => this.down.delete(event.code);
@@ -82,6 +85,9 @@ export class InputManager {
     }
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     this.pointers.set(event.pointerId, { role: 'look', lastX: event.clientX, x: event.clientX, y: event.clientY });
+    // A second finger starts a brand new pinch from its own spacing, never from an earlier one.
+    const looks = [...this.pointers.values()].filter((entry) => entry.role === 'look');
+    this.pinchDistance = looks.length >= 2 ? Math.hypot(looks[0].x - looks[1].x, looks[0].y - looks[1].y) : null;
   }
 
   pointerMove(event) {
@@ -168,7 +174,7 @@ export class InputManager {
     this.actionButton.addEventListener('pointerdown', (event) => {
       event.preventDefault();
       this.actionQueued = true;
-      if (navigator.vibrate) navigator.vibrate(15);
+      if (hasNavigator() && navigator.vibrate) navigator.vibrate(15);
     });
     const rotate = (label, direction, className) => {
       const node = el('div', `touch-rotate ${className}`, label);
