@@ -1,6 +1,6 @@
 # HANDOVER — THE UNBOUND FOLIO
 
-Last updated: Checkpoint 08 (2026-12-18). Release candidate: everything checkable without Three.js, a network or a real device has been checked.
+Last updated: Checkpoint 09 (2026-12-19). Bug-fix release on top of Checkpoint 08. Release candidate: everything checkable without Three.js, a network or a real device has been checked.
 
 ## 1. What this project actually is (verified from the uploaded source)
 - **Stack:** Vite 6 + **Three.js 0.170** (3D voxel). *Not* Phaser. Plain JavaScript (ES modules), Node >= 20.
@@ -82,6 +82,12 @@ No client materials exist, so the missing content was written by the developer (
 - Content status flags renamed to `DEVELOPER_AUTHORED_PENDING_CLIENT_REVIEW`.
 - Still not verifiable here: the real Vite build and play in a browser with Three.js.
 
+## 7i. Checkpoint 09: CI fixes (Node 20)
+GitHub Actions runs Node 20, which has no global `navigator` (Node 21+ does), so two tests failed there that passed on newer Node.
+- **Touch input**: `src/engine/InputManager.js` read `navigator` unguarded. Now guarded (`hasNavigator()`), and a second finger starts a fresh pinch distance in `pointerDown` (lifting fingers already cleared it in `pointerUp`). `Certificate.js` and `offlineVideo.js` navigator reads guarded too.
+- **Certificate**: `fitFontSize` is exported from `src/ending/Certificate.js` and passes here. The portfolio export now also escapes the numeric accuracy values (a hand-edited save could inject markup through them); new test added.
+- Verified with `node --no-experimental-global-navigator tests/run.mjs` (emulates Node 20) as well as normal Node 22: all checks pass. `vite build` could not be run here (no network).
+
 ## 8. Change log
 - Checkpoint 01: baseline copied, inspected, tested. No source changes. HANDOVER.md added.
 - Handover: three archives compared, tests re-run (all pass), HANDOVER.md updated, package zipped. No source changes.
@@ -92,3 +98,4 @@ No client materials exist, so the missing content was written by the developer (
 - Checkpoint 06: server and dashboard security review, documentation only.
 - Checkpoint 07: docs/CLIENT_INPUTS_NEEDED.md added.
 - Checkpoint 08: lesson videos, quiz shuffle fixes (single-player and duel server), content flags, CLIENT_INPUTS_NEEDED rewrite, validator checks video files.
+- Checkpoint 09: navigator-safe input and fresh pinch on touch; portfolio numeric escaping; test added.
