@@ -1,7 +1,7 @@
 const CACHE = 'folio-videos';
 const WARN_BYTES = 50 * 1024 * 1024;
 
-export const supported = () => typeof caches !== 'undefined' && 'storage' in navigator;
+export const supported = () => typeof caches !== 'undefined' && typeof navigator !== 'undefined' && 'storage' in navigator;
 
 export async function isCached(url) {
   if (!supported()) return false;
